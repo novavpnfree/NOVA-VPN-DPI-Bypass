@@ -85,7 +85,7 @@ public sealed class NetworkDiagnostics
                 Detail = status < 500 ? $"HTTP {status}" : $"Сервер вернул HTTP {status}"
             };
         }
-        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or OperationCanceledException)
+        catch (Exception ex) when (ex is HttpRequestException or OperationCanceledException)
         {
             timer.Stop();
             return new DomainProbeResult
