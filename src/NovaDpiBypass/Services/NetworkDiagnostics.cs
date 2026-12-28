@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
+using System.Net.Http;
 using NovaDpiBypass.Models;
 
 namespace NovaDpiBypass.Services;
