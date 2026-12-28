@@ -3,14 +3,9 @@ name: Build NOVA VPN DPI BYPASS (Windows)
 on:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - ".github/workflows/build-windows.yml"
-      - "README.md"
-  workflow_dispatch:
-  push_tag:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
   contents: write
