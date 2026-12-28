@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090812">
-<meta name="description" content="NOVA VPN DPI BYPASS — локальный тестер профилей DPI для выбранного провайдера и сервисов.">
+<meta name="description" content="NOVA VPN DPI BYPASS — диагностика HTTPS-доступности сервисов через подключение выбранного провайдера.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -33,7 +33,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
   <div class="shell head">
     <a class="brand" href="./" aria-label="NOVA VPN DPI BYPASS">
       <span class="logo">N</span>
-      <span><b>NOVA VPN</b><small>DPI BYPASS LAB</small></span>
+      <span><b>NOVA VPN</b><small>NETWORK DIAGNOSTICS</small></span>
     </a>
     <div class="head-right"><span class="version">BETA 0.1.0</span><a class="repo" href="https://github.com/novavpnfree/NOVA-VPN-DPI-Bypass" target="_blank" rel="noreferrer">GitHub ↗</a></div>
   </div>
@@ -41,7 +41,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
 <main class="shell">
   <section class="hero">
     <div class="eyebrow"><span class="dot"></span> Локальная диагностика соединения</div>
-    <h1>Найди профиль,<br><span>который работает.</span></h1>
+    <h1>Проверь соединение,<br><span>найди узкое место.</span></h1>
     <p>NOVA проверяет доступность YouTube, Telegram, Discord и других выбранных сервисов на твоём подключении, измеряет время ответа и сохраняет отчёт для сравнения качества связи.</p>
     <div class="hero-note"><span>i</span><div><strong>Важно:</strong> проверка выполняется на Windows-компьютере через локальный модуль. Сайт не меняет сетевой трафик, настройки DNS или параметры системы.</div></div>
   </section>
@@ -114,7 +114,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
     </div>
   </section>
 </main>
-<footer><div class="shell footer-inner"><span>© 2026 NOVA VPN · DPI BYPASS LAB · BETA</span><span class="warning">Не является VPN. Диагностика не меняет сетевые настройки.</span></div></footer>
+<footer><div class="shell footer-inner"><span>© 2026 NOVA VPN · NETWORK DIAGNOSTICS · BETA</span><span class="warning">Не является VPN. Диагностика не меняет сетевые настройки.</span></div></footer>
 <script>
 (() => {
   "use strict";
@@ -194,7 +194,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
     resultPanel.appendChild(note);
     const sorted = [...(data.tests || [])].sort((a,b) => (Number(b.passed)||0) - (Number(a.passed)||0) || (Number(a.avgMs)||999999) - (Number(b.avgMs)||999999));
     if (sorted.length > 1) {
-      const title = document.createElement("div"); title.className = "hint"; title.textContent = "Сравнение всех проверенных режимов";
+      const title = document.createElement("div"); title.className = "hint"; title.textContent = "Результаты сетевой проверки";
       const ranking = document.createElement("div"); ranking.className = "result-list";
       for (const test of sorted) {
         const row = document.createElement("div"); row.className = "result-item";
