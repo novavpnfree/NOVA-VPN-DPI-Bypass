@@ -1,7 +1,7 @@
 {
   "name": "NOVA VPN DPI BYPASS",
   "short_name": "NOVA DPI",
-  "description": "Локальный тестер профилей DPI для Windows",
+  "description": "Локальная диагностика HTTPS-подключения для Windows",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
