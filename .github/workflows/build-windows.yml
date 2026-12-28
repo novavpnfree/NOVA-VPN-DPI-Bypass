@@ -1,0 +1,50 @@
+name: Build NOVA VPN DPI BYPASS (Windows)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - ".github/workflows/build-windows.yml"
+      - "README.md"
+  workflow_dispatch:
+  push_tag:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Publish Windows x64 desktop app
+        shell: pwsh
+        run: dotnet publish .\src\NovaDpiBypass\NovaDpiBypass.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true --output .\publish
+
+      - name: Package application
+        shell: pwsh
+        run: Compress-Archive -Path .\publish\* -DestinationPath .\NOVA-VPN-DPI-BYPASS-Windows-x64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-VPN-DPI-BYPASS-Windows-x64
+          path: NOVA-VPN-DPI-BYPASS-Windows-x64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NOVA-VPN-DPI-BYPASS-Windows-x64.zip
