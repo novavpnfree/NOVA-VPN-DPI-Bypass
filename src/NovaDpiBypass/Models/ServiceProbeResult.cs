@@ -1,19 +1,30 @@
 namespace NovaDpiBypass.Models;
 
-public sealed class ServiceProbeResult
+public sealed class DomainProbeResult
 {
-    public string Service { get; init; } = "";
-    public string Host { get; init; } = "";
+    public string Domain { get; init; } = "";
     public bool DnsOk { get; init; }
     public IReadOnlyList<string> Addresses { get; init; } = [];
     public bool HttpResponded { get; init; }
     public int? HttpStatus { get; init; }
     public double? LatencyMs { get; init; }
     public string Detail { get; init; } = "";
-    public DateTimeOffset CheckedAt { get; init; } = DateTimeOffset.Now;
+}
 
-    public string DnsText => DnsOk ? $"{Addresses.Count} IP" : "Ошибка DNS";
-    public string HttpText => HttpStatus is null ? "—" : $"HTTP {HttpStatus}";
-    public string LatencyText => LatencyMs is null ? "—" : $"{LatencyMs.Value:0} мс";
-    public string StateText => HttpResponded ? "Ответ получен" : "Нет ответа";
+public sealed class ServiceProbeResult
+{
+    public string Service { get; init; } = "";
+    public IReadOnlyList<DomainProbeResult> Domains { get; init; } = [];
+    public int DnsPassed => Domains.Count(item => item.DnsOk);
+    public int HttpPassed => Domains.Count(item => item.HttpResponded && item.HttpStatus < 500);
+    public string DomainsText => string.Join(", ", Domains.Select(item => item.Domain));
+    public string DnsText => $"{DnsPassed}/{Domains.Count}";
+    public string HttpText => $"{HttpPassed}/{Domains.Count}";
+    public double? AverageMs => Domains.Where(item => item.LatencyMs.HasValue)
+        .Select(item => item.LatencyMs!.Value).DefaultIfEmpty().Average() is var average && average > 0
+        ? average : null;
+    public string LatencyText => AverageMs is null ? "—" : $"{AverageMs.Value:0} мс";
+    public string StateText => HttpPassed == Domains.Count && Domains.Count > 0
+        ? "Все домены отвечают"
+        : HttpPassed > 0 ? "Частично доступны" : "Есть проблемы";
 }
