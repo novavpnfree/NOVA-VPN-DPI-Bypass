@@ -42,8 +42,8 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
   <section class="hero">
     <div class="eyebrow"><span class="dot"></span> Локальная диагностика соединения</div>
     <h1>Найди профиль,<br><span>который работает.</span></h1>
-    <p>NOVA проверяет доступность YouTube, Telegram, Discord и других сервисов на твоём подключении, сравнивает несколько режимов GoodbyeDPI и показывает лучший измеренный результат.</p>
-    <div class="hero-note"><span>i</span><div><strong>Важно:</strong> реальная проверка выполняется на Windows-компьютере через локальный модуль. Сам сайт не имеет доступа к системному трафику и не может честно проверить DPI только из браузера.</div></div>
+    <p>NOVA проверяет доступность YouTube, Telegram, Discord и других выбранных сервисов на твоём подключении, измеряет время ответа и сохраняет отчёт для сравнения качества связи.</p>
+    <div class="hero-note"><span>i</span><div><strong>Важно:</strong> проверка выполняется на Windows-компьютере через локальный модуль. Сайт не меняет сетевой трафик, настройки DNS или параметры системы.</div></div>
   </section>
   <section class="layout">
     <div class="stack">
@@ -82,7 +82,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
             <a class="btn secondary" href="./windows/NOVA-DPI-TESTER.ps1" download="NOVA-DPI-TESTER.ps1">Скачать тестер PS1</a>
             <a class="btn tertiary" href="./windows/start-tester.bat" download="start-tester.bat">Скачать запуск BAT</a>
           </div>
-          <div class="status"><strong>Windows 10/11 · локальный тест</strong><br>Нужен официальный комплект GoodbyeDPI и права администратора. Приложение не устанавливает драйверы и не меняет системные настройки.</div>
+          <div class="status"><strong>Windows 10/11 · диагностика подключения</strong><br>Нужен только встроенный curl.exe. Права администратора не требуются, драйверы и сетевые настройки не меняются.</div>
         </div>
       </div>
     </div>
@@ -91,13 +91,12 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
         <div class="card-head"><h2><span class="step">03</span>Как запустить тест</h2></div>
         <div class="steps">
           <div class="step-row"><span class="step-num">1</span><div><b>Скачай файлы NOVA</b><p>Файл настроек, PowerShell-тестер и BAT-запускатель.</p></div></div>
-          <div class="step-row"><span class="step-num">2</span><div><b>Добавь GoodbyeDPI</b><p>Распакуй официальный комплект и положи файлы NOVA рядом с <span class="inline-code">goodbyedpi.exe</span> и файлами WinDivert.</p></div></div>
-          <div class="step-row"><span class="step-num">3</span><div><b>Запусти проверку</b><p>Открой <span class="inline-code">start-tester.bat</span>. Подтверди запрос администратора. Тестер проверит прямое соединение и несколько режимов.</p></div></div>
-          <div class="step-row"><span class="step-num">4</span><div><b>Импортируй результат</b><p>Выбери созданный файл <span class="inline-code">NOVA-DPI-RESULTS.json</span> ниже — увидишь лучший профиль и скорость проверок.</p></div></div>
+          <div class="step-row"><span class="step-num">2</span><div><b>Сложи файлы в одну папку</b><p>Положи PS1, BAT и NOVA-DPI-SETTINGS.json в любую папку на компьютере.</p></div></div>
+          <div class="step-row"><span class="step-num">3</span><div><b>Запусти проверку</b><p>Открой <span class="inline-code">start-tester.bat</span>. Модуль проверит выбранные HTTPS-адреса напрямую, без изменения трафика.</p></div></div>
+          <div class="step-row"><span class="step-num">4</span><div><b>Импортируй результат</b><p>Выбери созданный файл <span class="inline-code">NOVA-DPI-RESULTS.json</span> ниже — увидишь доступность сервисов и время ответа.</p></div></div>
         </div>
         <div class="links">
-          <a href="https://github.com/ValdikSS/GoodbyeDPI" target="_blank" rel="noreferrer">Официальный GoodbyeDPI ↗</a>
-          <a href="https://github.com/ValdikSS/GoodbyeDPI#how-to-use" target="_blank" rel="noreferrer">Инструкция проекта ↗</a>
+          <a href="https://learn.microsoft.com/powershell/" target="_blank" rel="noreferrer">Документация PowerShell ↗</a>
         </div>
       </div>
       <div class="card">
@@ -105,7 +104,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
         <input type="file" id="resultFile" accept=".json,application/json" hidden>
         <button class="btn secondary" id="importResults" style="width:100%">Импортировать NOVA-DPI-RESULTS.json</button>
         <div id="resultPanel" style="margin-top:14px"><div class="result-empty">Пока нет результатов. Запусти локальный тест и загрузи JSON-отчёт.</div></div>
-        <p class="result-foot">Рейтинг строится по числу успешно открывшихся HTTPS-узлов, затем по среднему времени ответа. Код HTTP 401/403 тоже считается сетевым ответом — это значит, что сервер достигнут, даже если он требует авторизацию.</p>
+        <p class="result-foot">Отчёт показывает, какие HTTPS-узлы ответили при обычном подключении. Код HTTP 401/403 тоже считается сетевым ответом — сервер достигнут, хотя ресурс может требовать авторизацию.</p>
       </div>
       <div class="card">
         <div class="card-head"><h2>История этого браузера</h2><button id="clearHistory" class="btn tertiary" style="min-height:32px;padding:5px 9px;font-size:11px">Очистить</button></div>
@@ -115,7 +114,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
     </div>
   </section>
 </main>
-<footer><div class="shell footer-inner"><span>© 2026 NOVA VPN · DPI BYPASS LAB · BETA</span><span class="warning">Не является VPN. Требует отдельный движок GoodbyeDPI.</span></div></footer>
+<footer><div class="shell footer-inner"><span>© 2026 NOVA VPN · DPI BYPASS LAB · BETA</span><span class="warning">Не является VPN. Диагностика не меняет сетевые настройки.</span></div></footer>
 <script>
 (() => {
   "use strict";
@@ -191,7 +190,7 @@ footer{border-top:1px solid #ffffff14;padding:26px 0 36px;color:var(--muted);fon
     resultPanel.appendChild(list);
     const note = document.createElement("div"); note.className = "result-foot";
     const args = Array.isArray(data.bestProfile.args) ? data.bestProfile.args.join(" ") : "";
-    note.textContent = "Движок: " + (data.engine || "неизвестен") + " · Аргументы: " + (args || "без дополнительных аргументов") + (data.note ? " · " + data.note : "");
+    note.textContent = "Тип проверки: " + (data.engine || "неизвестен") + " · Аргументы DPI не применялись. " + (data.note || "");
     resultPanel.appendChild(note);
     const sorted = [...(data.tests || [])].sort((a,b) => (Number(b.passed)||0) - (Number(a.passed)||0) || (Number(a.avgMs)||999999) - (Number(b.avgMs)||999999));
     if (sorted.length > 1) {
