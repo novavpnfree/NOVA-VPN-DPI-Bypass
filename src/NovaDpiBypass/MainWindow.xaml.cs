@@ -120,7 +120,7 @@ public partial class MainWindow : Window
 
             var allDomains = reportResults.SelectMany(item => item.Domains).ToList();
             var dnsGood = allDomains.Count(item => item.DnsOk);
-            var httpsGood = allDomains.Count(item => item.HttpResponded && item.HttpStatus < 500);
+            var httpsGood = allDomains.Count(item => item.HttpResponded && item.HttpStatus is >= 200 and < 500);
             var average = allDomains.Where(item => item.LatencyMs.HasValue)
                 .Select(item => item.LatencyMs!.Value)
                 .DefaultIfEmpty()
