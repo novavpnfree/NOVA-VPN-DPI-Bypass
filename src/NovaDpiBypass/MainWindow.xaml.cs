@@ -22,7 +22,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         ResultsGrid.ItemsSource = _results;
         AppendLog("NOVA VPN DPI BYPASS запущен.");
-        AppendLog("Режим: диагностика DNS и HTTPS. Сетевой трафик не изменяется.");
+        AppendLog("Режим: проверка DNS и HTTPS выбранных доменов.");
+        AppendLog("Сетевые фильтры и параметры системы не изменяются.");
     }
 
     private void ProviderCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -92,9 +93,9 @@ public partial class MainWindow : Window
         _results.Clear();
         ProgressBar.Value = 0;
         ProgressText.Text = "0%";
-        SummaryText.Text = "Выполняется проверка выбранных адресов…";
+        SummaryText.Text = "Проверяются DNS и HTTPS домены выбранных сервисов…";
         var provider = GetProviderName();
-        AppendLog($"Провайдер: {provider}");
+        AppendLog($"Провайдер для отчёта: {provider}");
         AppendLog($"Выбрано сервисов: {selected.Count}");
 
         var reportResults = new List<ServiceProbeResult>();
@@ -103,29 +104,29 @@ public partial class MainWindow : Window
             for (var index = 0; index < selected.Count; index++)
             {
                 var service = selected[index];
-                StatusText.Text = $"Проверяю {service.Name}…";
-                AppendLog($"Проверка {service.Name}: {service.TestUrl}");
+                StatusText.Text = $"Проверяю {service.Name}: {service.Domains.Count} доменов…";
+                AppendLog($"Проверка {service.Name}: {string.Join(", ", service.Domains)}");
 
                 var result = await _diagnostics.ProbeAsync(service, CancellationToken.None);
                 reportResults.Add(result);
                 _results.Add(result);
 
-                var status = result.HttpResponded ? result.HttpText : result.Detail;
-                AppendLog($"{service.Name}: DNS — {result.DnsText}; HTTPS — {status}; время — {result.LatencyText}");
+                AppendLog($"{service.Name}: DNS {result.DnsText}; HTTPS {result.HttpText}; среднее время {result.LatencyText}");
 
                 var percent = (index + 1d) / selected.Count * 100d;
                 ProgressBar.Value = percent;
                 ProgressText.Text = $"{percent:0}%";
             }
 
-            var dnsGood = reportResults.Count(item => item.DnsOk);
-            var httpsGood = reportResults.Count(item => item.HttpResponded);
-            var average = reportResults.Where(item => item.LatencyMs.HasValue)
+            var allDomains = reportResults.SelectMany(item => item.Domains).ToList();
+            var dnsGood = allDomains.Count(item => item.DnsOk);
+            var httpsGood = allDomains.Count(item => item.HttpResponded && item.HttpStatus < 500);
+            var average = allDomains.Where(item => item.LatencyMs.HasValue)
                 .Select(item => item.LatencyMs!.Value)
                 .DefaultIfEmpty()
                 .Average();
 
-            SummaryText.Text = $"DNS: {dnsGood}/{selected.Count} · HTTPS-ответ: {httpsGood}/{selected.Count}" +
+            SummaryText.Text = $"DNS: {dnsGood}/{allDomains.Count} · HTTPS: {httpsGood}/{allDomains.Count}" +
                                (average > 0 ? $" · Среднее время: {average:0} мс" : "");
             StatusText.Text = "Проверка завершена.";
             AppendLog("Диагностика завершена.");
