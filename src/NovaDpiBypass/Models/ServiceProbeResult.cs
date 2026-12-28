@@ -16,7 +16,7 @@ public sealed class ServiceProbeResult
     public string Service { get; init; } = "";
     public IReadOnlyList<DomainProbeResult> Domains { get; init; } = [];
     public int DnsPassed => Domains.Count(item => item.DnsOk);
-    public int HttpPassed => Domains.Count(item => item.HttpResponded && item.HttpStatus < 500);
+    public int HttpPassed => Domains.Count(item => item.HttpResponded && item.HttpStatus is >= 200 and < 500);
     public string DomainsText => string.Join(", ", Domains.Select(item => item.Domain));
     public string DnsText => $"{DnsPassed}/{Domains.Count}";
     public string HttpText => $"{HttpPassed}/{Domains.Count}";
