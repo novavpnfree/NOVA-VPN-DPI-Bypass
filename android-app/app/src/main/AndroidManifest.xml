@@ -5,8 +5,8 @@
     <application
         android:allowBackup="false"
         android:label="NOVA VPN DPI BYPASS"
-        android:icon="@android:drawable/ic_menu_search"
-        android:roundIcon="@android:drawable/ic_menu_search"
+        android:icon="@drawable/ic_nova"
+        android:roundIcon="@drawable/ic_nova"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.Material.NoActionBar"
         android:usesCleartextTraffic="false">
