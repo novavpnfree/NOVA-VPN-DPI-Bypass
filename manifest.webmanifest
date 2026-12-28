@@ -1,13 +1,13 @@
 {
-  "name": "NOVA WARP GENERATOR",
-  "short_name": "NOVA WARP",
-  "description": "Генератор конфигураций Cloudflare WARP",
+  "name": "NOVA VPN DPI BYPASS",
+  "short_name": "NOVA DPI",
+  "description": "Локальный тестер профилей DPI для Windows",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090711",
-  "theme_color": "#090711",
+  "background_color": "#090812",
+  "theme_color": "#090812",
   "icons": [
     {
       "src": "./favicon.svg",
