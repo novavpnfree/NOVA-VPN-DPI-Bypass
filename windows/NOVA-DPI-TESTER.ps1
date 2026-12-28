@@ -1,13 +1,12 @@
-# NOVA VPN DPI BYPASS — local Windows tester
-# Tests official GoodbyeDPI modes against only the services selected on the website.
-# No drivers, binaries, DNS settings, or Windows services are installed or changed.
+# NOVA VPN DPI BYPASS — local connection diagnostics
+# This module measures normal HTTPS reachability only.
+# It does not change traffic, launch filters, install drivers, or require Administrator access.
 
 $ErrorActionPreference = "Stop"
 $scriptRoot = $PSScriptRoot
 $settingsPath = Join-Path $scriptRoot "NOVA-DPI-SETTINGS.json"
 $resultsPath = Join-Path $scriptRoot "NOVA-DPI-RESULTS.json"
-$domainsPath = Join-Path $scriptRoot "NOVA-DOMAINS.txt"
-$bestCmdPath = Join-Path $scriptRoot "NOVA-BEST-PROFILE.cmd"
+$reportPath = Join-Path $scriptRoot "NOVA-NETWORK-REPORT.txt"
 
 function Write-Info([string]$Message) { Write-Host "[NOVA] $Message" -ForegroundColor Cyan }
 function Write-Warn([string]$Message) { Write-Host "[NOVA] $Message" -ForegroundColor Yellow }
@@ -17,30 +16,8 @@ function Write-Fail([string]$Message) {
     exit 1
 }
 
-# GoodbyeDPI uses WinDivert and requires Administrator privileges.
-$identity = [Security.Principal.WindowsIdentity]::GetCurrent()
-$principal = New-Object Security.Principal.WindowsPrincipal($identity)
-if (-not $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
-    Write-Info "Запрашиваю права администратора для сетевого тестирования…"
-    $argumentLine = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '"'
-    try {
-        Start-Process -FilePath "powershell.exe" -Verb RunAs -ArgumentList $argumentLine -WorkingDirectory $scriptRoot | Out-Null
-    } catch {
-        Write-Fail "Не удалось запросить права администратора."
-    }
-    exit
-}
-
 if (-not (Test-Path -LiteralPath $settingsPath)) {
     Write-Fail "Не найден NOVA-DPI-SETTINGS.json. Сначала выбери провайдера и сервисы на сайте и скачай файл настроек в эту папку."
-}
-
-$binaryPath = Join-Path $scriptRoot "goodbyedpi.exe"
-if (-not (Test-Path -LiteralPath $binaryPath)) {
-    $binaryPath = Join-Path $scriptRoot "GoodbyeDPI.exe"
-}
-if (-not (Test-Path -LiteralPath $binaryPath)) {
-    Write-Fail "Не найден goodbyedpi.exe. Распакуй официальный комплект GoodbyeDPI и положи NOVA-DPI-TESTER.ps1, NOVA-DPI-SETTINGS.json и BAT рядом с goodbyedpi.exe и файлами WinDivert."
 }
 
 try {
@@ -52,43 +29,35 @@ try {
 $serviceCatalog = [ordered]@{
     youtube = @{
         name = "YouTube"
-        domains = @("youtube.com","youtu.be","googlevideo.com","ytimg.com","youtubei.googleapis.com","youtube.googleapis.com")
-        url = "https://www.youtube.com/generate_204"
+        urls = @("https://www.youtube.com/generate_204","https://youtu.be/")
     }
     telegram = @{
         name = "Telegram"
-        domains = @("telegram.org","t.me","telegra.ph","telegram.me","telegram.dog","web.telegram.org")
-        url = "https://telegram.org/"
+        urls = @("https://telegram.org/","https://web.telegram.org/")
     }
     discord = @{
         name = "Discord"
-        domains = @("discord.com","discord.gg","discord.media","discordapp.com","discordapp.net","discordcdn.com")
-        url = "https://discord.com/api/v9/gateway"
+        urls = @("https://discord.com/api/v9/gateway","https://discord.gg/")
     }
     google = @{
         name = "Google"
-        domains = @("google.com","googleapis.com","gstatic.com")
-        url = "https://www.google.com/generate_204"
+        urls = @("https://www.google.com/generate_204","https://www.googleapis.com/")
     }
     whatsapp = @{
         name = "WhatsApp"
-        domains = @("whatsapp.com","whatsapp.net")
-        url = "https://web.whatsapp.com/"
+        urls = @("https://web.whatsapp.com/","https://www.whatsapp.com/")
     }
     tiktok = @{
         name = "TikTok"
-        domains = @("tiktok.com","tiktokcdn.com","tiktokv.com")
-        url = "https://www.tiktok.com/"
+        urls = @("https://www.tiktok.com/","https://www.tiktokcdn.com/")
     }
     roblox = @{
         name = "Roblox"
-        domains = @("roblox.com","rbxcdn.com")
-        url = "https://www.roblox.com/"
+        urls = @("https://www.roblox.com/","https://www.rbxcdn.com/")
     }
     steam = @{
         name = "Steam"
-        domains = @("steampowered.com","steamcommunity.com","steamstatic.com")
-        url = "https://store.steampowered.com/"
+        urls = @("https://store.steampowered.com/","https://steamcommunity.com/")
     }
 }
 
@@ -99,208 +68,132 @@ if ($selected.Count -eq 0) {
 $provider = [string]$settings.provider
 if ([string]::IsNullOrWhiteSpace($provider)) { $provider = "Не указан" }
 
-$domainList = New-Object System.Collections.Generic.List[string]
-foreach ($serviceId in $selected) {
-    foreach ($domain in $serviceCatalog[$serviceId].domains) {
-        if (-not $domainList.Contains($domain)) { $domainList.Add($domain) }
-    }
-}
-$domainList | Set-Content -LiteralPath $domainsPath -Encoding ASCII
-
-$targets = @()
-foreach ($serviceId in $selected) {
-    $entry = $serviceCatalog[$serviceId]
-    $targets += [pscustomobject]@{
-        id = $serviceId
-        name = $entry.name
-        url = $entry.url
-    }
-}
-
 $curlPath = (Get-Command "curl.exe" -ErrorAction SilentlyContinue).Source
 if (-not $curlPath) { Write-Fail "Не найден curl.exe. Используй актуальную Windows 10/11 с системным curl.exe." }
 
-function Test-Targets([string]$Label) {
-    $serviceResults = @()
-    $okCount = 0
-    $latencies = @()
+function Test-Endpoint([string]$Url) {
+    $timer = [System.Diagnostics.Stopwatch]::StartNew()
+    $output = & $curlPath -L --connect-timeout 3 --max-time 6 --silent --show-error --output "NUL" --write-out "%{http_code}|%{time_total}" $Url 2>$null
+    $curlExit = $LASTEXITCODE
+    $timer.Stop()
 
-    foreach ($target in $targets) {
-        $timer = [System.Diagnostics.Stopwatch]::StartNew()
-        $output = & $curlPath -L --connect-timeout 3 --max-time 6 --silent --show-error --output "NUL" --write-out "%{http_code}|%{time_total}" $target.url 2>$null
-        $curlExit = $LASTEXITCODE
-        $timer.Stop()
-
-        $httpCode = "000"
-        $latency = [math]::Round($timer.Elapsed.TotalMilliseconds)
-        if ($output) {
-            $parts = ([string]$output).Trim() -split "\|", 2
-            if ($parts.Count -ge 1 -and $parts[0]) { $httpCode = $parts[0] }
-            if ($parts.Count -ge 2) {
-                $seconds = 0.0
-                if ([double]::TryParse($parts[1], [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$seconds)) {
-                    $latency = [math]::Round($seconds * 1000)
-                }
+    $httpCode = "000"
+    $latency = [math]::Round($timer.Elapsed.TotalMilliseconds)
+    if ($output) {
+        $parts = ([string]$output).Trim() -split "\|", 2
+        if ($parts.Count -ge 1 -and $parts[0]) { $httpCode = $parts[0] }
+        if ($parts.Count -ge 2) {
+            $seconds = 0.0
+            if ([double]::TryParse($parts[1], [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$seconds)) {
+                $latency = [math]::Round($seconds * 1000)
             }
         }
-
-        # Any HTTP response (including 401/403) proves that DNS, TCP and TLS reached the service.
-        $reachable = ($curlExit -eq 0 -and $httpCode -match "^[1-5][0-9][0-9]$")
-        if ($reachable) {
-            $okCount++
-            $latencies += $latency
-        }
-        $serviceResults += [pscustomobject]@{
-            id = $target.id
-            name = $target.name
-            ok = $reachable
-            ms = if ($reachable) { $latency } else { $null }
-            http = $httpCode
-        }
-
-        $mark = if ($reachable) { "OK" } else { "НЕТ" }
-        $colour = if ($reachable) { "Green" } else { "DarkYellow" }
-        Write-Host ("  {0,-12} {1,-4} {2,5} ms  HTTP {3}" -f $target.name,$mark,$latency,$httpCode) -ForegroundColor $colour
     }
-
-    $average = if ($latencies.Count -gt 0) { [math]::Round(($latencies | Measure-Object -Average).Average) } else { 999999 }
     [pscustomobject]@{
-        id = $Label
-        passed = $okCount
-        total = $targets.Count
-        percent = [math]::Round(($okCount / $targets.Count) * 100)
-        avgMs = $average
-        services = $serviceResults
+        ok = ($curlExit -eq 0 -and $httpCode -match "^[1-5][0-9][0-9]$")
+        ms = $latency
+        http = $httpCode
+        url = $Url
     }
 }
 
-$tests = @()
 Write-Host ""
+Write-Info "NOVA — диагностика обычного HTTPS-подключения"
 Write-Info "Провайдер: $provider"
-Write-Info ("Сервисы: " + (($targets | ForEach-Object { $_.name }) -join ", "))
-Write-Info "Проверяю прямое подключение без DPI-модуля…"
-$baseline = Test-Targets "direct"
-$baseline | Add-Member -NotePropertyName name -NotePropertyValue "Без DPI-профиля"
-$baseline | Add-Member -NotePropertyName args -NotePropertyValue @()
-$tests += $baseline
+Write-Info ("Сервисы: " + (($selected | ForEach-Object { $serviceCatalog[$_].name }) -join ", "))
+Write-Info "Сетевые настройки не меняются. Проверяются только выбранные публичные HTTPS-адреса."
+Write-Host ""
 
-if ($baseline.passed -lt $baseline.total) {
-    $profiles = @(
-        [pscustomobject]@{ id="mode-6"; name="NOVA Balanced 6"; args=@("-6") }
-        [pscustomobject]@{ id="mode-7"; name="NOVA Balanced 7"; args=@("-7") }
-        [pscustomobject]@{ id="mode-8"; name="NOVA Compatibility 8"; args=@("-8") }
-        [pscustomobject]@{ id="mode-9"; name="NOVA QUIC fallback 9"; args=@("-9") }
-    )
+$serviceResults = @()
+$successfulTimes = @()
+$passedCount = 0
 
-    $index = 0
-    foreach ($profile in $profiles) {
-        $index++
-        Write-Host ""
-        Write-Info ("Профиль {0}/{1}: {2} {3}" -f $index,$profiles.Count,$profile.name,($profile.args -join " "))
-        $process = $null
-        try {
-            $argumentList = @($profile.args) + @("--blacklist", ('"' + $domainsPath + '"'))
-            $process = Start-Process -FilePath $binaryPath -ArgumentList $argumentList -WorkingDirectory $scriptRoot -PassThru -NoNewWindow -ErrorAction Stop
-            Start-Sleep -Milliseconds 1800
-
-            if ($process.HasExited) {
-                Write-Warn "GoodbyeDPI завершился сразу. Проверь версию, комплект WinDivert и запуск от администратора."
-                $result = [pscustomobject]@{
-                    id=$profile.id; name=$profile.name; args=$profile.args
-                    passed=0; total=$targets.Count; percent=0; avgMs=999999
-                    services=@(); error="Процесс завершился при запуске"
-                }
-            } else {
-                $result = Test-Targets $profile.id
-                $result | Add-Member -NotePropertyName name -NotePropertyValue $profile.name
-                $result | Add-Member -NotePropertyName args -NotePropertyValue $profile.args
-            }
-            $tests += $result
-        } catch {
-            Write-Warn ("Не удалось запустить профиль: " + $_.Exception.Message)
-            $tests += [pscustomobject]@{
-                id=$profile.id; name=$profile.name; args=$profile.args
-                passed=0; total=$targets.Count; percent=0; avgMs=999999
-                services=@(); error=$_.Exception.Message
-            }
-        } finally {
-            if ($process -and -not $process.HasExited) {
-                try { Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue } catch {}
-                Start-Sleep -Milliseconds 900
-            }
-        }
+foreach ($serviceId in $selected) {
+    $entry = $serviceCatalog[$serviceId]
+    Write-Info ("Проверка: " + $entry.name)
+    $endpointResults = @()
+    foreach ($url in $entry.urls) {
+        $endpoint = Test-Endpoint $url
+        $endpointResults += $endpoint
+        $mark = if ($endpoint.ok) { "OK" } else { "НЕТ" }
+        $colour = if ($endpoint.ok) { "Green" } else { "DarkYellow" }
+        Write-Host ("  {0,-4} {1,5} ms  HTTP {2}  {3}" -f $mark,$endpoint.ms,$endpoint.http,$url) -ForegroundColor $colour
+        if ($endpoint.ok) { $successfulTimes += $endpoint.ms }
     }
-} else {
-    Write-Info "Все выбранные сервисы доступны без DPI-профиля. Дополнительное вмешательство не требуется."
-}
-
-$successfulTests = @($tests | Where-Object { $_.passed -gt 0 })
-if ($successfulTests.Count -gt 0) {
-    $best = $successfulTests | Sort-Object -Property @{Expression="passed";Descending=$true}, @{Expression="avgMs";Descending=$false} | Select-Object -First 1
-} else {
-    $best = [pscustomobject]@{
-        id = "none"; name = "Рабочий профиль не найден"; args = @()
-        passed = 0; total = $targets.Count; percent = 0; avgMs = 999999; services = @()
+    $serviceOk = (@($endpointResults | Where-Object { $_.ok }).Count -gt 0)
+    if ($serviceOk) { $passedCount++ }
+    $serviceResults += [pscustomobject]@{
+        id = $serviceId
+        name = $entry.name
+        ok = $serviceOk
+        ms = if ($serviceOk) {
+            $goodTimes = @($endpointResults | Where-Object { $_.ok } | ForEach-Object { $_.ms })
+            [math]::Round(($goodTimes | Measure-Object -Average).Average)
+        } else { $null }
+        endpoints = $endpointResults
     }
 }
 
-if ($best.id -eq "direct") {
-    @(
-        "@echo off"
-        "chcp 65001 >nul"
-        "echo NOVA DPI: выбранные сервисы доступны без дополнительного профиля."
-        "echo Не запускай GoodbyeDPI без необходимости."
-        "pause"
-    ) | Set-Content -LiteralPath $bestCmdPath -Encoding UTF8
-} elseif ($best.id -eq "none") {
-    @(
-        "@echo off"
-        "chcp 65001 >nul"
-        "echo NOVA DPI: ни один тестовый режим не подтвердил доступность выбранных сервисов."
-        "echo Проверь DNS, доступность сайтов, версию GoodbyeDPI и отчёт NOVA-DPI-RESULTS.json."
-        "pause"
-    ) | Set-Content -LiteralPath $bestCmdPath -Encoding UTF8
-} else {
-    $argsText = ($best.args -join " ")
-    @(
-        "@echo off"
-        "chcp 65001 >nul"
-        "cd /d ""%~dp0"""
-        "if not exist ""%~dp0goodbyedpi.exe"" (echo Не найден goodbyedpi.exe & pause & exit /b 1)"
-        """%~dp0goodbyedpi.exe"" $argsText --blacklist ""%~dp0NOVA-DOMAINS.txt"""
-    ) | Set-Content -LiteralPath $bestCmdPath -Encoding UTF8
+$average = if ($successfulTimes.Count -gt 0) { [math]::Round(($successfulTimes | Measure-Object -Average).Average) } else { $null }
+$percent = [math]::Round(($passedCount / $selected.Count) * 100)
+$test = [pscustomobject]@{
+    id = "direct"
+    name = "Обычное HTTPS-подключение"
+    passed = $passedCount
+    total = $selected.Count
+    percent = $percent
+    avgMs = $average
+    args = @()
+    services = $serviceResults
 }
+$testedAt = (Get-Date).ToUniversalTime().ToString("o")
 
 $resultDocument = [ordered]@{
     app = "NOVA VPN DPI BYPASS"
     version = "0.1.0"
-    engine = "GoodbyeDPI"
+    engine = "Windows curl.exe diagnostics"
     provider = $provider
-    testedAt = (Get-Date).ToUniversalTime().ToString("o")
+    testedAt = $testedAt
     services = $selected
     bestProfile = [ordered]@{
-        id = $best.id
-        name = $best.name
-        args = @($best.args)
-        passed = $best.passed
-        total = $best.total
-        percent = $best.percent
-        avgMs = if ($best.avgMs -eq 999999) { $null } else { $best.avgMs }
+        id = "direct"
+        name = "Обычное HTTPS-подключение"
+        args = @()
+        passed = $passedCount
+        total = $selected.Count
+        percent = $percent
+        avgMs = $average
     }
-    tests = @($tests)
-    note = "Проверка оценивает доступность HTTPS-узлов в момент теста. Результат зависит от DNS, маршрута, нагрузки и версии GoodbyeDPI."
+    tests = @($test)
+    note = "Отчёт показывает только доступность HTTPS-узлов при обычном подключении. DPI-параметры не подбираются и сетевой трафик не изменяется."
 }
-$resultDocument | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $resultsPath -Encoding UTF8
+$resultDocument | ConvertTo-Json -Depth 9 | Set-Content -LiteralPath $resultsPath -Encoding UTF8
+
+$lines = @(
+    "NOVA VPN DPI BYPASS — Network Report"
+    "Provider: $provider"
+    "Tested UTC: $testedAt"
+    "Reachable services: $passedCount/$($selected.Count) ($percent%)"
+    "Average successful HTTPS response: $average ms"
+    ""
+)
+foreach ($service in $serviceResults) {
+    $status = if ($service.ok) { "AVAILABLE" } else { "NO RESPONSE" }
+    $lines += ("{0}: {1} ({2} ms)" -f $service.name,$status,$service.ms)
+    foreach ($endpoint in $service.endpoints) {
+        $lines += ("  HTTP {0} | {1} ms | {2}" -f $endpoint.http,$endpoint.ms,$endpoint.url)
+    }
+}
+$lines += ""
+$lines += "This report measures normal HTTPS reachability only. It does not test or apply DPI bypass settings."
+$lines | Set-Content -LiteralPath $reportPath -Encoding UTF8
 
 Write-Host ""
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor DarkGray
-Write-Info ("ЛУЧШИЙ РЕЗУЛЬТАТ: {0}" -f $best.name)
-Write-Info ("Доступно сервисов: {0}/{1} ({2}%)" -f $best.passed,$best.total,$best.percent)
-if ($best.avgMs -ne 999999) { Write-Info ("Среднее время успешных проверок: {0} мс" -f $best.avgMs) }
+Write-Info ("Доступно сервисов: {0}/{1} ({2}%)" -f $passedCount,$selected.Count,$percent)
+if ($null -ne $average) { Write-Info ("Среднее время успешных HTTPS-ответов: {0} мс" -f $average) }
 Write-Info "Сохранено:"
 Write-Host "  NOVA-DPI-RESULTS.json"
-Write-Host "  NOVA-BEST-PROFILE.cmd"
-Write-Host "  NOVA-DOMAINS.txt"
-Write-Warn "Профиль не включается автоматически. Проверь отчёт, затем при необходимости запусти NOVA-BEST-PROFILE.cmd от имени администратора."
-Write-Warn "Если сеть работает хуже или появились проблемы, закрой консоль GoodbyeDPI и удали профиль из автозапуска, если добавлял его вручную."
+Write-Host "  NOVA-NETWORK-REPORT.txt"
+Write-Warn "Это диагностика соединения. Она не включает обход DPI и не меняет параметры сети."
 Read-Host "Нажми Enter для выхода" | Out-Null
