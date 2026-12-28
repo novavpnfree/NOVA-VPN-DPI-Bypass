@@ -234,8 +234,15 @@ if ($baseline.passed -lt $baseline.total) {
     Write-Info "Все выбранные сервисы доступны без DPI-профиля. Дополнительное вмешательство не требуется."
 }
 
-$best = $tests | Sort-Object -Property @{Expression="passed";Descending=$true}, @{Expression="avgMs";Descending=$false} | Select-Object -First 1
-if (-not $best) { Write-Fail "Не удалось получить результаты тестирования." }
+$successfulTests = @($tests | Where-Object { $_.passed -gt 0 })
+if ($successfulTests.Count -gt 0) {
+    $best = $successfulTests | Sort-Object -Property @{Expression="passed";Descending=$true}, @{Expression="avgMs";Descending=$false} | Select-Object -First 1
+} else {
+    $best = [pscustomobject]@{
+        id = "none"; name = "Рабочий профиль не найден"; args = @()
+        passed = 0; total = $targets.Count; percent = 0; avgMs = 999999; services = @()
+    }
+}
 
 if ($best.id -eq "direct") {
     @(
@@ -243,6 +250,14 @@ if ($best.id -eq "direct") {
         "chcp 65001 >nul"
         "echo NOVA DPI: выбранные сервисы доступны без дополнительного профиля."
         "echo Не запускай GoodbyeDPI без необходимости."
+        "pause"
+    ) | Set-Content -LiteralPath $bestCmdPath -Encoding UTF8
+} elseif ($best.id -eq "none") {
+    @(
+        "@echo off"
+        "chcp 65001 >nul"
+        "echo NOVA DPI: ни один тестовый режим не подтвердил доступность выбранных сервисов."
+        "echo Проверь DNS, доступность сайтов, версию GoodbyeDPI и отчёт NOVA-DPI-RESULTS.json."
         "pause"
     ) | Set-Content -LiteralPath $bestCmdPath -Encoding UTF8
 } else {
