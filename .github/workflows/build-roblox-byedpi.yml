@@ -1,0 +1,90 @@
+name: Build NOVA Roblox DPI (ByeDPI PC)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-roblox-byedpi.yml"
+      - "docs/ROBLOX-DPI-WINDOWS.md"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-roblox-dpi:
+    name: Build Windows x64 package
+    runs-on: windows-latest
+    steps:
+      - name: Checkout NOVA repository
+        uses: actions/checkout@v4
+
+      - name: Checkout upstream ByeDPI-PC source
+        uses: actions/checkout@v4
+        with:
+          repository: anomal3/ByeDPI-PC
+          ref: main
+          path: upstream
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build upstream app and verified engines
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Push-Location upstream
+          try {
+            & .\scripts\publish.ps1 -Rid win-x64
+            if ($LASTEXITCODE -ne 0) {
+              throw "ByeDPI-PC publish script failed with exit code $LASTEXITCODE"
+            }
+
+            $sourceCommit = (git rev-parse HEAD).Trim()
+            $builtZip = Get-ChildItem .\dist -Filter "ByeDPI-PC-*-win-x64.zip" |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 1
+            if (-not $builtZip) {
+              throw "The upstream Windows ZIP was not created."
+            }
+
+            $workspace = $env:GITHUB_WORKSPACE
+            $staging = Join-Path $workspace "roblox-package"
+            if (Test-Path $staging) {
+              Remove-Item $staging -Recurse -Force
+            }
+            New-Item -ItemType Directory -Path $staging | Out-Null
+            Expand-Archive -Path $builtZip.FullName -DestinationPath $staging -Force
+
+            Copy-Item (Join-Path $workspace "docs\ROBLOX-DPI-WINDOWS.md") (Join-Path $staging "ROBLOX-SETUP.md") -Force
+
+            @"
+Upstream project: https://github.com/anomal3/ByeDPI-PC
+Upstream source commit: $sourceCommit
+Exact source: https://github.com/anomal3/ByeDPI-PC/tree/$sourceCommit
+Source archive: NOVA-ROBLOX-DPI-SOURCE.zip
+The upstream application is distributed under GPL-3.0. Its original
+README.md and LICENSE are included in this package.
+"@ | Set-Content (Join-Path $staging "NOVA-SOURCE.txt") -Encoding UTF8
+
+            Compress-Archive -Path (Join-Path $staging "*") -DestinationPath (Join-Path $workspace "NOVA-ROBLOX-DPI-WINDOWS-x64.zip") -Force
+            git archive --format=zip --output (Join-Path $workspace "NOVA-ROBLOX-DPI-SOURCE.zip") HEAD
+          }
+          finally {
+            Pop-Location
+          }
+
+      - name: Publish Roblox DPI beta release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: roblox-beta-latest
+          name: NOVA Roblox DPI — Windows x64
+          prerelease: true
+          make_latest: false
+          files: |
+            NOVA-ROBLOX-DPI-WINDOWS-x64.zip
+            NOVA-ROBLOX-DPI-SOURCE.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: false
