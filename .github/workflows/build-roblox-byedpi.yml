@@ -60,14 +60,15 @@ jobs:
 
             Copy-Item (Join-Path $workspace "docs\ROBLOX-DPI-WINDOWS.md") (Join-Path $staging "ROBLOX-SETUP.md") -Force
 
-            @"
-Upstream project: https://github.com/anomal3/ByeDPI-PC
-Upstream source commit: $sourceCommit
-Exact source: https://github.com/anomal3/ByeDPI-PC/tree/$sourceCommit
-Source archive: NOVA-ROBLOX-DPI-SOURCE.zip
-The upstream application is distributed under GPL-3.0. Its original
-README.md and LICENSE are included in this package.
-"@ | Set-Content (Join-Path $staging "NOVA-SOURCE.txt") -Encoding UTF8
+            $sourceLines = @(
+              "Upstream project: https://github.com/anomal3/ByeDPI-PC",
+              "Upstream source commit: $sourceCommit",
+              "Exact source: https://github.com/anomal3/ByeDPI-PC/tree/$sourceCommit",
+              "Source archive: NOVA-ROBLOX-DPI-SOURCE.zip",
+              "The upstream application is distributed under GPL-3.0. Its original",
+              "README.md and LICENSE are included in this package."
+            )
+            $sourceLines | Set-Content (Join-Path $staging "NOVA-SOURCE.txt") -Encoding UTF8
 
             Compress-Archive -Path (Join-Path $staging "*") -DestinationPath (Join-Path $workspace "NOVA-ROBLOX-DPI-WINDOWS-x64.zip") -Force
             git archive --format=zip --output (Join-Path $workspace "NOVA-ROBLOX-DPI-SOURCE.zip") HEAD
