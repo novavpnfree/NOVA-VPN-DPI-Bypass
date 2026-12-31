@@ -3,672 +3,705 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="NOVA NEW YEAR 2027 — AMOLED обратный отсчёт, мировые часы, письмо в будущее, цели, пожелания и лёгкий салют.">
-  <title>NOVA NEW YEAR 2027 — Встречаем вместе</title>
+  <meta name="theme-color" content="#0c0818">
+  <meta name="description" content="NOVA NEW YEAR — красивый обратный отсчёт до Нового года с анимациями, частицами и конфетти. Выберите регион и следите за временем до полуночи.">
+  <title>NOVA NEW YEAR — Обратный отсчёт до Нового года ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #000000;
-      --panel: rgba(8, 8, 12, .94);
-      --line: rgba(255,255,255,.12);
-      --text: #fbf8ff;
-      --muted: #a99dbb;
-      --purple: #ad8aff;
-      --pink: #f0a2ff;
-      --gold: #ffd99a;
+      --bg: #0b0715;
+      --panel: rgba(24, 17, 42, .74);
+      --line: rgba(255,255,255,.11);
+      --text: #f8f4ff;
+      --muted: #aaa0bd;
+      --purple: #a78bfa;
+      --pink: #ed9bff;
+      --gold: #ffd700;
+      --glow-purple: rgba(167, 139, 250, .3);
+      --glow-pink: rgba(237, 155, 255, .2);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+
     body {
       min-height: 100vh;
-      margin: 0;
       overflow-x: hidden;
       color: var(--text);
       background:
-        radial-gradient(ellipse at 50% -8%, rgba(129, 72, 197, .34), transparent 48%),
-        radial-gradient(ellipse at 0% 92%, rgba(73, 41, 135, .20), transparent 39%),
-        radial-gradient(ellipse at 100% 75%, rgba(153, 56, 152, .14), transparent 35%),
-        linear-gradient(145deg, #080510 0%, #110a20 50%, #090612 100%);
-      font-family: "Segoe UI Variable", "SF Pro Display", "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-optical-sizing: auto;
-      font-feature-settings: "ss01" on, "cv11" on;
-      text-rendering: optimizeLegibility;
+        radial-gradient(ellipse at 50% 12%, rgba(113, 62, 174, .32), transparent 42%),
+        radial-gradient(ellipse at 8% 85%, rgba(69, 41, 126, .22), transparent 38%),
+        radial-gradient(ellipse at 92% 45%, rgba(139, 92, 246, .12), transparent 35%),
+        linear-gradient(145deg, #090611 0%, #100a20 48%, #090713 100%);
+      font-family: 'Inter', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    body::before, body::after {
+
+    /* Animated star field */
+    body::before {
       position: fixed;
       inset: 0;
       z-index: 0;
-      content: "";
       pointer-events: none;
-    }
-    body::before {
-      opacity: .55;
+      content: "";
+      opacity: .5;
       background-image:
         radial-gradient(1px 1px at 8% 16%, #fff 50%, transparent 100%),
-        radial-gradient(1px 1px at 22% 72%, #d9c4ff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 22% 72%, #d9c4ff 50%, transparent 100%),
         radial-gradient(2px 2px at 79% 22%, #fff 50%, transparent 100%),
         radial-gradient(1px 1px at 91% 66%, #d9c4ff 50%, transparent 100%),
-        radial-gradient(1px 1px at 62% 84%, #fff 50%, transparent 100%),
-        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%);
-      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px;
-      animation: stars 9s ease-in-out infinite alternate;
+        radial-gradient(1.5px 1.5px at 62% 84%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 45%, #fff 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 55% 12%, #c9b3ff 50%, transparent 100%),
+        radial-gradient(1px 1px at 73% 55%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 45% 90%, #e7c8ff 50%, transparent 100%);
+      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px, 350px 320px, 480px 440px, 400px 380px, 520px 470px;
+      animation: shimmer 8s ease-in-out infinite alternate;
     }
-    body::after {
-      opacity: .13;
-      background: repeating-linear-gradient(115deg, transparent 0 95px, rgba(205,174,255,.07) 96px, transparent 97px 190px);
-      mask-image: linear-gradient(to bottom, transparent, black 30%, transparent 90%);
-      animation: scan 18s linear infinite;
-    }
-    #fireworks {
+
+    /* Particles canvas */
+    #particles-canvas {
       position: fixed;
       inset: 0;
-      z-index: 20;
-      width: 100%;
-      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
       pointer-events: none;
       opacity: 0;
-      transition: opacity .7s ease;
+      transition: opacity .5s;
     }
-    #fireworks.active { opacity: 1; }
-    .aurora {
+    #confetti-canvas.active { opacity: 1; }
+
+    .glow {
       position: fixed;
       z-index: 0;
-      width: 65vw;
-      height: 35vw;
-      min-width: 380px;
-      min-height: 230px;
+      width: 400px;
+      height: 400px;
       border-radius: 50%;
-      filter: blur(90px);
+      filter: blur(100px);
       pointer-events: none;
-      opacity: .15;
-      mix-blend-mode: screen;
-      animation: aurora 18s ease-in-out infinite alternate;
+      opacity: .22;
+      animation: glowPulse 6s ease-in-out infinite alternate;
     }
-    .aurora.a { top: -13%; left: -22%; background: #8751ff; }
-    .aurora.b { right: -25%; bottom: -18%; background: #cf4bcb; animation-delay: -8s; }
-    .aurora.c { top: 38%; left: 28%; width: 45vw; height: 25vw; background: #396cda; opacity: .08; animation-delay: -4s; }
+    .glow.one { top: 12%; left: -210px; background: #8b5cf6; }
+    .glow.two { right: -220px; bottom: 2%; background: #d946ef; opacity: .15; animation-delay: -3s; }
+    .glow.three { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #6366f1; opacity: .08; width: 600px; height: 600px; animation-delay: -1.5s; }
+
     .page {
       position: relative;
       z-index: 1;
       display: flex;
       min-height: 100vh;
       flex-direction: column;
-      width: min(1120px, calc(100% - 44px));
+      width: min(1180px, calc(100% - 44px));
       margin: 0 auto;
     }
+
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 26px 0;
+      padding: 28px 0;
     }
-    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); transition: transform .3s; }
+    .brand:hover { transform: scale(1.03); }
     .brand-mark {
-      position: relative;
       display: grid;
-      width: 43px;
-      height: 43px;
+      width: 42px;
+      height: 42px;
       place-items: center;
-      overflow: hidden;
-      border: 1px solid rgba(218,196,255,.43);
-      border-radius: 15px;
-      color: white;
-      background: linear-gradient(145deg, rgba(180,139,255,.34), rgba(108,67,165,.12));
-      box-shadow: 0 0 35px rgba(165,120,255,.24), inset 0 1px rgba(255,255,255,.2);
-      font-size: 24px;
-      animation: markPulse 4s ease-in-out infinite;
+      border: 1px solid rgba(218,196,255,.4);
+      border-radius: 14px;
+      color: #fff;
+      background: linear-gradient(145deg, rgba(180,139,255,.3), rgba(108,67,165,.15));
+      box-shadow: 0 0 35px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18);
+      font-size: 22px;
+      animation: markGlow 3s ease-in-out infinite alternate;
     }
-    .brand-mark::after {
-      position: absolute;
-      top: -70%;
-      left: -35%;
-      width: 28%;
-      height: 240%;
-      content: "";
-      background: rgba(255,255,255,.45);
-      filter: blur(5px);
-      transform: rotate(28deg);
-      animation: shine 6s ease-in-out infinite;
-    }
-    .brand-name { display: block; font-size: 14px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; }
-    .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .17em; }
-    .header-right { display: flex; align-items: center; gap: 10px; }
+    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: .2em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
+
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+
     .live {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: 9px 14px;
       border: 1px solid var(--line);
       border-radius: 999px;
-      color: #ded1f8;
-      background: rgba(255,255,255,.045);
-      box-shadow: inset 0 1px rgba(255,255,255,.07);
-      font-size: 10px;
-      font-weight: 750;
-      letter-spacing: .12em;
+      color: #d9c9f6;
+      background: rgba(255,255,255,.04);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .1em;
       text-transform: uppercase;
-      backdrop-filter: blur(12px);
+      transition: background .3s, border-color .3s;
     }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #a9f5c8;
-      box-shadow: 0 0 13px #83f0b1;
-      animation: livePulse 1.8s ease-in-out infinite;
+    .live:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9f2ce; box-shadow: 0 0 14px #8de8b4; animation: livePulse 2s ease-in-out infinite; }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      color: #d5c8e9;
+      background: rgba(255,255,255,.04);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .3s;
     }
-    main { display: grid; flex: 1; place-items: center; padding: 30px 0 58px; }
-    .content { width: 100%; max-width: 930px; text-align: center; }
+    .share-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(201,167,255,.5); transform: translateY(-1px); }
+    .share-btn:active { transform: translateY(0); }
+
+    main { display: grid; flex: 1; place-items: center; padding: 20px 0 50px; }
+
+    .content { width: 100%; max-width: 940px; text-align: center; }
+
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
-      margin-bottom: 23px;
-      color: #c9afff;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: .3em;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: #c6aafa;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .25em;
       text-transform: uppercase;
+      animation: fadeInUp .8s ease-out;
     }
-    .eyebrow::before, .eyebrow::after { width: 32px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #b18aff); }
+    .eyebrow::before, .eyebrow::after { width: 32px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #9c78d8); }
     .eyebrow::after { transform: rotate(180deg); }
+
     h1 {
       margin: 0;
-      font-size: clamp(52px, 9.2vw, 104px);
-      line-height: .94;
-      font-weight: 850;
-      letter-spacing: -.075em;
+      font-size: clamp(40px, 8vw, 86px);
+      line-height: .97;
+      font-weight: 900;
+      letter-spacing: -.06em;
       text-wrap: balance;
-      text-shadow: 0 12px 55px rgba(139,94,221,.16);
+      animation: fadeInUp .8s ease-out .1s both;
     }
-    h1 .gradient {
+    h1 span {
       display: block;
-      margin-top: 12px;
+      margin-top: 10px;
       color: transparent;
-      background: linear-gradient(100deg, #fff 4%, #d9c4ff 38%, #f0b0ff 68%, #ffe2b2 100%);
+      background: linear-gradient(100deg, #fff 8%, #d8c0ff 48%, #eeafff 88%);
       -webkit-background-clip: text;
       background-clip: text;
-      filter: drop-shadow(0 0 30px rgba(218,157,255,.15));
+      background-size: 200% 100%;
+      animation: gradientShift 4s ease-in-out infinite alternate;
     }
+
     .intro {
-      max-width: 590px;
-      margin: 26px auto 38px;
-      color: #b8adc9;
-      font-size: clamp(14px, 1.55vw, 17px);
-      line-height: 1.85;
-      font-weight: 450;
-      letter-spacing: .012em;
-      text-wrap: pretty;
+      max-width: 540px;
+      margin: 24px auto 36px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      animation: fadeInUp .8s ease-out .2s both;
     }
+
     .countdown-card {
       position: relative;
       isolation: isolate;
-      padding: clamp(23px, 5vw, 48px);
+      padding: clamp(26px, 5vw, 52px);
       overflow: hidden;
       border: 1px solid rgba(219,198,255,.2);
-      border-radius: 31px;
-      background: linear-gradient(135deg, rgba(255,255,255,.085), rgba(255,255,255,.018)), var(--panel);
-      box-shadow: 0 38px 110px rgba(0,0,0,.42), 0 0 90px rgba(135,84,205,.15), inset 0 1px rgba(255,255,255,.15);
-      backdrop-filter: blur(27px);
-      -webkit-backdrop-filter: blur(27px);
-      transition: border-color .7s, box-shadow .7s, transform .7s;
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        var(--panel);
+      box-shadow: 0 40px 120px rgba(0,0,0,.45), 0 0 80px rgba(135,84,205,.15), inset 0 1px rgba(255,255,255,.13);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      animation: fadeInUp .8s ease-out .3s both;
+      transition: box-shadow .4s;
+    }
+    .countdown-card:hover {
+      box-shadow: 0 45px 130px rgba(0,0,0,.5), 0 0 100px rgba(135,84,205,.2), inset 0 1px rgba(255,255,255,.15);
     }
     .countdown-card::before {
       position: absolute;
       z-index: -1;
-      top: -190px;
+      top: -180px;
       left: 50%;
-      width: 520px;
-      height: 330px;
+      width: 480px;
+      height: 300px;
       border-radius: 50%;
       content: "";
-      background: rgba(151,101,227,.19);
-      filter: blur(85px);
+      background: rgba(151,101,227,.16);
+      filter: blur(80px);
       transform: translateX(-50%);
-      transition: background 1s, opacity 1s;
+      animation: cardGlow 5s ease-in-out infinite alternate;
     }
-    .countdown-card::after {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      border-radius: inherit;
-      content: "";
-      pointer-events: none;
-      background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,.035) 45%, transparent 65%);
-      transform: translateX(-120%);
-      animation: cardShine 9s ease-in-out infinite;
+
+    .card-label {
+      color: #bca9d8;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      transition: color .3s;
     }
-    .card-label { color: #c6b2e2; font-size: 10px; font-weight: 800; letter-spacing: .24em; }
+    .card-label.celebrating { color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,.4); }
+
     .timer {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(8px, 2vw, 17px);
-      margin: 29px 0 26px;
+      gap: clamp(8px, 2vw, 20px);
+      margin: 30px 0 36px;
     }
+
     .time-unit {
       position: relative;
       min-width: 0;
-      padding: 25px 8px 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.105);
+      padding: 26px 10px 22px;
+      border: 1px solid rgba(255,255,255,.1);
       border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
-      box-shadow: inset 0 1px rgba(255,255,255,.07), 0 12px 32px rgba(0,0,0,.1);
-      transition: background .3s, border-color .3s, transform .3s;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 20px rgba(0,0,0,.2);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      overflow: hidden;
     }
     .time-unit::before {
-      position: absolute;
-      top: 0;
-      left: 15%;
-      width: 70%;
-      height: 1px;
       content: "";
-      background: linear-gradient(90deg, transparent, rgba(226,202,255,.75), transparent);
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(167,139,250,.08), transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
     }
+    .time-unit:hover {
+      transform: translateY(-3px);
+      box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 30px rgba(139,92,246,.15);
+      border-color: rgba(167,139,250,.3);
+    }
+    .time-unit:hover::before { opacity: 1; }
+
     .time-value {
       display: block;
       color: #fff;
-      font-family: "Segoe UI Variable", "SF Pro Display", "Aptos Display", "Inter", ui-sans-serif, system-ui, sans-serif;
-      font-variant-numeric: tabular-nums lining-nums;
-      font-size: clamp(38px, 7.5vw, 74px);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(36px, 7vw, 72px);
       line-height: 1;
-      font-weight: 780;
-      letter-spacing: -.06em;
+      font-weight: 800;
+      letter-spacing: -.05em;
       text-shadow: 0 0 30px rgba(206,172,255,.2);
+      transition: transform .15s, text-shadow .3s;
     }
-    .time-label { display: block; margin-top: 12px; color: #afa2c2; font-size: 9px; font-weight: 750; letter-spacing: .18em; text-transform: uppercase; }
-    .progress-wrap { margin: 0 2px 30px; text-align: left; }
-    .progress-meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 9px; color: #9e91b3; font-size: 10px; letter-spacing: .06em; }
-    .progress-meta strong { color: #d9c8f5; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .progress-track { height: 5px; overflow: hidden; border-radius: 999px; background: rgba(255,255,255,.08); box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
+    .time-value.flip {
+      animation: flipDigit .4s ease-out;
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 13px;
+      color: #a99dbb;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    /* Progress bar */
+    .progress-section {
+      margin-bottom: 28px;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #9989b0;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+    .progress-label strong { color: #d4c4f0; }
+    .progress-bar {
+      position: relative;
+      height: 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.06);
+      overflow: hidden;
+    }
     .progress-fill {
-      width: 0%;
-      height: 100%;
+      position: absolute;
+      inset: 0;
       border-radius: inherit;
-      background: linear-gradient(90deg, #8864ed, #ce8aff 62%, #ffe0b0);
-      box-shadow: 0 0 16px rgba(201,143,255,.6);
-      transition: width .8s ease;
+      background: linear-gradient(90deg, #8b5cf6, #d946ef, #f59e0b);
+      background-size: 200% 100%;
+      animation: progressGradient 3s ease-in-out infinite alternate;
+      transform-origin: left;
+      transition: transform .8s cubic-bezier(.4, 0, .2, 1);
     }
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(217,70,239,.6), 0 0 25px rgba(139,92,246,.4);
+    }
+
     .region-area {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 24px;
+      gap: 14px;
+      padding-top: 26px;
       border-top: 1px solid rgba(255,255,255,.09);
     }
     .region-copy { display: flex; flex-direction: column; gap: 5px; text-align: left; }
-    .region-title { color: #eee5fb; font-size: 12px; font-weight: 750; }
-    .region-hint { color: #9c90ae; font-size: 10px; }
+    .region-title { color: #e7ddf7; font-size: 12px; font-weight: 700; }
+    .region-hint { color: #9589a8; font-size: 11px; }
+
     .select-wrap { position: relative; min-width: min(100%, 280px); }
     select {
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      padding: 13px 42px 13px 15px;
+      padding: 14px 44px 14px 16px;
       border: 1px solid rgba(204,177,255,.25);
-      border-radius: 13px;
+      border-radius: 14px;
       outline: none;
-      color: #f7f0ff;
-      background: rgba(12,8,24,.9);
+      color: #f6efff;
+      background: rgba(12,8,24,.88);
       font: inherit;
-      font-size: 12px;
+      font-size: 13px;
       cursor: pointer;
-      transition: border-color .2s, box-shadow .2s, background .2s;
+      transition: border-color .25s, box-shadow .25s, transform .2s;
     }
-    select:hover, select:focus { border-color: rgba(201,167,255,.72); background: rgba(22,14,38,.98); box-shadow: 0 0 0 3px rgba(167,139,250,.1); }
+    select:hover { border-color: rgba(201,167,255,.6); box-shadow: 0 0 0 3px rgba(167,139,250,.12); }
+    select:focus { border-color: rgba(201,167,255,.8); box-shadow: 0 0 0 4px rgba(167,139,250,.18); transform: translateY(-1px); }
     select option, select optgroup { color: #f6efff; background: #171025; }
-    .select-arrow { position: absolute; top: 50%; right: 15px; color: #c9b3ed; pointer-events: none; transform: translateY(-50%); }
-    .local-button, .firework-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 43px;
-      padding: 11px 15px;
+    .select-arrow {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      color: #c9b3ed;
+      pointer-events: none;
+      transform: translateY(-50%);
+      transition: transform .2s;
+    }
+
+    .local-button {
+      padding: 13px 16px;
       border: 1px solid rgba(255,255,255,.13);
-      border-radius: 13px;
-      color: #e0d4f3;
+      border-radius: 14px;
+      color: #d5c8e9;
       background: rgba(255,255,255,.05);
       font: inherit;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform .2s, background .2s, border-color .2s, box-shadow .2s;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
     }
-    .local-button:hover, .firework-button:hover { border-color: rgba(204,177,255,.48); background: rgba(255,255,255,.1); transform: translateY(-2px); }
-    .firework-button {
-      border-color: rgba(201,156,255,.34);
-      color: #fff2d7;
-      background: linear-gradient(120deg, rgba(136,94,220,.24), rgba(217,133,223,.14));
-      box-shadow: 0 0 25px rgba(168,117,228,.11), inset 0 1px rgba(255,255,255,.1);
+    .local-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(167,139,250,.15), rgba(217,70,239,.1));
+      opacity: 0;
+      transition: opacity .3s;
     }
-    .firework-button:active, .local-button:active { transform: translateY(0) scale(.98); }
+    .local-button:hover { border-color: rgba(204,177,255,.45); background: rgba(255,255,255,.1); transform: translateY(-1px); }
+    .local-button:hover::before { opacity: 1; }
+    .local-button:active { transform: translateY(0); }
+
     .region-time {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px 15px;
-      margin-top: 20px;
+      gap: 8px 16px;
+      margin-top: 22px;
       color: #a99fba;
-      font-size: 11px;
+      font-size: 12px;
     }
-    .region-time strong { color: #eee2ff; font-variant-numeric: tabular-nums; font-weight: 700; }
-    .separator { width: 3px; height: 3px; border-radius: 50%; background: #88759e; }
-    .target { margin-top: 13px; color: #978ba8; font-size: 10px; letter-spacing: .045em; }
+    .region-time strong { color: #e9ddfb; font-variant-numeric: tabular-nums; font-weight: 650; }
+    .separator { width: 3px; height: 3px; border-radius: 50%; background: #79668f; }
+
+    .target { margin-top: 15px; color: #9286a3; font-size: 11px; letter-spacing: .04em; }
+
     .celebration {
-      display: none;
-      margin-top: 20px;
-      color: #ffe5b7;
-      font-size: 15px;
-      font-weight: 850;
-      letter-spacing: .09em;
-      text-shadow: 0 0 24px rgba(255,203,139,.48);
+      min-height: 24px;
+      margin-top: 18px;
+      color: #e8caff;
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-shadow: 0 0 30px rgba(227,174,255,.4);
+      transition: opacity .5s;
     }
-    .celebration.show { display: block; animation: celebrationIn 1s cubic-bezier(.16,1,.3,1) both; }
-    .celebration-note { margin-top: 8px; color: #b8a8c9; font-size: 11px; font-weight: 450; letter-spacing: .02em; }
-    .button-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .microcopy { margin-top: 16px; color: #81758f; font-size: 10px; line-height: 1.6; }
+    .celebration.active {
+      animation: celebrationPulse 1.5s ease-in-out infinite;
+    }
+
+    /* Fun facts */
+    .fun-facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 32px;
+      animation: fadeInUp .8s ease-out .5s both;
+    }
+    .fact-card {
+      padding: 18px 16px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(10px);
+      transition: transform .3s, border-color .3s, background .3s;
+    }
+    .fact-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167,139,250,.25);
+      background: rgba(255,255,255,.05);
+    }
+    .fact-icon { font-size: 22px; margin-bottom: 8px; }
+    .fact-value { font-size: 18px; font-weight: 800; color: #e8d8ff; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+    .fact-label { font-size: 10px; color: #8a7ea0; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
     footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 18px 0 24px;
+      padding: 20px 0 28px;
       border-top: 1px solid rgba(255,255,255,.07);
-      color: #776c87;
-      font-size: 9px;
-      letter-spacing: .075em;
+      color: #756b86;
+      font-size: 10px;
+      letter-spacing: .07em;
     }
-    footer strong { color: #b1a0c9; font-weight: 800; }
-    .event-mode .countdown-card {
-      border-color: rgba(255,213,160,.42);
-      box-shadow: 0 38px 110px rgba(0,0,0,.4), 0 0 110px rgba(218,153,255,.22), 0 0 38px rgba(255,209,151,.09), inset 0 1px rgba(255,255,255,.18);
-      animation: cardCelebrate 3.5s ease-in-out infinite;
+    footer strong { color: #a99abf; font-weight: 700; }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { color: #8a7ea0; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: #c6aafa; }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 12px 24px;
+      border-radius: 12px;
+      background: rgba(24, 17, 42, .95);
+      border: 1px solid rgba(167,139,250,.3);
+      color: #e8d8ff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 40px rgba(0,0,0,.4), 0 0 30px rgba(139,92,246,.15);
+      backdrop-filter: blur(20px);
+      z-index: 200;
+      opacity: 0;
+      transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .4s;
+      pointer-events: none;
     }
-    .event-mode .countdown-card::before { background: rgba(218,149,255,.28); }
-    .event-mode .time-unit { border-color: rgba(255,218,177,.22); background: linear-gradient(180deg, rgba(255,221,180,.11), rgba(255,255,255,.035)); }
-    .event-mode h1 .gradient { background-image: linear-gradient(100deg, #fff 0%, #ffe0b6 35%, #ffb5ed 72%, #d9c6ff 100%); }
-    body.amoled-mode { background:#000 !important; }
-    body.amoled-mode::before { opacity:.24; animation:none; }
-    body.amoled-mode::after { display:none; }
-    body.amoled-mode .aurora { display:none; }
-    body.amoled-mode .countdown-card,
-    body.amoled-mode .world-card,
-    body.amoled-mode .feature-card,
-    body.amoled-mode .letter-card,
-    body.amoled-mode .planner-card,
-    body.amoled-mode .wish-card {
-      background:#050507;
-      border-color:rgba(183,148,255,.22);
-      box-shadow:0 12px 42px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.035);
-      backdrop-filter:none; -webkit-backdrop-filter:none;
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
-    body.amoled-mode .countdown-card::before { display:none; }
-    body.amoled-mode .countdown-card::after { animation:none; opacity:.12; }
-    body.amoled-mode .time-unit { background:#08080b; box-shadow:none; border-color:#202027; }
-    body.amoled-mode .progress-track { background:#17171d; }
-    body.amoled-mode .world-card:hover { transform:none; background:#0a0a0f; }
-    body:not(.amoled-mode) { background-color:#090611; }
-    .theme-button { border-color:rgba(190,163,255,.23); }
-    .deep-section { margin-top:13px; display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; }
-    .letter-card,.planner-card,.wish-card {
-      min-width:0; padding:21px; border:1px solid rgba(222,204,255,.13);
-      border-radius:19px; background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-      box-shadow:inset 0 1px rgba(255,255,255,.05);
-      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    }
-    .section-kicker { color:#c3a9ec; font-size:9px; font-weight:850; letter-spacing:.2em; }
-    .section-title { margin:10px 0 7px; color:#f7f0ff; font-size:clamp(19px,2.5vw,25px); line-height:1.2; font-weight:800; letter-spacing:-.035em; }
-    .section-description { margin:0 0 15px; color:#9d91ad; font-size:11px; line-height:1.65; }
-    .field-label { display:block; margin:12px 0 6px; color:#b9accb; font-size:10px; font-weight:750; letter-spacing:.06em; }
-    .letter-input,.letter-area,.goal-input {
-      width:100%; border:1px solid rgba(204,177,255,.18); border-radius:11px;
-      outline:none; color:#f6efff; background:#08080c; font:inherit; font-size:12px;
-      transition:border-color .2s,box-shadow .2s;
-    }
-    .letter-input,.goal-input { min-height:42px; padding:10px 12px; }
-    .letter-area { min-height:160px; padding:12px; resize:vertical; line-height:1.65; }
-    .letter-input:focus,.letter-area:focus,.goal-input:focus { border-color:rgba(198,163,255,.65); box-shadow:0 0 0 3px rgba(167,139,250,.09); }
-    .field-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-    .action-button {
-      display:inline-flex; align-items:center; justify-content:center; gap:7px;
-      min-height:37px; padding:9px 12px; border:1px solid rgba(198,163,255,.2);
-      border-radius:10px; color:#e8ddf7; background:rgba(255,255,255,.045);
-      font:inherit; font-size:10px; font-weight:750; cursor:pointer;
-      transition:background .2s,border-color .2s,transform .2s;
-    }
-    .action-button.primary { color:#fff; border-color:rgba(194,156,255,.34); background:linear-gradient(110deg,rgba(133,91,215,.28),rgba(191,111,205,.16)); }
-    .action-button:hover { border-color:rgba(204,177,255,.52); background-color:rgba(255,255,255,.09); transform:translateY(-1px); }
-    .goal-row { display:flex; gap:8px; align-items:center; }
-    .goal-input { flex:1; min-width:0; }
-    .goal-list { display:grid; gap:7px; margin:12px 0 0; padding:0; list-style:none; }
-    .goal-item { display:flex; align-items:flex-start; gap:8px; padding:9px 10px; border:1px solid rgba(255,255,255,.07); border-radius:10px; background:rgba(255,255,255,.025); }
-    .goal-item input { margin-top:2px; accent-color:#b28cff; }
-    .goal-text { flex:1; color:#d9cee8; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
-    .goal-item.done .goal-text { color:#777080; text-decoration:line-through; }
-    .goal-delete { border:0; color:#9c8eae; background:transparent; cursor:pointer; font-size:15px; }
-    .goal-stats { margin-top:10px; color:#9488a2; font-size:9px; }
-    .wish-card { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:18px; }
-    .wish-message { margin-top:9px; color:#f3eaff; font-size:clamp(15px,2.2vw,21px); line-height:1.4; font-weight:750; }
-    .wish-orb { flex:0 0 52px; display:grid; width:52px; height:52px; place-items:center; border:1px solid rgba(200,168,255,.25); border-radius:17px; color:#e5ceff; background:rgba(151,104,216,.09); font-size:22px; }
-    .saved-status { min-height:16px; margin-top:7px; color:#a5e5ba; font-size:10px; }
-    .letter-footer { margin-top:12px; color:#7f748d; font-size:9px; line-height:1.5; }
-    .theme-mode-label { color:#998da8; }
-    @media (max-width: 650px) {
-      .deep-section { grid-template-columns:1fr; gap:9px; }
-      .wish-card { grid-column:auto; align-items:flex-start; }
-      .letter-card,.planner-card,.wish-card { padding:17px; }
-      .field-actions { display:grid; grid-template-columns:1fr 1fr; }
-      .field-actions .action-button { width:100%; }
-    }
-    @keyframes stars { from { opacity: .3; } to { opacity: .72; } }
-    @keyframes scan { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
-    @keyframes aurora { from { transform: translate3d(-3%, -2%, 0) rotate(-8deg) scale(.94); } to { transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.13); } }
-    @keyframes markPulse { 0%,100% { box-shadow: 0 0 25px rgba(165,120,255,.19), inset 0 1px rgba(255,255,255,.2); } 50% { box-shadow: 0 0 40px rgba(205,150,255,.42), inset 0 1px rgba(255,255,255,.25); } }
-    @keyframes shine { 0%,65% { left: -40%; opacity: 0; } 75% { opacity: .8; } 100% { left: 140%; opacity: 0; } }
-    @keyframes livePulse { 0%,100% { opacity: .65; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.2); } }
-    @keyframes cardShine { 0%,65% { transform: translateX(-120%); } 90%,100% { transform: translateX(120%); } }
-    @keyframes celebrationIn { from { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(8px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
-    @keyframes cardCelebrate { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    .utility-row { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:12px; }
-    .utility-button {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      min-height:40px; padding:10px 14px; border:1px solid rgba(204,177,255,.2);
-      border-radius:12px; color:#e1d5f4; background:rgba(255,255,255,.035);
-      font:inherit; font-size:10px; font-weight:750; letter-spacing:.035em;
-      cursor:pointer; transition:background .2s,border-color .2s,transform .2s;
-    }
-    .utility-button:hover { background:rgba(255,255,255,.085); border-color:rgba(204,177,255,.48); transform:translateY(-1px); }
-    .utility-button[aria-pressed="false"] { color:#a99dbb; border-color:rgba(255,255,255,.09); }
-    .extras { margin-top:38px; text-align:left; }
-    .extras-heading { display:flex; align-items:center; gap:13px; margin:0 2px 15px; color:#c9b4ed; font-size:9px; font-weight:850; letter-spacing:.23em; }
-    .extras-line { height:1px; flex:1; background:linear-gradient(90deg,rgba(192,157,255,.3),transparent); }
-    .extras-note { color:#857995; font-size:9px; font-weight:500; letter-spacing:.03em; }
-    .world-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
-    .world-card,.feature-card {
-      min-width:0; border:1px solid rgba(222,204,255,.12); border-radius:18px;
-      background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-      box-shadow:inset 0 1px rgba(255,255,255,.05);
-      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
-    }
-    .world-card { padding:17px 17px 15px; transition:transform .25s,border-color .25s,background .25s; }
-    .world-card:hover { transform:translateY(-3px); border-color:rgba(205,173,255,.3); background:rgba(255,255,255,.065); }
-    .world-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .world-city { color:#a99abb; font-size:8px; font-weight:850; letter-spacing:.18em; }
-    .world-status { padding:4px 7px; border:1px solid rgba(255,255,255,.08); border-radius:999px; color:#c7b5e3; font-size:8px; font-weight:800; }
-    .world-status.new-year { color:#ffdfad; border-color:rgba(255,210,149,.28); background:rgba(255,206,142,.07); }
-    .world-clock { margin-top:13px; color:#f9f4ff; font-size:clamp(21px,3vw,30px); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.055em; }
-    .world-date { margin-top:4px; color:#8f829f; font-size:9px; }
-    .bottom-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:11px; margin-top:11px; }
-    .feature-card { min-height:160px; padding:20px 22px; position:relative; overflow:hidden; }
-    .greeting-card::after { position:absolute; right:-22px; bottom:-65px; content:"✦"; color:rgba(188,150,255,.08); font-size:180px; line-height:1; pointer-events:none; }
-    .feature-kicker { color:#b8a4d7; font-size:8px; font-weight:850; letter-spacing:.2em; }
-    .greeting-text { position:relative; z-index:1; max-width:440px; margin-top:15px; color:#f5edff; font-size:clamp(17px,2.3vw,23px); line-height:1.3; font-weight:780; letter-spacing:-.025em; transition:opacity .3s,transform .3s; }
-    .greeting-text.changing { opacity:0; transform:translateY(6px); }
-    .greeting-caption { position:relative; z-index:1; margin-top:9px; color:#92869f; font-size:9px; line-height:1.6; }
-    .calendar-year { margin-top:10px; color:transparent; background:linear-gradient(110deg,#fff,#d6baff 60%,#ffdda9); -webkit-background-clip:text; background-clip:text; font-size:clamp(45px,6vw,66px); line-height:1; font-weight:900; letter-spacing:-.08em; }
-    .calendar-caption { margin-top:6px; color:#aaa0b9; font-size:10px; }
-    .calendar-facts { display:flex; gap:8px; align-items:center; margin-top:14px; color:#baa8d1; font-size:8px; font-weight:850; letter-spacing:.12em; }
-    .calendar-facts span:first-child { color:#ffe0b4; font-size:17px; letter-spacing:-.04em; }
-    @media (max-width: 650px) {
-      .world-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-      .world-card { padding:14px 13px 12px; }
-      .bottom-grid { grid-template-columns:1fr; }
-      .feature-card { min-height:140px; }
-      .extras { margin-top:28px; }
-      .extras-note { display:none; }
-      .utility-row { flex-direction:column; }
-      .utility-button { width:100%; }
-    }
-    @media (max-width: 650px) {
-      .page { width: min(100% - 28px, 540px); }
-      header { padding: 18px 0; }
-      .brand-mark { width: 39px; height: 39px; border-radius: 13px; }
-      .live { padding: 8px 10px; font-size: 8px; letter-spacing: .08em; }
-      main { padding: 32px 0 44px; }
-      .eyebrow { margin-bottom: 19px; font-size: 9px; letter-spacing: .2em; }
-      .intro { margin: 19px auto 26px; font-size: 13px; }
-      h1 { font-size: clamp(43px, 12vw, 66px); }
-      .time-value { font-size: clamp(30px, 8.2vw, 46px); }
-      .countdown-card { border-radius: 24px; }
-      .timer { gap: 6px; margin: 23px 0 23px; }
-      .time-unit { padding: 19px 3px 15px; border-radius: 14px; }
-      .time-label { margin-top: 9px; font-size: 8px; letter-spacing: .1em; }
+
+    /* Animations */
+    @keyframes shimmer { from { opacity: .25; } to { opacity: .7; } }
+    @keyframes glowPulse { from { opacity: .15; transform: scale(1); } to { opacity: .28; transform: scale(1.1); } }
+    @keyframes markGlow { from { box-shadow: 0 0 30px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18); } to { box-shadow: 0 0 45px rgba(165,120,255,.35), inset 0 1px rgba(255,255,255,.22); } }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(.8); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes gradientShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @keyframes flipDigit { 0% { transform: scaleY(1); } 30% { transform: scaleY(.85); } 60% { transform: scaleY(1.05); } 100% { transform: scaleY(1); } }
+    @keyframes cardGlow { from { opacity: .6; } to { opacity: 1; } }
+    @keyframes progressGradient { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    @keyframes celebrationPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.03); opacity: .85; } }
+    @keyframes snowfall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+    /* Responsive */
+    @media (max-width: 620px) {
+      .page { width: min(100% - 24px, 520px); }
+      header { padding: 18px 0; flex-wrap: wrap; }
+      .header-actions { gap: 8px; }
+      .live { padding: 7px 10px; font-size: 9px; }
+      .share-btn { padding: 7px 10px; font-size: 9px; }
+      main { padding: 36px 0 44px; }
+      .intro { margin: 18px auto 28px; font-size: 14px; }
+      .countdown-card { border-radius: 24px; padding: clamp(20px, 5vw, 36px); }
+      .timer { gap: 7px; margin: 24px 0 28px; }
+      .time-unit { padding: 20px 4px 16px; border-radius: 15px; }
+      .time-label { margin-top: 10px; font-size: 8px; letter-spacing: .1em; }
       .region-area { flex-direction: column; align-items: stretch; }
       .region-copy { text-align: center; }
       .select-wrap { width: 100%; }
-      .local-button, .firework-button { width: 100%; }
-      .button-row { flex-direction: column; }
-      footer { flex-direction: column; text-align: center; }
+      .local-button { width: 100%; }
+      .fun-facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      footer { flex-direction: column; text-align: center; gap: 10px; }
     }
-    @media (max-width: 380px) {
+
+    @media (max-width: 370px) {
       .brand-sub { display: none; }
-      .header-right { gap: 5px; }
-      .live { padding: 8px; }
-      .timer { gap: 4px; }
+      .timer { gap: 5px; }
       .time-value { font-size: 30px; }
-      .time-unit { padding-left: 1px; padding-right: 1px; }
-      .time-label { font-size: 7px; }
+      .time-unit { padding-left: 2px; padding-right: 2px; }
+      .fun-facts { grid-template-columns: 1fr; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      #particles-canvas { display: none; }
     }
   </style>
 </head>
-<body class="amoled-mode">
-  <canvas id="fireworks" aria-hidden="true"></canvas>
-  <div class="aurora a"></div>
-  <div class="aurora b"></div>
-  <div class="aurora c"></div>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <div class="page">
     <header>
-      <a class="brand" href="#" aria-label="NOVA NEW YEAR 2027">
+      <a class="brand" href="#" aria-label="NOVA NEW YEAR">
         <span class="brand-mark" aria-hidden="true">✦</span>
         <span>
           <span class="brand-name">NOVA</span>
           <span class="brand-sub">NEW YEAR EXPERIENCE</span>
         </span>
       </a>
-      <div class="header-right">
-        <div class="live"><span class="live-dot"></span> 2027 · праздничный эфир</div>
-        <button class="utility-button theme-button" id="theme-button" type="button" aria-pressed="true" title="Переключить AMOLED">◐ AMOLED</button>
+      <div class="header-actions">
+        <button class="share-btn" id="share-btn" type="button" aria-label="Поделиться">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          Поделиться
+        </button>
+        <div class="live"><span class="live-dot"></span> Live</div>
       </div>
     </header>
 
     <main>
       <section class="content" aria-labelledby="main-title">
-        <div class="eyebrow">Один момент · целый новый мир</div>
-        <h1 id="main-title">Пусть начнётся <span class="gradient">2027.</span></h1>
-        <p class="intro" id="intro">Выбери свой город и следи за последними секундами уходящего года. Когда в выбранном регионе наступит полночь, небо NOVA озарится праздничным салютом.</p>
+        <div class="eyebrow">Новый год начинается здесь</div>
+        <h1 id="main-title">Время ждать <span>чудо.</span></h1>
+        <p class="intro">Выбери город или регион — и смотри, сколько времени осталось до полуночи именно там. Магия начинается с отсчёта.</p>
 
-        <div class="countdown-card" id="countdown-card">
-          <div class="card-label" id="countdown-title">ДО НАСТУПЛЕНИЯ 2027 ГОДА ОСТАЛОСЬ</div>
-          <div class="timer" aria-label="Обратный отсчёт до 2027 года">
-            <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Дней</span></div>
-            <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Часов</span></div>
-            <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Минут</span></div>
-            <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Секунд</span></div>
+        <div class="countdown-card">
+          <div class="card-label" id="countdown-title">ДО НОВОГО ГОДА ОСТАЛОСЬ</div>
+
+          <div class="progress-section">
+            <div class="progress-label">
+              <span>Прогресс года</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill" style="transform: scaleX(0)"></div>
+            </div>
           </div>
 
-          <div class="progress-wrap">
-            <div class="progress-meta"><span id="progress-label">Путь к 2027 году</span><strong id="progress-percent">0%</strong></div>
-            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="timer" role="timer" aria-live="polite" aria-atomic="true" aria-label="Обратный отсчёт до Нового года">
+            <div class="time-unit">
+              <span class="time-value" id="days">000</span>
+              <span class="time-label">Дней</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="hours">00</span>
+              <span class="time-label">Часов</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="minutes">00</span>
+              <span class="time-label">Минут</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="seconds">00</span>
+              <span class="time-label">Секунд</span>
+            </div>
           </div>
 
           <div class="region-area">
             <div class="region-copy">
-              <span class="region-title">Выбери свой регион</span>
-              <span class="region-hint" id="region-hint">Отсчёт синхронизируется с его часовым поясом</span>
+              <span class="region-title">Твой регион</span>
+              <span class="region-hint">Выбери часовой пояс для отсчёта</span>
             </div>
             <div class="select-wrap">
               <select id="region" aria-label="Выберите регион">
-                <option value="auto">Автоматически · мой регион</option>
-                <optgroup label="Россия">
-                  <option value="Europe/Kaliningrad">Калининград</option>
-                  <option value="Europe/Moscow">Москва · Санкт-Петербург</option>
-                  <option value="Europe/Samara">Самара</option>
-                  <option value="Asia/Yekaterinburg">Екатеринбург</option>
-                  <option value="Asia/Omsk">Омск</option>
-                  <option value="Asia/Novokuznetsk">Новокузнецк</option>
-                  <option value="Asia/Sakhalin">Сахалин</option>
-                  <option value="Asia/Novosibirsk">Новосибирск</option>
-                  <option value="Asia/Krasnoyarsk">Красноярск</option>
-                  <option value="Asia/Irkutsk">Иркутск</option>
-                  <option value="Asia/Yakutsk">Якутск</option>
-                  <option value="Asia/Vladivostok">Владивосток</option>
-                  <option value="Asia/Kamchatka">Камчатка</option>
+                <option value="auto">🌍 Автоматически · мой регион</option>
+                <optgroup label="🇷🇺 Россия">
+                  <option value="Europe/Kaliningrad">Калининград (UTC+2)</option>
+                  <option value="Europe/Moscow">Москва · Санкт-Петербург (UTC+3)</option>
+                  <option value="Europe/Samara">Самара (UTC+4)</option>
+                  <option value="Asia/Yekaterinburg">Екатеринбург (UTC+5)</option>
+                  <option value="Asia/Omsk">Омск (UTC+6)</option>
+                  <option value="Asia/Novosibirsk">Новосибирск (UTC+7)</option>
+                  <option value="Asia/Krasnoyarsk">Красноярск (UTC+7)</option>
+                  <option value="Asia/Irkutsk">Иркутск (UTC+8)</option>
+                  <option value="Asia/Yakutsk">Якутск (UTC+9)</option>
+                  <option value="Asia/Vladivostok">Владивосток (UTC+10)</option>
+                  <option value="Asia/Magadan">Магадан (UTC+11)</option>
+                  <option value="Asia/Kamchatka">Камчатка (UTC+12)</option>
                 </optgroup>
-                <optgroup label="Европа">
+                <optgroup label="🇪🇺 Европа">
                   <option value="Europe/London">Лондон</option>
-                  <option value="Europe/Berlin">Берлин</option>
-                  <option value="Europe/Paris">Париж</option>
-                  <option value="Europe/Istanbul">Стамбул</option>
-                  <option value="Europe/Madrid">Мадрид</option>
-                  <option value="Europe/Rome">Рим</option>
+                  <option value="Europe/Berlin">Берлин · Париж</option>
                   <option value="Europe/Helsinki">Хельсинки</option>
+                  <option value="Europe/Istanbul">Стамбул</option>
                 </optgroup>
-                <optgroup label="Азия и Ближний Восток">
+                <optgroup label="🌏 Азия">
                   <option value="Asia/Dubai">Дубай</option>
-                  <option value="Asia/Riyadh">Эр-Рияд</option>
-                  <option value="Asia/Hong_Kong">Гонконг</option>
-                  <option value="Asia/Hanoi">Ханой</option>
-                  <option value="Asia/Jakarta">Джакарта</option>
                   <option value="Asia/Kolkata">Нью-Дели</option>
                   <option value="Asia/Bangkok">Бангкок</option>
                   <option value="Asia/Singapore">Сингапур</option>
-                  <option value="Asia/Manila">Манила</option>
                   <option value="Asia/Tokyo">Токио</option>
                   <option value="Asia/Seoul">Сеул</option>
                   <option value="Asia/Shanghai">Пекин · Шанхай</option>
                 </optgroup>
-                <optgroup label="Америка">
+                <optgroup label="🌎 Америка">
                   <option value="America/New_York">Нью-Йорк</option>
                   <option value="America/Toronto">Торонто</option>
-                  <option value="America/Vancouver">Ванкувер</option>
-                  <option value="America/Denver">Денвер</option>
-                  <option value="America/Mexico_City">Мехико</option>
                   <option value="America/Chicago">Чикаго</option>
                   <option value="America/Los_Angeles">Лос-Анджелес</option>
                   <option value="America/Sao_Paulo">Сан-Паулу</option>
                 </optgroup>
-                <optgroup label="Океания">
+                <optgroup label="🌊 Океания">
                   <option value="Australia/Sydney">Сидней</option>
-                  <option value="Australia/Perth">Перт</option>
                   <option value="Pacific/Auckland">Окленд</option>
                 </optgroup>
-                <optgroup label="Другие">
+                <optgroup label="🌐 Другие">
                   <option value="UTC">UTC · всемирное время</option>
                 </optgroup>
               </select>
               <span class="select-arrow" aria-hidden="true">⌄</span>
             </div>
-            <button class="local-button" id="use-local" type="button">◎ Мой регион</button>
+            <button class="local-button" id="use-local" type="button">📍 Мой регион</button>
           </div>
 
           <div class="region-time">
@@ -678,181 +711,96 @@
             <span class="separator"></span>
             <span id="region-offset">UTC±00:00</span>
           </div>
-          <div class="target" id="target-date">Цель: 1 января 2027 года · 00:00</div>
-
-          <div class="celebration" id="celebration" role="status">
-            С НОВЫМ 2027 ГОДОМ!
-            <div class="celebration-note">Пусть впереди будет больше ярких моментов, смелых идей и больших побед.</div>
-          </div>
-
-          <div class="button-row">
-            <button class="firework-button" id="firework-button" type="button">✦ Запустить салют</button>
-          </div>
-          <div class="microcopy" id="microcopy">Автоматический салют запустится, когда в выбранном регионе наступит 1 января 2027 года. Оптимизированный салют: меньше частиц, ограничение FPS и автоостановка в фоне.</div>
-          <div class="utility-row">
-            <button class="utility-button" id="share-button" type="button">↗ Поделиться отсчётом</button>
-            <button class="utility-button" id="effects-button" type="button" aria-pressed="true">✧ Эффекты включены</button>
-          </div>
+          <div class="target" id="target-date">Цель: 1 января · 00:00</div>
+          <div class="celebration" id="celebration" role="status" aria-live="polite"></div>
         </div>
 
-        <section class="extras" aria-label="Новогодняя информация">
-          <div class="extras-heading">
-            <span>НОВОГОДНИЙ МИР</span>
-            <span class="extras-line"></span>
-            <span class="extras-note">Время не ждёт — празднуем вместе</span>
+        <div class="fun-facts" id="fun-facts">
+          <div class="fact-card">
+            <div class="fact-icon">🎄</div>
+            <div class="fact-value" id="fact-weeks">—</div>
+            <div class="fact-label">Недель до НГ</div>
           </div>
-          <div class="world-grid">
-            <article class="world-card">
-              <div class="world-top"><span class="world-city">МОСКВА</span><span class="world-status" id="world-status-moscow">2026</span></div>
-              <div class="world-clock" id="world-moscow">--:--:--</div>
-              <div class="world-date" id="world-date-moscow">--</div>
-            </article>
-            <article class="world-card">
-              <div class="world-top"><span class="world-city">ТОКИО</span><span class="world-status" id="world-status-tokyo">2026</span></div>
-              <div class="world-clock" id="world-tokyo">--:--:--</div>
-              <div class="world-date" id="world-date-tokyo">--</div>
-            </article>
-            <article class="world-card">
-              <div class="world-top"><span class="world-city">ЛОНДОН</span><span class="world-status" id="world-status-london">2026</span></div>
-              <div class="world-clock" id="world-london">--:--:--</div>
-              <div class="world-date" id="world-date-london">--</div>
-            </article>
-            <article class="world-card">
-              <div class="world-top"><span class="world-city">НЬЮ-ЙОРК</span><span class="world-status" id="world-status-ny">2026</span></div>
-              <div class="world-clock" id="world-newyork">--:--:--</div>
-              <div class="world-date" id="world-date-newyork">--</div>
-            </article>
+          <div class="fact-card">
+            <div class="fact-icon">⏰</div>
+            <div class="fact-value" id="fact-hours">—</div>
+            <div class="fact-label">Часов осталось</div>
           </div>
-          <div class="bottom-grid">
-            <article class="feature-card greeting-card">
-              <div class="feature-kicker">✦ ПОСЛАНИЕ NOVA</div>
-              <div class="greeting-text" id="greeting-text">Пусть новый год откроет двери к самым смелым мечтам.</div>
-              <div class="greeting-caption">Маленькое напоминание: большие перемены начинаются с одного шага.</div>
-            </article>
-            <article class="feature-card date-card">
-              <div class="feature-kicker">✧ ТВОЙ КАЛЕНДАРЬ</div>
-              <div class="calendar-year">2027</div>
-              <div class="calendar-caption">Новый год — 365 новых возможностей.</div>
-              <div class="calendar-facts"><span>01</span><span>ЯНВАРЯ</span><span>·</span><span>ПЯТНИЦА</span></div>
-            </article>
+          <div class="fact-card">
+            <div class="fact-icon">💫</div>
+            <div class="fact-value" id="fact-seconds">—</div>
+            <div class="fact-label">Секунд до чуда</div>
           </div>
-
-          <div class="deep-section">
-            <article class="letter-card">
-              <div class="section-kicker">✉ ПИСЬМО В БУДУЩЕЕ</div>
-              <h2 class="section-title">Письмо себе в 2027</h2>
-              <p class="section-description">Запиши, о чём мечтаешь, что хочешь изменить и за что хочешь поблагодарить себя. Черновик хранится только в этом браузере.</p>
-              <label class="field-label" for="letter-name">Как к тебе обращаться?</label>
-              <input class="letter-input" id="letter-name" maxlength="60" placeholder="Твоё имя или обращение">
-              <label class="field-label" for="letter-text">Твоё письмо</label>
-              <textarea class="letter-area" id="letter-text" maxlength="6000" placeholder="Привет, я из прошлого года...&#10;&#10;В 2027 я хочу...&#10;Я горжусь собой за...&#10;Я обещаю себе..."></textarea>
-              <div class="field-actions">
-                <button class="action-button primary" id="save-letter" type="button">✓ Сохранить письмо</button>
-                <button class="action-button" id="copy-letter" type="button">⧉ Копировать</button>
-                <button class="action-button" id="download-letter" type="button">↓ Скачать .txt</button>
-                <button class="action-button" id="email-letter" type="button">✉ Открыть в почте</button>
-              </div>
-              <div class="saved-status" id="letter-status" role="status"></div>
-              <div class="letter-footer">Письмо не отправляется автоматически. «Открыть в почте» создаёт черновик в почтовом приложении.</div>
-            </article>
-
-            <article class="planner-card">
-              <div class="section-kicker">✧ МОЙ ПЛАН НА ГОД</div>
-              <h2 class="section-title">Цели и маленькие победы</h2>
-              <p class="section-description">Добавляй свои планы и отмечай выполненное. Список сохраняется на устройстве.</p>
-              <div class="goal-row">
-                <input class="goal-input" id="goal-input" maxlength="100" placeholder="Например: выучить новое">
-                <button class="action-button primary" id="add-goal" type="button">Добавить</button>
-              </div>
-              <ul class="goal-list" id="goal-list"></ul>
-              <div class="goal-stats" id="goal-stats">Пока нет целей — начни с одной.</div>
-              <div class="field-actions">
-                <button class="action-button" id="clear-goals" type="button">Очистить список</button>
-              </div>
-            </article>
-
-            <article class="wish-card">
-              <div>
-                <div class="section-kicker">✦ КОРОБКА ЖЕЛАНИЙ</div>
-                <div class="wish-message" id="wish-message">Нажми кнопку — NOVA выберет для тебя доброе пожелание.</div>
-                <div class="field-actions">
-                  <button class="action-button primary" id="new-wish" type="button">✧ Новое пожелание</button>
-                  <button class="action-button" id="copy-wish" type="button">Копировать</button>
-                </div>
-              </div>
-              <div class="wish-orb" aria-hidden="true">✦</div>
-            </article>
+          <div class="fact-card">
+            <div class="fact-icon">🌍</div>
+            <div class="fact-value" id="fact-first">—</div>
+            <div class="fact-label">Первый встретит НГ</div>
           </div>
-        </section>
+        </div>
       </section>
     </main>
 
     <footer>
-      <span><strong>NOVA NEW YEAR 2027</strong> · Один мир — много часовых поясов</span>
-      <span>Время рассчитывается по часам твоего устройства</span>
+      <span><strong>NOVA NEW YEAR</strong> · Встречай праздник в своём часовом поясе ✦</span>
+      <span>Точное время зависит от часов устройства</span>
     </footer>
   </div>
+
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
 
   <script>
     (function () {
       "use strict";
 
+      // === DOM Elements ===
       var select = document.getElementById("region");
-      var canvas = document.getElementById("fireworks");
-      var ctx = canvas.getContext("2d");
-      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var compactDevice = window.matchMedia("(max-width: 700px)").matches ||
-        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-        (navigator.deviceMemory && navigator.deviceMemory <= 4);
-      var maxParticles = compactDevice ? 105 : 220;
-      var frameInterval = compactDevice ? 42 : 33;
-      var burstMin = compactDevice ? 18 : 30;
-      var burstMax = compactDevice ? 27 : 43;
-      var showDuration = compactDevice ? 6500 : 8500;
-      var particles = [];
-      var rockets = [];
-      var width = 0;
-      var height = 0;
-      var pixelRatio = 1;
-      var animationFrame = 0;
-      var fireworksActive = false;
-      var fireworksEnabled = !reducedMotion;
-      var fireworksStart = 0;
-      var nextLaunch = 0;
-      var lastFrame = 0;
-      var firedZones = Object.create(null);
-      var worldZones = [
-        { id:"moscow", zone:"Europe/Moscow" },
-        { id:"tokyo", zone:"Asia/Tokyo" },
-        { id:"london", zone:"Europe/London" },
-        { id:"newyork", zone:"America/New_York" }
-      ];
+      var els = {
+        days: document.getElementById("days"),
+        hours: document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds"),
+        regionName: document.getElementById("region-name"),
+        regionClock: document.getElementById("region-clock"),
+        regionOffset: document.getElementById("region-offset"),
+        targetDate: document.getElementById("target-date"),
+        celebration: document.getElementById("celebration"),
+        countdownTitle: document.getElementById("countdown-title"),
+        progressPercent: document.getElementById("progress-percent"),
+        progressFill: document.getElementById("progress-fill"),
+        factWeeks: document.getElementById("fact-weeks"),
+        factHours: document.getElementById("fact-hours"),
+        factSeconds: document.getElementById("fact-seconds"),
+        factFirst: document.getElementById("fact-first"),
+        toast: document.getElementById("toast"),
+        shareBtn: document.getElementById("share-btn"),
+        confettiCanvas: document.getElementById("confetti-canvas"),
+        particlesCanvas: document.getElementById("particles-canvas")
+      };
 
+      // === State ===
+      var prevValues = { days: "", hours: "", minutes: "", seconds: "" };
+      var isCelebrating = false;
+      var confettiParticles = [];
+      var snowParticles = [];
+
+      // === Restore saved region ===
       var savedRegion = null;
-      try {
-        var params = new URLSearchParams(window.location.search);
-        savedRegion = params.get("zone") || localStorage.getItem("nova-new-year-region");
-      } catch (error) {}
-      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (option) { return option.value === savedRegion; }))) {
+      try { savedRegion = localStorage.getItem("nova-new-year-region"); } catch (e) {}
+      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (o) { return o.value === savedRegion; }))) {
         select.value = savedRegion;
       }
 
+      // === Utility functions ===
       function getZone() {
         if (select.value !== "auto") return select.value;
         try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; }
-        catch (error) { return "UTC"; }
+        catch (e) { return "UTC"; }
       }
 
       function getParts(date, zone) {
         var formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: zone,
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hourCycle: "h23"
+          timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
+          hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
         });
         var result = {};
         formatter.formatToParts(date).forEach(function (part) {
@@ -864,9 +812,9 @@
       function zonedMidnightToUtc(year, zone) {
         var wanted = Date.UTC(year, 0, 1, 0, 0, 0);
         var guess = wanted;
-        for (var attempt = 0; attempt < 5; attempt++) {
-          var p = getParts(new Date(guess), zone);
-          var represented = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+        for (var i = 0; i < 4; i++) {
+          var parts = getParts(new Date(guess), zone);
+          var represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
           guess += wanted - represented;
         }
         return guess;
@@ -877,409 +825,340 @@
         var localAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
         var minutes = Math.round((localAsUtc - date.getTime()) / 60000);
         var sign = minutes >= 0 ? "+" : "-";
-        var absolute = Math.abs(minutes);
-        return "UTC" + sign + String(Math.floor(absolute / 60)).padStart(2, "0") + ":" + String(absolute % 60).padStart(2, "0");
+        var abs = Math.abs(minutes);
+        return "UTC" + sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
       }
 
-      function pad(value) { return String(value).padStart(2, "0"); }
+      function pad(n) { return String(n).padStart(2, "0"); }
 
-      function updateWorldClocks(now) {
-        worldZones.forEach(function (item) {
-          var parts = getParts(now, item.zone);
-          var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
-            timeZone:item.zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
+      function formatNumber(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        setTimeout(function () { els.toast.classList.remove("show"); }, 2500);
+      }
+
+      // === Flip animation ===
+      function animateFlip(el, newVal) {
+        if (el.textContent !== newVal) {
+          el.classList.remove("flip");
+          void el.offsetWidth; // trigger reflow
+          el.classList.add("flip");
+          el.textContent = newVal;
+        }
+      }
+
+      // === Particles (snow/stars) ===
+      function initParticles() {
+        var canvas = els.particlesCanvas;
+        var ctx = canvas.getContext("2d");
+        var particles = [];
+        var maxParticles = 60;
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        for (var i = 0; i < maxParticles; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 2 + 0.5,
+            speedY: Math.random() * 0.4 + 0.1,
+            speedX: (Math.random() - 0.5) * 0.3,
+            opacity: Math.random() * 0.6 + 0.2,
+            pulse: Math.random() * Math.PI * 2
           });
-          var dateFormatter = new Intl.DateTimeFormat("ru-RU", {
-            timeZone:item.zone, day:"numeric", month:"short", year:"numeric"
-          });
-          document.getElementById("world-" + item.id).textContent = clockFormatter.format(now);
-          document.getElementById("world-date-" + item.id).textContent = dateFormatter.format(now);
-          var is2027 = parts.year >= 2027;
-          var badge = document.getElementById("world-status-" + item.id);
-          badge.textContent = is2027 ? "2027 НАСТУПИЛ" : "ОЖИДАНИЕ";
-          badge.classList.toggle("new-year", is2027);
+        }
+
+        function drawParticles() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (var i = 0; i < particles.length; i++) {
+            var p = particles[i];
+            p.y += p.speedY;
+            p.x += p.speedX + Math.sin(p.pulse) * 0.15;
+            p.pulse += 0.01;
+            p.opacity = 0.2 + Math.sin(p.pulse) * 0.3;
+
+            if (p.y > canvas.height + 10) {
+              p.y = -10;
+              p.x = Math.random() * canvas.width;
+            }
+            if (p.x > canvas.width + 10) p.x = -10;
+            if (p.x < -10) p.x = canvas.width + 10;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(220, 200, 255, " + Math.max(0, p.opacity) + ")";
+            ctx.fill();
+
+            // Add glow
+            if (p.size > 1.2) {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(167, 139, 250, " + (Math.max(0, p.opacity) * 0.15) + ")";
+              ctx.fill();
+            }
+          }
+          requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+      }
+
+      // === Confetti ===
+      function initConfetti() {
+        var canvas = els.confettiCanvas;
+        var ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener("resize", function () {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
         });
+
+        var colors = ["#a78bfa", "#ed9bff", "#ffd700", "#f59e0b", "#34d399", "#60a5fa", "#f472b6", "#ffffff"];
+        var active = false;
+
+        function createConfetti(count) {
+          for (var i = 0; i < count; i++) {
+            confettiParticles.push({
+              x: Math.random() * canvas.width,
+              y: -20 - Math.random() * 200,
+              w: Math.random() * 10 + 5,
+              h: Math.random() * 6 + 3,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              speedY: Math.random() * 4 + 2,
+              speedX: (Math.random() - 0.5) * 4,
+              rotation: Math.random() * 360,
+              rotSpeed: (Math.random() - 0.5) * 10,
+              opacity: 1
+            });
+          }
+        }
+
+        function drawConfetti() {
+          if (!active && confettiParticles.length === 0) {
+            requestAnimationFrame(drawConfetti);
+            return;
+          }
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (var i = confettiParticles.length - 1; i >= 0; i--) {
+            var p = confettiParticles[i];
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.rotSpeed;
+            p.speedY += 0.05;
+            p.opacity -= 0.003;
+
+            if (p.y > canvas.height + 20 || p.opacity <= 0) {
+              confettiParticles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+
+          requestAnimationFrame(drawConfetti);
+        }
+
+        drawConfetti();
+
+        return {
+          start: function () {
+            active = true;
+            canvas.classList.add("active");
+            createConfetti(150);
+            // Burst every few seconds
+            var interval = setInterval(function () {
+              if (!active) { clearInterval(interval); return; }
+              createConfetti(40);
+            }, 2000);
+            setTimeout(function () {
+              active = false;
+              clearInterval(interval);
+              setTimeout(function () { canvas.classList.remove("active"); }, 5000);
+            }, 15000);
+          },
+          burst: function () {
+            createConfetti(80);
+            canvas.classList.add("active");
+            setTimeout(function () {
+              if (confettiParticles.length === 0) canvas.classList.remove("active");
+            }, 5000);
+          }
+        };
       }
 
+      // === First city to celebrate ===
+      function getFirstCity() {
+        // The first timezone to hit midnight on Jan 1
+        var timezones = [
+          "Pacific/Auckland", "Pacific/Fiji", "Australia/Sydney",
+          "Asia/Tokyo", "Asia/Seoul", "Asia/Shanghai",
+          "Asia/Singapore", "Asia/Bangkok", "Asia/Kolkata",
+          "Asia/Dubai", "Europe/Istanbul", "Europe/Moscow",
+          "Europe/Berlin", "Europe/London", "America/New_York",
+          "America/Los_Angeles"
+        ];
+        var now = new Date();
+        var earliest = null;
+        var earliestName = "";
+
+        for (var i = 0; i < timezones.length; i++) {
+          var tz = timezones[i];
+          var parts = getParts(now, tz);
+          var target = zonedMidnightToUtc(parts.year + (parts.month === 1 && parts.day === 1 ? 0 : 1), tz);
+          var remaining = target - now.getTime();
+          if (earliest === null || remaining < earliest) {
+            earliest = remaining;
+            earliestName = tz.split("/").pop().replace(/_/g, " ");
+          }
+        }
+        return earliestName;
+      }
+
+      // === Main update ===
       function update() {
         var now = new Date();
         var zone = getZone();
         var local = getParts(now, zone);
-        var target = zonedMidnightToUtc(2027, zone);
-        var started = local.year > 2027 || (local.year === 2027 && (local.month > 1 || (local.month === 1 && local.day >= 1)));
-        var remaining = started ? 0 : Math.max(0, Math.ceil((target - now.getTime()) / 1000));
+        var isNewYearDay = local.month === 1 && local.day === 1;
+        var targetYear = isNewYearDay ? local.year : local.year + 1;
+        var target = zonedMidnightToUtc(targetYear, zone);
+        var remaining = Math.max(0, Math.floor((target - now.getTime()) / 1000));
 
         var days = Math.floor(remaining / 86400);
         var hours = Math.floor((remaining % 86400) / 3600);
         var minutes = Math.floor((remaining % 3600) / 60);
         var seconds = remaining % 60;
 
-        document.getElementById("days").textContent = String(days).padStart(2, "0");
-        document.getElementById("hours").textContent = pad(hours);
-        document.getElementById("minutes").textContent = pad(minutes);
-        document.getElementById("seconds").textContent = pad(seconds);
+        // Animate digits
+        var newDays = String(days).padStart(2, "0");
+        var newHours = pad(hours);
+        var newMinutes = pad(minutes);
+        var newSeconds = pad(seconds);
 
+        animateFlip(els.days, newDays);
+        animateFlip(els.hours, newHours);
+        animateFlip(els.minutes, newMinutes);
+        animateFlip(els.seconds, newSeconds);
+
+        // Region info
         var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
           timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
         });
         var regionName = select.options[select.selectedIndex].textContent;
         if (select.value === "auto") regionName = "Мой регион · " + zone.replace(/_/g, " ");
-        document.getElementById("region-name").textContent = regionName;
-        document.getElementById("region-clock").textContent = clockFormatter.format(now);
-        document.getElementById("region-offset").textContent = getOffset(now, zone);
-        document.getElementById("target-date").textContent = "Цель: 1 января 2027 года · 00:00";
-        updateWorldClocks(now);
-        var selectedDate = new Intl.DateTimeFormat("ru-RU", { timeZone:zone, weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(now);
-        document.getElementById("region-hint").textContent = "Сейчас: " + selectedDate;
-        document.getElementById("countdown-title").textContent = started ? "2027 ГОД УЖЕ НАСТУПИЛ В ЭТОМ РЕГИОНЕ" : "ДО НАСТУПЛЕНИЯ 2027 ГОДА ОСТАЛОСЬ";
-        document.getElementById("progress-label").textContent = started ? "2027 уже здесь" : "Путь к 2027 году";
+        els.regionName.textContent = regionName;
+        els.regionClock.textContent = clockFormatter.format(now);
+        els.regionOffset.textContent = getOffset(now, zone);
+        els.targetDate.textContent = "Цель: 1 января " + targetYear + " года · 00:00";
 
-        var yearStart = zonedMidnightToUtc(2026, zone);
-        var progress = started ? 100 : Math.max(0, Math.min(100, ((now.getTime() - yearStart) / (target - yearStart)) * 100));
-        document.getElementById("progress-fill").style.width = progress.toFixed(3) + "%";
-        document.getElementById("progress-percent").textContent = Math.floor(progress) + "%";
-
-        var celebrate = document.getElementById("celebration");
-        var button = document.getElementById("firework-button");
-        if (started) {
-          document.body.classList.add("event-mode");
-          celebrate.classList.add("show");
-          button.textContent = "✦ Повторить салют";
-          if (fireworksEnabled && local.year === 2027 && local.month === 1 && local.day === 1 && !firedZones[zone]) {
-            firedZones[zone] = true;
-            launchFireworks();
+        // Celebration state
+        if (isNewYearDay && remaining <= 0) {
+          if (!isCelebrating) {
+            isCelebrating = true;
+            els.celebration.textContent = "🎉 С Новым годом! Пусть " + targetYear + " будет волшебным ✦";
+            els.celebration.classList.add("active");
+            els.countdownTitle.textContent = "🎆 НОВЫЙ ГОД НАСТУПИЛ!";
+            els.countdownTitle.classList.add("celebrating");
+            if (confetti) confetti.start();
           }
+        } else if (isNewYearDay) {
+          els.celebration.textContent = "✨ С Новым годом! Пусть он будет ярким ✦";
+          els.celebration.classList.remove("active");
+          els.countdownTitle.textContent = "НОВЫЙ ГОД УЖЕ НАСТУПИЛ";
+          els.countdownTitle.classList.remove("celebrating");
         } else {
-          document.body.classList.remove("event-mode");
-          celebrate.classList.remove("show");
-          button.textContent = "✦ Запустить салют";
-        }
-      }
-
-      function resizeCanvas() {
-        pixelRatio = Math.min(window.devicePixelRatio || 1, compactDevice ? 1 : 1.25);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.round(width * pixelRatio);
-        canvas.height = Math.round(height * pixelRatio);
-        canvas.style.width = width + "px";
-        canvas.style.height = height + "px";
-        ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      }
-
-      function random(min, max) { return min + Math.random() * (max - min); }
-
-      function createBurst(x, y, hue, power) {
-        var count = Math.round(power || random(burstMin, burstMax));
-        var offset = random(0, Math.PI * 2);
-        for (var i = 0; i < count && particles.length < maxParticles; i++) {
-          var angle = offset + (Math.PI * 2 * i / count) + random(-.035, .035);
-          var speed = random(1.05, compactDevice ? 3.1 : 3.8);
-          particles.push({
-            x:x, y:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
-            gravity:random(.025,.055), drag:random(.978,.989),
-            alpha:1, decay:random(.018,.03), size:random(1.3,2.35),
-            hue:(hue+random(-14,14)+360)%360
-          });
-        }
-      }
-
-      function createRocket() {
-        if (rockets.length >= (compactDevice ? 1 : 2)) return;
-        var x = random(width * .16, width * .84);
-        rockets.push({
-          x:x, y:height+10, oldX:x, oldY:height+10,
-          vx:random(-.35,.35), vy:random(-7,-5.7),
-          targetY:random(height*.17,height*.48),
-          hue:[275,310,42,190,225][Math.floor(random(0,5))]
-        });
-      }
-
-      function stopFireworks() {
-        fireworksActive = false;
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-        particles = [];
-        rockets = [];
-        ctx.clearRect(0,0,width,height);
-        canvas.classList.remove("active");
-      }
-
-      function launchFireworks() {
-        if (!fireworksEnabled || reducedMotion || document.hidden) return;
-        canvas.classList.add("active");
-        fireworksActive = true;
-        fireworksStart = performance.now();
-        nextLaunch = fireworksStart + 450;
-        lastFrame = 0;
-        particles = [];
-        rockets = [];
-        var firstCount = compactDevice ? 2 : 3;
-        for (var i=0;i<firstCount;i++) {
-          createBurst(random(width*.2,width*.8),random(height*.18,height*.43),[275,42,190][i],compactDevice?24:38);
-        }
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        animationFrame = requestAnimationFrame(animateFireworks);
-      }
-
-      function animateFireworks(timestamp) {
-        if (!fireworksActive || document.hidden) {
-          stopFireworks();
-          return;
-        }
-        if (timestamp - lastFrame < frameInterval) {
-          animationFrame = requestAnimationFrame(animateFireworks);
-          return;
-        }
-        lastFrame = timestamp;
-        var elapsed = timestamp-fireworksStart;
-        ctx.clearRect(0,0,width,height);
-
-        if (elapsed < showDuration && timestamp >= nextLaunch) {
-          createRocket();
-          nextLaunch = timestamp + random(compactDevice?1050:780,compactDevice?1450:1100);
+          els.celebration.textContent = "";
+          els.celebration.classList.remove("active");
+          els.countdownTitle.textContent = "ДО НОВОГО ГОДА ОСТАЛОСЬ";
+          els.countdownTitle.classList.remove("celebrating");
+          isCelebrating = false;
         }
 
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.lineCap = "round";
-        ctx.lineWidth = 1.6;
+        // Progress bar (year progress)
+        var startOfYear = zonedMidnightToUtc(local.year, zone);
+        var endOfYear = zonedMidnightToUtc(local.year + 1, zone);
+        var yearProgress = (now.getTime() - startOfYear) / (endOfYear - startOfYear);
+        if (isNewYearDay && remaining <= 0) yearProgress = 1;
+        var percent = Math.min(100, Math.max(0, yearProgress * 100));
+        els.progressPercent.textContent = percent.toFixed(4) + "%";
+        els.progressFill.style.transform = "scaleX(" + (percent / 100) + ")";
 
-        for (var r=rockets.length-1;r>=0;r--) {
-          var rocket=rockets[r];
-          rocket.oldX=rocket.x; rocket.oldY=rocket.y;
-          rocket.x+=rocket.vx; rocket.y+=rocket.vy; rocket.vy+=.035;
-          ctx.beginPath(); ctx.moveTo(rocket.oldX,rocket.oldY); ctx.lineTo(rocket.x,rocket.y);
-          ctx.strokeStyle="hsla("+rocket.hue+",100%,83%,.8)"; ctx.stroke();
-          if (rocket.y<=rocket.targetY || rocket.vy>=-.4) {
-            createBurst(rocket.x,rocket.y,rocket.hue);
-            rockets.splice(r,1);
-          }
-        }
-
-        for (var p=particles.length-1;p>=0;p--) {
-          var particle=particles[p];
-          particle.vx*=particle.drag;
-          particle.vy=particle.vy*particle.drag+particle.gravity;
-          particle.x+=particle.vx; particle.y+=particle.vy;
-          particle.alpha-=particle.decay;
-          if (particle.alpha<=0 || particle.y>height+35) {
-            particles.splice(p,1);
-            continue;
-          }
-          ctx.globalAlpha=particle.alpha;
-          ctx.fillStyle="hsl("+particle.hue+",100%,75%)";
-          ctx.beginPath();
-          ctx.arc(particle.x,particle.y,particle.size,0,Math.PI*2);
-          ctx.fill();
-        }
-        ctx.restore();
-
-        if (elapsed>showDuration+1800 && particles.length===0 && rockets.length===0) {
-          stopFireworks();
-          return;
-        }
-        animationFrame=requestAnimationFrame(animateFireworks);
+        // Fun facts
+        els.factWeeks.textContent = Math.floor(remaining / 604800);
+        els.factHours.textContent = formatNumber(Math.floor(remaining / 3600));
+        els.factSeconds.textContent = formatNumber(remaining);
+        els.factFirst.textContent = getFirstCity();
       }
 
-      function setFireworksEnabled(enabled) {
-        fireworksEnabled = enabled && !reducedMotion;
-        var button = document.getElementById("effects-button");
-        button.setAttribute("aria-pressed", fireworksEnabled ? "true" : "false");
-        button.textContent = fireworksEnabled ? "✧ Эффекты включены" : "◌ Эффекты выключены";
-        if (!fireworksEnabled) stopFireworks();
-        update();
-      }
+      // === Confetti instance ===
+      var confetti = initConfetti();
 
-      function showGreeting() {
-        var messages = [
-          "Пусть новый год откроет двери к самым смелым мечтам.",
-          "Пусть каждый день приносит повод гордиться собой.",
-          "Новые идеи, добрые встречи и большие открытия — впереди.",
-          "Пусть в 2027 будет больше света, спокойствия и вдохновения.",
-          "Самые интересные главы ещё впереди. Начинай свою.",
-          "Пусть планы становятся делами, а мечты — историями успеха."
-        ];
-        var index = 0;
-        var element = document.getElementById("greeting-text");
-        window.setInterval(function () {
-          element.classList.add("changing");
-          window.setTimeout(function () {
-            index = (index+1)%messages.length;
-            element.textContent = messages[index];
-            element.classList.remove("changing");
-          },260);
-        },9000);
-      }
-
+      // === Event listeners ===
       select.addEventListener("change", function () {
-        try { localStorage.setItem("nova-new-year-region", select.value); } catch (error) {}
+        try { localStorage.setItem("nova-new-year-region", select.value); } catch (e) {}
+        isCelebrating = false;
         update();
       });
 
       document.getElementById("use-local").addEventListener("click", function () {
         select.value = "auto";
-        try { localStorage.setItem("nova-new-year-region", "auto"); } catch (error) {}
+        try { localStorage.setItem("nova-new-year-region", "auto"); } catch (e) {}
+        isCelebrating = false;
         update();
+        showToast("📍 Используем ваш часовой пояс");
       });
 
-      document.getElementById("firework-button").addEventListener("click", function () {
-        if (reducedMotion) {
-          document.getElementById("celebration").classList.add("show");
-          return;
-        }
-        if (!fireworksEnabled) setFireworksEnabled(true);
-        launchFireworks();
-      });
-
-      document.getElementById("effects-button").addEventListener("click", function () {
-        setFireworksEnabled(!fireworksEnabled);
-      });
-
-      document.getElementById("share-button").addEventListener("click", async function () {
-        var url = new URL(window.location.href);
-        url.searchParams.set("zone", select.value);
-        var shareData = { title:"NOVA NEW YEAR 2027", text:"Мой обратный отсчёт до Нового года — присоединяйся!", url:url.toString() };
-        try {
-          if (navigator.share) {
-            await navigator.share(shareData);
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(url.toString());
-            this.textContent = "✓ Ссылка скопирована";
-          } else {
-            window.prompt("Скопируй ссылку:",url.toString());
-          }
-        } catch (error) {
-          if (error && error.name !== "AbortError") window.prompt("Скопируй ссылку:",url.toString());
+      // Share button
+      els.shareBtn.addEventListener("click", function () {
+        var text = "✦ До Нового года осталось: " + els.days.textContent + " д. " + els.hours.textContent + " ч. " + els.minutes.textContent + " мин. " + els.seconds.textContent + " сек. — Смотри обратный отсчёт на NOVA NEW YEAR!";
+        if (navigator.share) {
+          navigator.share({ title: "NOVA NEW YEAR", text: text, url: window.location.href }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("📋 Скопировано в буфер обмена!");
+          }).catch(function () {
+            showToast("Не удалось скопировать");
+          });
+        } else {
+          showToast("Поделиться недоступно");
         }
       });
 
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) stopFireworks();
-      });
-
-      function readStorage(key, fallback) {
-        try {
-          var value = localStorage.getItem(key);
-          return value === null ? fallback : value;
-        } catch (error) { return fallback; }
-      }
-      function writeStorage(key, value) {
-        try { localStorage.setItem(key,value); return true; }
-        catch (error) { return false; }
-      }
-      function getLetterText() {
-        var name = document.getElementById("letter-name").value.trim();
-        var body = document.getElementById("letter-text").value.trim();
-        return (name ? "Для: " + name + "\n\n" : "") + "Письмо себе в 2027\n\n" + body;
-      }
-      function loadLetter() {
-        document.getElementById("letter-name").value = readStorage("nova-2027-letter-name","");
-        document.getElementById("letter-text").value = readStorage("nova-2027-letter-text","");
-      }
-      function saveLetter() {
-        var name = document.getElementById("letter-name").value;
-        var body = document.getElementById("letter-text").value;
-        var okA = writeStorage("nova-2027-letter-name",name);
-        var okB = writeStorage("nova-2027-letter-text",body);
-        document.getElementById("letter-status").textContent = okA && okB ? "✓ Письмо сохранено в этом браузере." : "Не удалось сохранить. Проверь настройки хранилища браузера.";
-      }
-      function downloadText(filename, content) {
-        var blob = new Blob([content],{type:"text/plain;charset=utf-8"});
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a");
-        a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
-        window.setTimeout(function(){URL.revokeObjectURL(url);},1000);
-      }
-      var goals = [];
-      try { goals = JSON.parse(readStorage("nova-2027-goals","[]")); if (!Array.isArray(goals)) goals=[]; }
-      catch(error){ goals=[]; }
-      function saveGoals() { writeStorage("nova-2027-goals",JSON.stringify(goals)); }
-      function renderGoals() {
-        var list=document.getElementById("goal-list");
-        list.textContent="";
-        goals.forEach(function(goal,index){
-          var li=document.createElement("li"); li.className="goal-item"+(goal.done?" done":"");
-          var checkbox=document.createElement("input"); checkbox.type="checkbox"; checkbox.checked=!!goal.done;
-          checkbox.setAttribute("aria-label","Отметить цель выполненной");
-          checkbox.addEventListener("change",function(){goals[index].done=checkbox.checked;saveGoals();renderGoals();});
-          var label=document.createElement("span"); label.className="goal-text"; label.textContent=goal.text;
-          var remove=document.createElement("button"); remove.type="button"; remove.className="goal-delete"; remove.textContent="×"; remove.setAttribute("aria-label","Удалить цель");
-          remove.addEventListener("click",function(){goals.splice(index,1);saveGoals();renderGoals();});
-          li.appendChild(checkbox);li.appendChild(label);li.appendChild(remove);list.appendChild(li);
-        });
-        var done=goals.filter(function(goal){return goal.done;}).length;
-        document.getElementById("goal-stats").textContent=goals.length ? "Выполнено: "+done+" из "+goals.length : "Пока нет целей — начни с одной.";
-      }
-      var wishes = [
-        "Пусть у тебя хватает смелости пробовать новое.",
-        "Пусть рядом будут люди, с которыми спокойно и интересно.",
-        "Пусть маленькие шаги складываются в большие достижения.",
-        "Желаю больше вдохновения, любопытства и хороших открытий.",
-        "Пусть в новом году будет больше поводов собой гордиться.",
-        "Пусть отдых будет настоящим, а мечты — достижимыми.",
-        "Желаю найти время и для важных дел, и для любимых занятий.",
-        "Пусть каждый месяц принесёт что-то доброе и неожиданное."
-      ];
-      document.getElementById("new-wish").addEventListener("click",function(){
-        var current=document.getElementById("wish-message");
-        var next=wishes[Math.floor(Math.random()*wishes.length)];
-        current.textContent=next;
-      });
-      document.getElementById("copy-wish").addEventListener("click",async function(){
-        try { await navigator.clipboard.writeText(document.getElementById("wish-message").textContent); this.textContent="✓ Скопировано"; }
-        catch(error){ window.prompt("Скопируй пожелание:",document.getElementById("wish-message").textContent); }
-      });
-      document.getElementById("save-letter").addEventListener("click",saveLetter);
-      document.getElementById("copy-letter").addEventListener("click",async function(){
-        var content=getLetterText();
-        try { await navigator.clipboard.writeText(content); document.getElementById("letter-status").textContent="✓ Письмо скопировано."; }
-        catch(error){ window.prompt("Скопируй письмо:",content); }
-      });
-      document.getElementById("download-letter").addEventListener("click",function(){
-        downloadText("NOVA-letter-to-2027.txt",getLetterText());
-        document.getElementById("letter-status").textContent="✓ Файл письма подготовлен.";
-      });
-      document.getElementById("email-letter").addEventListener("click",function(){
-        var subject=encodeURIComponent("Моё письмо в 2027");
-        var body=encodeURIComponent(getLetterText());
-        window.location.href="mailto:?subject="+subject+"&body="+body;
-      });
-      document.getElementById("add-goal").addEventListener("click",function(){
-        var input=document.getElementById("goal-input");
-        var value=input.value.trim();
-        if(!value) return;
-        if(goals.length>=30){document.getElementById("goal-stats").textContent="Можно добавить не больше 30 целей.";return;}
-        goals.push({text:value,done:false});input.value="";saveGoals();renderGoals();
-      });
-      document.getElementById("goal-input").addEventListener("keydown",function(event){
-        if(event.key==="Enter") document.getElementById("add-goal").click();
-      });
-      document.getElementById("clear-goals").addEventListener("click",function(){
-        if(!goals.length)return;
-        if(window.confirm("Удалить весь список целей?")){goals=[];saveGoals();renderGoals();}
-      });
-      document.getElementById("theme-button").addEventListener("click",function(){
-        var enabled=!document.body.classList.contains("amoled-mode");
-        document.body.classList.toggle("amoled-mode",enabled);
-        this.setAttribute("aria-pressed",enabled?"true":"false");
-        this.textContent=enabled?"◐ AMOLED":"◑ Стекло";
-        writeStorage("nova-2027-amoled",enabled?"1":"0");
-      });
-
-      var savedTheme=readStorage("nova-2027-amoled","1")==="1";
-      document.body.classList.toggle("amoled-mode",savedTheme);
-      document.getElementById("theme-button").setAttribute("aria-pressed",savedTheme?"true":"false");
-      document.getElementById("theme-button").textContent=savedTheme?"◐ AMOLED":"◑ Стекло";
-      loadLetter();
-      renderGoals();
-
-      window.addEventListener("resize", resizeCanvas, { passive:true });
-      resizeCanvas();
+      // === Initialize ===
+      initParticles();
       update();
-      showGreeting();
-      document.getElementById("effects-button").textContent = fireworksEnabled ? "✧ Эффекты включены" : "◌ Эффекты выключены";
       window.setInterval(update, 1000);
+
+      // Periodic confetti burst when close to midnight (last 10 seconds)
+      var lastBurstSecond = -1;
+      setInterval(function () {
+        var zone = getZone();
+        var local = getParts(new Date(), zone);
+        var targetYear = (local.month === 1 && local.day === 1) ? local.year : local.year + 1;
+        var target = zonedMidnightToUtc(targetYear, zone);
+        var remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+        if (remaining <= 10 && remaining > 0 && remaining !== lastBurstSecond) {
+          lastBurstSecond = remaining;
+          confetti.burst();
+        }
+      }, 500);
+
     }());
   </script>
 </body>
