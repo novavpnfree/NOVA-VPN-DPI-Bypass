@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0c0818">
-  <meta name="description" content="NOVA NEW YEAR — красивый обратный отсчёт до Нового года с анимациями, частицами и конфетти. Выберите регион и следите за временем до полуночи.">
-  <title>NOVA NEW YEAR — Обратный отсчёт до Нового года ✦</title>
+  <meta name="description" content="NOVA NEW YEAR — красивый обратный отсчёт до Нового года. Выберите регион и следите за временем до полуночи.">
+  <title>NOVA NEW YEAR — Обратный отсчёт</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -19,94 +19,75 @@
       --muted: #aaa0bd;
       --purple: #a78bfa;
       --pink: #ed9bff;
-      --gold: #ffd700;
-      --glow-purple: rgba(167, 139, 250, .3);
-      --glow-pink: rgba(237, 155, 255, .2);
+      --success: #34d399;
+      --warning: #fbbf24;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    * { box-sizing: border-box; }
     html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
-
     body {
       min-height: 100vh;
+      margin: 0;
       overflow-x: hidden;
       color: var(--text);
       background:
-        radial-gradient(ellipse at 50% 12%, rgba(113, 62, 174, .32), transparent 42%),
-        radial-gradient(ellipse at 8% 85%, rgba(69, 41, 126, .22), transparent 38%),
-        radial-gradient(ellipse at 92% 45%, rgba(139, 92, 246, .12), transparent 35%),
+        radial-gradient(ellipse at 50% 12%, rgba(113, 62, 174, .28), transparent 42%),
+        radial-gradient(ellipse at 8% 85%, rgba(69, 41, 126, .2), transparent 38%),
         linear-gradient(145deg, #090611 0%, #100a20 48%, #090713 100%);
-      font-family: 'Inter', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      position: relative;
+    }
+    
+    /* Canvas for particles */
+    #particle-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    /* Animated star field */
     body::before {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       content: "";
-      opacity: .5;
+      opacity: .45;
       background-image:
         radial-gradient(1px 1px at 8% 16%, #fff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 22% 72%, #d9c4ff 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 72%, #d9c4ff 50%, transparent 100%),
         radial-gradient(2px 2px at 79% 22%, #fff 50%, transparent 100%),
         radial-gradient(1px 1px at 91% 66%, #d9c4ff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 62% 84%, #fff 50%, transparent 100%),
-        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%),
-        radial-gradient(1px 1px at 15% 45%, #fff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 55% 12%, #c9b3ff 50%, transparent 100%),
-        radial-gradient(1px 1px at 73% 55%, #fff 50%, transparent 100%),
-        radial-gradient(2px 2px at 45% 90%, #e7c8ff 50%, transparent 100%);
-      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px, 350px 320px, 480px 440px, 400px 380px, 520px 470px;
+        radial-gradient(1px 1px at 62% 84%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%);
+      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px;
       animation: shimmer 8s ease-in-out infinite alternate;
     }
-
-    /* Particles canvas */
-    #particles-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    /* Confetti canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .5s;
-    }
-    #confetti-canvas.active { opacity: 1; }
-
     .glow {
       position: fixed;
       z-index: 0;
-      width: 400px;
-      height: 400px;
+      width: 360px;
+      height: 360px;
       border-radius: 50%;
-      filter: blur(100px);
+      filter: blur(95px);
       pointer-events: none;
-      opacity: .22;
-      animation: glowPulse 6s ease-in-out infinite alternate;
+      opacity: .2;
     }
     .glow.one { top: 12%; left: -210px; background: #8b5cf6; }
-    .glow.two { right: -220px; bottom: 2%; background: #d946ef; opacity: .15; animation-delay: -3s; }
-    .glow.three { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #6366f1; opacity: .08; width: 600px; height: 600px; animation-delay: -1.5s; }
-
+    .glow.two { right: -220px; bottom: 2%; background: #d946ef; opacity: .15; }
+    .glow.three { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #4f46e5; opacity: .1; width: 500px; height: 500px; }
+    
     .page {
       position: relative;
       z-index: 1;
       display: flex;
       min-height: 100vh;
       flex-direction: column;
-      width: min(1180px, calc(100% - 44px));
+      width: min(1120px, calc(100% - 44px));
       margin: 0 auto;
     }
-
     header {
       display: flex;
       align-items: center;
@@ -114,258 +95,194 @@
       gap: 20px;
       padding: 28px 0;
     }
-
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); transition: transform .3s; }
-    .brand:hover { transform: scale(1.03); }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
     .brand-mark {
       display: grid;
-      width: 42px;
-      height: 42px;
+      width: 39px;
+      height: 39px;
       place-items: center;
-      border: 1px solid rgba(218,196,255,.4);
-      border-radius: 14px;
+      border: 1px solid rgba(218,196,255,.35);
+      border-radius: 13px;
       color: #fff;
-      background: linear-gradient(145deg, rgba(180,139,255,.3), rgba(108,67,165,.15));
-      box-shadow: 0 0 35px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18);
-      font-size: 22px;
-      animation: markGlow 3s ease-in-out infinite alternate;
+      background: linear-gradient(145deg, rgba(180,139,255,.27), rgba(108,67,165,.12));
+      box-shadow: 0 0 30px rgba(165,120,255,.17), inset 0 1px rgba(255,255,255,.16);
+      font-size: 21px;
     }
-    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: .2em; }
-    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
-
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: .19em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .13em; }
     .live {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border: 1px solid var(--line);
       border-radius: 999px;
       color: #d9c9f6;
-      background: rgba(255,255,255,.04);
+      background: rgba(255,255,255,.035);
       font-size: 11px;
       font-weight: 650;
       letter-spacing: .1em;
       text-transform: uppercase;
-      transition: background .3s, border-color .3s;
     }
-    .live:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9f2ce; box-shadow: 0 0 14px #8de8b4; animation: livePulse 2s ease-in-out infinite; }
-
-    .share-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px;
-      color: #d5c8e9;
-      background: rgba(255,255,255,.04);
-      font: inherit;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all .3s;
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9f2ce; box-shadow: 0 0 12px #8de8b4; animation: pulse 2s infinite; }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(185, 242, 206, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(185, 242, 206, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(185, 242, 206, 0); }
     }
-    .share-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(201,167,255,.5); transform: translateY(-1px); }
-    .share-btn:active { transform: translateY(0); }
 
-    main { display: grid; flex: 1; place-items: center; padding: 20px 0 50px; }
-
-    .content { width: 100%; max-width: 940px; text-align: center; }
-
+    main { display: grid; flex: 1; place-items: center; padding: 34px 0 66px; }
+    .content { width: 100%; max-width: 900px; text-align: center; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       color: #c6aafa;
       font-size: 11px;
       font-weight: 750;
       letter-spacing: .25em;
       text-transform: uppercase;
-      animation: fadeInUp .8s ease-out;
     }
-    .eyebrow::before, .eyebrow::after { width: 32px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #9c78d8); }
+    .eyebrow::before, .eyebrow::after { width: 27px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #9c78d8); }
     .eyebrow::after { transform: rotate(180deg); }
-
     h1 {
       margin: 0;
-      font-size: clamp(40px, 8vw, 86px);
-      line-height: .97;
-      font-weight: 900;
-      letter-spacing: -.06em;
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: .98;
+      font-weight: 800;
+      letter-spacing: -.065em;
       text-wrap: balance;
-      animation: fadeInUp .8s ease-out .1s both;
     }
     h1 span {
       display: block;
-      margin-top: 10px;
+      margin-top: 9px;
       color: transparent;
       background: linear-gradient(100deg, #fff 8%, #d8c0ff 48%, #eeafff 88%);
       -webkit-background-clip: text;
       background-clip: text;
-      background-size: 200% 100%;
-      animation: gradientShift 4s ease-in-out infinite alternate;
+      animation: gradient-shift 5s ease infinite;
+      background-size: 200% auto;
     }
-
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
     .intro {
-      max-width: 540px;
-      margin: 24px auto 36px;
+      max-width: 520px;
+      margin: 22px auto 34px;
       color: var(--muted);
       font-size: 15px;
-      line-height: 1.75;
-      animation: fadeInUp .8s ease-out .2s both;
+      line-height: 1.7;
     }
-
     .countdown-card {
       position: relative;
       isolation: isolate;
-      padding: clamp(26px, 5vw, 52px);
+      padding: clamp(24px, 5vw, 48px);
       overflow: hidden;
-      border: 1px solid rgba(219,198,255,.2);
-      border-radius: 32px;
+      border: 1px solid rgba(219,198,255,.19);
+      border-radius: 30px;
       background:
-        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
         var(--panel);
-      box-shadow: 0 40px 120px rgba(0,0,0,.45), 0 0 80px rgba(135,84,205,.15), inset 0 1px rgba(255,255,255,.13);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      animation: fadeInUp .8s ease-out .3s both;
-      transition: box-shadow .4s;
-    }
-    .countdown-card:hover {
-      box-shadow: 0 45px 130px rgba(0,0,0,.5), 0 0 100px rgba(135,84,205,.2), inset 0 1px rgba(255,255,255,.15);
+      box-shadow: 0 35px 100px rgba(0,0,0,.4), 0 0 75px rgba(135,84,205,.13), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
     .countdown-card::before {
       position: absolute;
       z-index: -1;
-      top: -180px;
+      top: -170px;
       left: 50%;
-      width: 480px;
-      height: 300px;
+      width: 440px;
+      height: 280px;
       border-radius: 50%;
       content: "";
-      background: rgba(151,101,227,.16);
-      filter: blur(80px);
+      background: rgba(151,101,227,.14);
+      filter: blur(75px);
       transform: translateX(-50%);
-      animation: cardGlow 5s ease-in-out infinite alternate;
     }
-
-    .card-label {
-      color: #bca9d8;
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      transition: color .3s;
-    }
-    .card-label.celebrating { color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,.4); }
-
+    .card-label { color: #bca9d8; font-size: 11px; font-weight: 750; letter-spacing: .22em; }
     .timer {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(8px, 2vw, 20px);
-      margin: 30px 0 36px;
+      gap: clamp(7px, 2vw, 18px);
+      margin: 28px 0 34px;
     }
-
     .time-unit {
-      position: relative;
       min-width: 0;
-      padding: 26px 10px 22px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
-      box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 20px rgba(0,0,0,.2);
-      transition: transform .3s, box-shadow .3s, border-color .3s;
+      padding: 23px 8px 19px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 19px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      box-shadow: inset 0 1px rgba(255,255,255,.055);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
       overflow: hidden;
     }
-    .time-unit::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(180deg, rgba(167,139,250,.08), transparent 60%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
     .time-unit:hover {
-      transform: translateY(-3px);
-      box-shadow: inset 0 1px rgba(255,255,255,.08), 0 8px 30px rgba(139,92,246,.15);
-      border-color: rgba(167,139,250,.3);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.1);
     }
-    .time-unit:hover::before { opacity: 1; }
-
     .time-value {
       display: block;
       color: #fff;
       font-variant-numeric: tabular-nums;
-      font-size: clamp(36px, 7vw, 72px);
+      font-size: clamp(34px, 7vw, 68px);
       line-height: 1;
-      font-weight: 800;
-      letter-spacing: -.05em;
-      text-shadow: 0 0 30px rgba(206,172,255,.2);
-      transition: transform .15s, text-shadow .3s;
+      font-weight: 760;
+      letter-spacing: -.055em;
+      text-shadow: 0 0 28px rgba(206,172,255,.17);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     .time-value.flip {
-      animation: flipDigit .4s ease-out;
+      animation: flip-digit 0.6s ease-in-out;
     }
-
-    .time-label {
-      display: block;
-      margin-top: 13px;
-      color: #a99dbb;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
+    @keyframes flip-digit {
+      0% { transform: rotateX(0deg); opacity: 1; }
+      50% { transform: rotateX(90deg); opacity: 0.5; }
+      100% { transform: rotateX(0deg); opacity: 1; }
     }
-
-    /* Progress bar */
-    .progress-section {
-      margin-bottom: 28px;
+    .time-label { display: block; margin-top: 12px; color: #a99dbb; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    
+    /* Progress Bar */
+    .progress-container {
+      margin: 20px 0;
+      padding: 0 10px;
     }
-    .progress-label {
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: rgba(255,255,255,.1);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--pink));
+      border-radius: 4px;
+      transition: width 1s linear;
+      position: relative;
+    }
+    .progress-bar-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 10px;
+      height: 100%;
+      background: rgba(255,255,255,.5);
+      filter: blur(2px);
+    }
+    .progress-text {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+      margin-top: 8px;
       font-size: 11px;
-      color: #9989b0;
-      font-weight: 600;
-      letter-spacing: .05em;
-    }
-    .progress-label strong { color: #d4c4f0; }
-    .progress-bar {
-      position: relative;
-      height: 6px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      overflow: hidden;
-    }
-    .progress-fill {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #8b5cf6, #d946ef, #f59e0b);
-      background-size: 200% 100%;
-      animation: progressGradient 3s ease-in-out infinite alternate;
-      transform-origin: left;
-      transition: transform .8s cubic-bezier(.4, 0, .2, 1);
-    }
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: -2px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 12px rgba(217,70,239,.6), 0 0 25px rgba(139,92,246,.4);
+      color: var(--muted);
     }
 
     .region-area {
@@ -373,157 +290,151 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 26px;
+      gap: 12px;
+      padding-top: 24px;
       border-top: 1px solid rgba(255,255,255,.09);
     }
     .region-copy { display: flex; flex-direction: column; gap: 5px; text-align: left; }
     .region-title { color: #e7ddf7; font-size: 12px; font-weight: 700; }
     .region-hint { color: #9589a8; font-size: 11px; }
-
-    .select-wrap { position: relative; min-width: min(100%, 280px); }
+    .select-wrap { position: relative; min-width: min(100%, 275px); }
     select {
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      padding: 14px 44px 14px 16px;
-      border: 1px solid rgba(204,177,255,.25);
-      border-radius: 14px;
+      padding: 13px 42px 13px 15px;
+      border: 1px solid rgba(204,177,255,.24);
+      border-radius: 13px;
       outline: none;
       color: #f6efff;
-      background: rgba(12,8,24,.88);
+      background: rgba(12,8,24,.86);
       font: inherit;
       font-size: 13px;
       cursor: pointer;
-      transition: border-color .25s, box-shadow .25s, transform .2s;
+      transition: border-color .2s, box-shadow .2s;
     }
-    select:hover { border-color: rgba(201,167,255,.6); box-shadow: 0 0 0 3px rgba(167,139,250,.12); }
-    select:focus { border-color: rgba(201,167,255,.8); box-shadow: 0 0 0 4px rgba(167,139,250,.18); transform: translateY(-1px); }
+    select:hover, select:focus { border-color: rgba(201,167,255,.65); box-shadow: 0 0 0 3px rgba(167,139,250,.1); }
     select option, select optgroup { color: #f6efff; background: #171025; }
     .select-arrow {
       position: absolute;
       top: 50%;
-      right: 16px;
+      right: 15px;
       color: #c9b3ed;
       pointer-events: none;
       transform: translateY(-50%);
-      transition: transform .2s;
     }
-
     .local-button {
-      padding: 13px 16px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 14px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 13px;
       color: #d5c8e9;
-      background: rgba(255,255,255,.05);
+      background: rgba(255,255,255,.045);
       font: inherit;
       font-size: 12px;
-      font-weight: 600;
       cursor: pointer;
-      transition: all .25s;
-      position: relative;
-      overflow: hidden;
+      transition: background .2s, border-color .2s;
     }
-    .local-button::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(167,139,250,.15), rgba(217,70,239,.1));
-      opacity: 0;
-      transition: opacity .3s;
+    .local-button:hover { border-color: rgba(204,177,255,.4); background: rgba(255,255,255,.09); }
+    
+    .share-button {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 13px;
+      color: #d5c8e9;
+      background: rgba(255,255,255,.045);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .local-button:hover { border-color: rgba(204,177,255,.45); background: rgba(255,255,255,.1); transform: translateY(-1px); }
-    .local-button:hover::before { opacity: 1; }
-    .local-button:active { transform: translateY(0); }
+    .share-button:hover { border-color: rgba(204,177,255,.4); background: rgba(255,255,255,.09); }
 
     .region-time {
       display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 22px;
+      gap: 8px 15px;
+      margin-top: 20px;
       color: #a99fba;
       font-size: 12px;
     }
     .region-time strong { color: #e9ddfb; font-variant-numeric: tabular-nums; font-weight: 650; }
     .separator { width: 3px; height: 3px; border-radius: 50%; background: #79668f; }
-
-    .target { margin-top: 15px; color: #9286a3; font-size: 11px; letter-spacing: .04em; }
-
+    .target { margin-top: 14px; color: #9286a3; font-size: 11px; letter-spacing: .035em; }
     .celebration {
-      min-height: 24px;
-      margin-top: 18px;
+      min-height: 20px;
+      margin-top: 17px;
       color: #e8caff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 750;
       letter-spacing: .04em;
-      text-shadow: 0 0 30px rgba(227,174,255,.4);
-      transition: opacity .5s;
+      text-shadow: 0 0 25px rgba(227,174,255,.38);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s, transform 0.5s;
     }
     .celebration.active {
-      animation: celebrationPulse 1.5s ease-in-out infinite;
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    /* Fun facts */
-    .fun-facts {
+    /* Facts Section */
+    .facts-section {
+      margin-top: 40px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 32px;
-      animation: fadeInUp .8s ease-out .5s both;
+      gap: 15px;
+      text-align: left;
     }
     .fact-card {
-      padding: 18px 16px;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 16px;
       background: rgba(255,255,255,.03);
-      backdrop-filter: blur(10px);
-      transition: transform .3s, border-color .3s, background .3s;
+      border: 1px solid rgba(255,255,255,.05);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.2s, background 0.2s;
     }
     .fact-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(167,139,250,.25);
+      transform: translateY(-3px);
       background: rgba(255,255,255,.05);
     }
-    .fact-icon { font-size: 22px; margin-bottom: 8px; }
-    .fact-value { font-size: 18px; font-weight: 800; color: #e8d8ff; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-    .fact-label { font-size: 10px; color: #8a7ea0; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+    .fact-icon { font-size: 20px; margin-bottom: 8px; display: block; }
+    .fact-title { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 4px; }
+    .fact-value { font-size: 16px; font-weight: 700; color: #fff; }
 
     footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 20px 0 28px;
+      padding: 18px 0 25px;
       border-top: 1px solid rgba(255,255,255,.07);
       color: #756b86;
       font-size: 10px;
       letter-spacing: .07em;
     }
     footer strong { color: #a99abf; font-weight: 700; }
-    .footer-links { display: flex; gap: 16px; }
-    .footer-links a { color: #8a7ea0; text-decoration: none; transition: color .2s; }
-    .footer-links a:hover { color: #c6aafa; }
-
-    /* Toast notification */
+    
+    /* Toast Notification */
     .toast {
       position: fixed;
-      bottom: 30px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      padding: 12px 24px;
-      border-radius: 12px;
       background: rgba(24, 17, 42, .95);
-      border: 1px solid rgba(167,139,250,.3);
-      color: #e8d8ff;
-      font-size: 13px;
+      border: 1px solid rgba(219,198,255,.3);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 10px 40px rgba(0,0,0,.4), 0 0 30px rgba(139,92,246,.15);
-      backdrop-filter: blur(20px);
-      z-index: 200;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      z-index: 100;
       opacity: 0;
-      transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .4s;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
       pointer-events: none;
     }
     .toast.show {
@@ -531,66 +442,41 @@
       opacity: 1;
     }
 
-    /* Animations */
-    @keyframes shimmer { from { opacity: .25; } to { opacity: .7; } }
-    @keyframes glowPulse { from { opacity: .15; transform: scale(1); } to { opacity: .28; transform: scale(1.1); } }
-    @keyframes markGlow { from { box-shadow: 0 0 30px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18); } to { box-shadow: 0 0 45px rgba(165,120,255,.35), inset 0 1px rgba(255,255,255,.22); } }
-    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(.8); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes gradientShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-    @keyframes flipDigit { 0% { transform: scaleY(1); } 30% { transform: scaleY(.85); } 60% { transform: scaleY(1.05); } 100% { transform: scaleY(1); } }
-    @keyframes cardGlow { from { opacity: .6; } to { opacity: 1; } }
-    @keyframes progressGradient { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-    @keyframes celebrationPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.03); opacity: .85; } }
-    @keyframes snowfall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
-
-    /* Responsive */
+    @keyframes shimmer { from { opacity: .25; } to { opacity: .65; } }
     @media (max-width: 620px) {
-      .page { width: min(100% - 24px, 520px); }
-      header { padding: 18px 0; flex-wrap: wrap; }
-      .header-actions { gap: 8px; }
-      .live { padding: 7px 10px; font-size: 9px; }
-      .share-btn { padding: 7px 10px; font-size: 9px; }
-      main { padding: 36px 0 44px; }
-      .intro { margin: 18px auto 28px; font-size: 14px; }
-      .countdown-card { border-radius: 24px; padding: clamp(20px, 5vw, 36px); }
-      .timer { gap: 7px; margin: 24px 0 28px; }
-      .time-unit { padding: 20px 4px 16px; border-radius: 15px; }
-      .time-label { margin-top: 10px; font-size: 8px; letter-spacing: .1em; }
+      .page { width: min(100% - 28px, 520px); }
+      header { padding: 19px 0; }
+      .live { padding: 8px 10px; font-size: 9px; }
+      main { padding: 42px 0 48px; }
+      .intro { margin: 18px auto 27px; font-size: 14px; }
+      .countdown-card { border-radius: 23px; }
+      .timer { gap: 7px; margin: 23px 0 26px; }
+      .time-unit { padding: 19px 3px 15px; border-radius: 14px; }
+      .time-label { margin-top: 9px; font-size: 8px; letter-spacing: .09em; }
       .region-area { flex-direction: column; align-items: stretch; }
       .region-copy { text-align: center; }
       .select-wrap { width: 100%; }
-      .local-button { width: 100%; }
-      .fun-facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      footer { flex-direction: column; text-align: center; gap: 10px; }
+      .local-button, .share-button { width: 100%; justify-content: center; }
+      footer { flex-direction: column; text-align: center; }
+      .facts-section { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 370px) {
       .brand-sub { display: none; }
       .timer { gap: 5px; }
-      .time-value { font-size: 30px; }
-      .time-unit { padding-left: 2px; padding-right: 2px; }
-      .fun-facts { grid-template-columns: 1fr; }
+      .time-value { font-size: 32px; }
+      .time-unit { padding-left: 1px; padding-right: 1px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-      #particles-canvas { display: none; }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
+  <canvas id="particle-canvas"></canvas>
   <div class="glow one"></div>
   <div class="glow two"></div>
   <div class="glow three"></div>
-  <canvas id="particles-canvas" aria-hidden="true"></canvas>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-
+  
   <div class="page">
     <header>
       <a class="brand" href="#" aria-label="NOVA NEW YEAR">
@@ -600,51 +486,34 @@
           <span class="brand-sub">NEW YEAR EXPERIENCE</span>
         </span>
       </a>
-      <div class="header-actions">
-        <button class="share-btn" id="share-btn" type="button" aria-label="Поделиться">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          Поделиться
-        </button>
-        <div class="live"><span class="live-dot"></span> Live</div>
-      </div>
+      <div class="live"><span class="live-dot"></span> Праздничный режим</div>
     </header>
 
     <main>
       <section class="content" aria-labelledby="main-title">
         <div class="eyebrow">Новый год начинается здесь</div>
         <h1 id="main-title">Время ждать <span>чудо.</span></h1>
-        <p class="intro">Выбери город или регион — и смотри, сколько времени осталось до полуночи именно там. Магия начинается с отсчёта.</p>
+        <p class="intro">Выбери город или регион — и смотри, сколько времени осталось до полуночи именно там.</p>
 
         <div class="countdown-card">
           <div class="card-label" id="countdown-title">ДО НОВОГО ГОДА ОСТАЛОСЬ</div>
-
-          <div class="progress-section">
-            <div class="progress-label">
-              <span>Прогресс года</span>
-              <strong id="progress-percent">0%</strong>
+          
+          <!-- Progress Bar -->
+          <div class="progress-container">
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="year-progress" style="width: 0%"></div>
             </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="progress-fill" style="transform: scaleX(0)"></div>
+            <div class="progress-text">
+              <span>Прогресс года</span>
+              <span id="progress-percent">0%</span>
             </div>
           </div>
 
-          <div class="timer" role="timer" aria-live="polite" aria-atomic="true" aria-label="Обратный отсчёт до Нового года">
-            <div class="time-unit">
-              <span class="time-value" id="days">000</span>
-              <span class="time-label">Дней</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="hours">00</span>
-              <span class="time-label">Часов</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="minutes">00</span>
-              <span class="time-label">Минут</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="seconds">00</span>
-              <span class="time-label">Секунд</span>
-            </div>
+          <div class="timer" role="timer" aria-live="polite" aria-label="Обратный отсчёт">
+            <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Дней</span></div>
+            <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Часов</span></div>
+            <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Минут</span></div>
+            <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Секунд</span></div>
           </div>
 
           <div class="region-area">
@@ -655,53 +524,54 @@
             <div class="select-wrap">
               <select id="region" aria-label="Выберите регион">
                 <option value="auto">🌍 Автоматически · мой регион</option>
-                <optgroup label="🇷🇺 Россия">
-                  <option value="Europe/Kaliningrad">Калининград (UTC+2)</option>
-                  <option value="Europe/Moscow">Москва · Санкт-Петербург (UTC+3)</option>
-                  <option value="Europe/Samara">Самара (UTC+4)</option>
-                  <option value="Asia/Yekaterinburg">Екатеринбург (UTC+5)</option>
-                  <option value="Asia/Omsk">Омск (UTC+6)</option>
-                  <option value="Asia/Novosibirsk">Новосибирск (UTC+7)</option>
-                  <option value="Asia/Krasnoyarsk">Красноярск (UTC+7)</option>
-                  <option value="Asia/Irkutsk">Иркутск (UTC+8)</option>
-                  <option value="Asia/Yakutsk">Якутск (UTC+9)</option>
-                  <option value="Asia/Vladivostok">Владивосток (UTC+10)</option>
-                  <option value="Asia/Magadan">Магадан (UTC+11)</option>
-                  <option value="Asia/Kamchatka">Камчатка (UTC+12)</option>
+                <optgroup label="Россия">
+                  <option value="Europe/Kaliningrad">🇷🇺 Калининград (UTC+2)</option>
+                  <option value="Europe/Moscow">🇷🇺 Москва · СПб (UTC+3)</option>
+                  <option value="Europe/Samara">🇷🇺 Самара (UTC+4)</option>
+                  <option value="Asia/Yekaterinburg">🇷🇺 Екатеринбург (UTC+5)</option>
+                  <option value="Asia/Omsk">🇷🇺 Омск (UTC+6)</option>
+                  <option value="Asia/Novosibirsk">🇷🇺 Новосибирск (UTC+7)</option>
+                  <option value="Asia/Krasnoyarsk">🇷🇺 Красноярск (UTC+7)</option>
+                  <option value="Asia/Irkutsk">🇷🇺 Иркутск (UTC+8)</option>
+                  <option value="Asia/Yakutsk">🇷🇺 Якутск (UTC+9)</option>
+                  <option value="Asia/Vladivostok">🇷🇺 Владивосток (UTC+10)</option>
+                  <option value="Asia/Kamchatka">🇷🇺 Камчатка (UTC+12)</option>
                 </optgroup>
-                <optgroup label="🇪🇺 Европа">
-                  <option value="Europe/London">Лондон</option>
-                  <option value="Europe/Berlin">Берлин · Париж</option>
-                  <option value="Europe/Helsinki">Хельсинки</option>
-                  <option value="Europe/Istanbul">Стамбул</option>
+                <optgroup label="Европа">
+                  <option value="Europe/London">🇬🇧 Лондон (UTC+0/+1)</option>
+                  <option value="Europe/Berlin">🇩🇪 Берлин (UTC+1/+2)</option>
+                  <option value="Europe/Paris">🇫🇷 Париж (UTC+1/+2)</option>
+                  <option value="Europe/Istanbul">🇹🇷 Стамбул (UTC+3)</option>
                 </optgroup>
-                <optgroup label="🌏 Азия">
-                  <option value="Asia/Dubai">Дубай</option>
-                  <option value="Asia/Kolkata">Нью-Дели</option>
-                  <option value="Asia/Bangkok">Бангкок</option>
-                  <option value="Asia/Singapore">Сингапур</option>
-                  <option value="Asia/Tokyo">Токио</option>
-                  <option value="Asia/Seoul">Сеул</option>
-                  <option value="Asia/Shanghai">Пекин · Шанхай</option>
+                <optgroup label="Азия и Ближний Восток">
+                  <option value="Asia/Dubai">🇦🇪 Дубай (UTC+4)</option>
+                  <option value="Asia/Kolkata">🇮🇳 Нью-Дели (UTC+5:30)</option>
+                  <option value="Asia/Bangkok">🇹🇭 Бангкок (UTC+7)</option>
+                  <option value="Asia/Singapore">🇸🇬 Сингапур (UTC+8)</option>
+                  <option value="Asia/Manila">🇵🇭 Манила (UTC+8)</option>
+                  <option value="Asia/Tokyo">🇯🇵 Токио (UTC+9)</option>
+                  <option value="Asia/Seoul">🇰🇷 Сеул (UTC+9)</option>
+                  <option value="Asia/Shanghai">🇨🇳 Пекин · Шанхай (UTC+8)</option>
                 </optgroup>
-                <optgroup label="🌎 Америка">
-                  <option value="America/New_York">Нью-Йорк</option>
-                  <option value="America/Toronto">Торонто</option>
-                  <option value="America/Chicago">Чикаго</option>
-                  <option value="America/Los_Angeles">Лос-Анджелес</option>
-                  <option value="America/Sao_Paulo">Сан-Паулу</option>
+                <optgroup label="Америка">
+                  <option value="America/New_York">🇺🇸 Нью-Йорк (UTC-5/-4)</option>
+                  <option value="America/Toronto">🇨🇦 Торонто (UTC-5/-4)</option>
+                  <option value="America/Chicago">🇺🇸 Чикаго (UTC-6/-5)</option>
+                  <option value="America/Los_Angeles">🇺🇸 Лос-Анджелес (UTC-8/-7)</option>
+                  <option value="America/Sao_Paulo">🇧🇷 Сан-Паулу (UTC-3)</option>
                 </optgroup>
-                <optgroup label="🌊 Океания">
-                  <option value="Australia/Sydney">Сидней</option>
-                  <option value="Pacific/Auckland">Окленд</option>
+                <optgroup label="Океания">
+                  <option value="Australia/Sydney">🇦🇺 Сидней (UTC+10/+11)</option>
+                  <option value="Pacific/Auckland">🇳🇿 Окленд (UTC+12/+13)</option>
                 </optgroup>
-                <optgroup label="🌐 Другие">
-                  <option value="UTC">UTC · всемирное время</option>
+                <optgroup label="Другие">
+                  <option value="UTC">🕒 UTC · всемирное время</option>
                 </optgroup>
               </select>
               <span class="select-arrow" aria-hidden="true">⌄</span>
             </div>
             <button class="local-button" id="use-local" type="button">📍 Мой регион</button>
+            <button class="share-button" id="share-btn" type="button">🔗 Поделиться</button>
           </div>
 
           <div class="region-time">
@@ -712,36 +582,32 @@
             <span id="region-offset">UTC±00:00</span>
           </div>
           <div class="target" id="target-date">Цель: 1 января · 00:00</div>
-          <div class="celebration" id="celebration" role="status" aria-live="polite"></div>
+          <div class="celebration" id="celebration" role="status"></div>
         </div>
 
-        <div class="fun-facts" id="fun-facts">
+        <!-- Interesting Facts -->
+        <div class="facts-section">
           <div class="fact-card">
-            <div class="fact-icon">🎄</div>
-            <div class="fact-value" id="fact-weeks">—</div>
-            <div class="fact-label">Недель до НГ</div>
+            <span class="fact-icon">📅</span>
+            <div class="fact-title">Недель до НГ</div>
+            <div class="fact-value" id="fact-weeks">--</div>
           </div>
           <div class="fact-card">
-            <div class="fact-icon">⏰</div>
-            <div class="fact-value" id="fact-hours">—</div>
-            <div class="fact-label">Часов осталось</div>
+            <span class="fact-icon">⏱️</span>
+            <div class="fact-title">Всего часов</div>
+            <div class="fact-value" id="fact-hours-total">--</div>
           </div>
           <div class="fact-card">
-            <div class="fact-icon">💫</div>
-            <div class="fact-value" id="fact-seconds">—</div>
-            <div class="fact-label">Секунд до чуда</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">🌍</div>
-            <div class="fact-value" id="fact-first">—</div>
-            <div class="fact-label">Первый встретит НГ</div>
+            <span class="fact-icon">⚡</span>
+            <div class="fact-title">Первый город</div>
+            <div class="fact-value">Камчатка 🇷🇺</div>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <span><strong>NOVA NEW YEAR</strong> · Встречай праздник в своём часовом поясе ✦</span>
+      <span><strong>NOVA NEW YEAR</strong> · Встречай праздник в своём часовом поясе</span>
       <span>Точное время зависит от часов устройства</span>
     </footer>
   </div>
@@ -752,55 +618,160 @@
     (function () {
       "use strict";
 
-      // === DOM Elements ===
-      var select = document.getElementById("region");
-      var els = {
-        days: document.getElementById("days"),
-        hours: document.getElementById("hours"),
-        minutes: document.getElementById("minutes"),
-        seconds: document.getElementById("seconds"),
-        regionName: document.getElementById("region-name"),
-        regionClock: document.getElementById("region-clock"),
-        regionOffset: document.getElementById("region-offset"),
-        targetDate: document.getElementById("target-date"),
-        celebration: document.getElementById("celebration"),
-        countdownTitle: document.getElementById("countdown-title"),
-        progressPercent: document.getElementById("progress-percent"),
-        progressFill: document.getElementById("progress-fill"),
-        factWeeks: document.getElementById("fact-weeks"),
-        factHours: document.getElementById("fact-hours"),
-        factSeconds: document.getElementById("fact-seconds"),
-        factFirst: document.getElementById("fact-first"),
-        toast: document.getElementById("toast"),
-        shareBtn: document.getElementById("share-btn"),
-        confettiCanvas: document.getElementById("confetti-canvas"),
-        particlesCanvas: document.getElementById("particles-canvas")
-      };
+      // --- Particle System ---
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      
+      class Particle {
+        constructor() {
+          this.reset();
+          this.y = Math.random() * canvas.height; // Initial random Y
+        }
+        reset() {
+          this.x = Math.random() * canvas.width;
+          this.y = -10;
+          this.size = Math.random() * 3 + 1;
+          this.speedY = Math.random() * 0.5 + 0.2;
+          this.speedX = Math.random() * 0.4 - 0.2;
+          this.opacity = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+          this.y += this.speedY;
+          this.x += this.speedX;
+          if (this.y > canvas.height) {
+            this.reset();
+          }
+        }
+        draw() {
+          ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
 
-      // === State ===
-      var prevValues = { days: "", hours: "", minutes: "", seconds: "" };
-      var isCelebrating = false;
-      var confettiParticles = [];
-      var snowParticles = [];
+      function initParticles() {
+        particles = [];
+        const count = Math.min(window.innerWidth / 10, 100);
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle());
+        }
+      }
 
-      // === Restore saved region ===
-      var savedRegion = null;
-      try { savedRegion = localStorage.getItem("nova-new-year-region"); } catch (e) {}
-      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (o) { return o.value === savedRegion; }))) {
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        initParticles();
+      });
+      
+      resizeCanvas();
+      initParticles();
+      animateParticles();
+
+      // --- Confetti System ---
+      let confettiActive = false;
+      const confettiColors = ['#a78bfa', '#ed9bff', '#ffffff', '#fbbf24', '#34d399'];
+      
+      function launchConfetti() {
+        if(confettiActive) return;
+        confettiActive = true;
+        showToast("🎉 С Новым Годом!");
+        
+        const confettiCount = 150;
+        const confettiParticles = [];
+        
+        for(let i=0; i<confettiCount; i++) {
+          confettiParticles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            vx: (Math.random() - 0.5) * 20,
+            vy: (Math.random() - 0.5) * 20 - 5,
+            size: Math.random() * 10 + 5,
+            color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 10
+          });
+        }
+
+        function renderConfetti() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let active = false;
+          
+          confettiParticles.forEach(p => {
+            p.vy += 0.5; // Gravity
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.rotationSpeed;
+            
+            if(p.y < canvas.height + 20) {
+              active = true;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation * Math.PI / 180);
+              ctx.fillStyle = p.color;
+              ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+              ctx.restore();
+            }
+          });
+
+          if(active) {
+            requestAnimationFrame(renderConfetti);
+          } else {
+            confettiActive = false;
+            // Restore normal particles rendering
+            animateParticles(); 
+          }
+        }
+        
+        // Pause normal particle loop briefly or just overlay? 
+        // For simplicity, we'll let the confetti override the canvas temporarily.
+        cancelAnimationFrame(animateParticles); 
+        renderConfetti();
+      }
+
+      // --- Logic ---
+      const select = document.getElementById("region");
+      const toastEl = document.getElementById("toast");
+      let savedRegion = null;
+      
+      try { 
+        savedRegion = localStorage.getItem("nova-new-year-region"); 
+      } catch (error) {}
+      
+      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (option) { return option.value === savedRegion; }))) {
         select.value = savedRegion;
       }
 
-      // === Utility functions ===
       function getZone() {
         if (select.value !== "auto") return select.value;
         try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; }
-        catch (e) { return "UTC"; }
+        catch (error) { return "UTC"; }
       }
 
       function getParts(date, zone) {
         var formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
-          hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+          timeZone: zone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
         });
         var result = {};
         formatter.formatToParts(date).forEach(function (part) {
@@ -812,7 +783,7 @@
       function zonedMidnightToUtc(year, zone) {
         var wanted = Date.UTC(year, 0, 1, 0, 0, 0);
         var guess = wanted;
-        for (var i = 0; i < 4; i++) {
+        for (var attempt = 0; attempt < 4; attempt++) {
           var parts = getParts(new Date(guess), zone);
           var represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
           guess += wanted - represented;
@@ -825,212 +796,31 @@
         var localAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
         var minutes = Math.round((localAsUtc - date.getTime()) / 60000);
         var sign = minutes >= 0 ? "+" : "-";
-        var abs = Math.abs(minutes);
-        return "UTC" + sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
+        var absolute = Math.abs(minutes);
+        return "UTC" + sign + String(Math.floor(absolute / 60)).padStart(2, "0") + ":" + String(absolute % 60).padStart(2, "0");
       }
 
-      function pad(n) { return String(n).padStart(2, "0"); }
+      function pad(value) { return String(value).padStart(2, "0"); }
 
-      function formatNumber(n) {
-        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 3000);
       }
 
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        setTimeout(function () { els.toast.classList.remove("show"); }, 2500);
-      }
-
-      // === Flip animation ===
-      function animateFlip(el, newVal) {
-        if (el.textContent !== newVal) {
-          el.classList.remove("flip");
-          void el.offsetWidth; // trigger reflow
-          el.classList.add("flip");
-          el.textContent = newVal;
+      function updateElement(id, newText) {
+        const el = document.getElementById(id);
+        if(el.textContent !== newText) {
+          el.classList.add('flip');
+          setTimeout(() => {
+            el.textContent = newText;
+            el.classList.remove('flip');
+          }, 300);
         }
       }
 
-      // === Particles (snow/stars) ===
-      function initParticles() {
-        var canvas = els.particlesCanvas;
-        var ctx = canvas.getContext("2d");
-        var particles = [];
-        var maxParticles = 60;
-
-        function resize() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener("resize", resize);
-
-        for (var i = 0; i < maxParticles; i++) {
-          particles.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            size: Math.random() * 2 + 0.5,
-            speedY: Math.random() * 0.4 + 0.1,
-            speedX: (Math.random() - 0.5) * 0.3,
-            opacity: Math.random() * 0.6 + 0.2,
-            pulse: Math.random() * Math.PI * 2
-          });
-        }
-
-        function drawParticles() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            p.y += p.speedY;
-            p.x += p.speedX + Math.sin(p.pulse) * 0.15;
-            p.pulse += 0.01;
-            p.opacity = 0.2 + Math.sin(p.pulse) * 0.3;
-
-            if (p.y > canvas.height + 10) {
-              p.y = -10;
-              p.x = Math.random() * canvas.width;
-            }
-            if (p.x > canvas.width + 10) p.x = -10;
-            if (p.x < -10) p.x = canvas.width + 10;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(220, 200, 255, " + Math.max(0, p.opacity) + ")";
-            ctx.fill();
-
-            // Add glow
-            if (p.size > 1.2) {
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(167, 139, 250, " + (Math.max(0, p.opacity) * 0.15) + ")";
-              ctx.fill();
-            }
-          }
-          requestAnimationFrame(drawParticles);
-        }
-        drawParticles();
-      }
-
-      // === Confetti ===
-      function initConfetti() {
-        var canvas = els.confettiCanvas;
-        var ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        window.addEventListener("resize", function () {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        });
-
-        var colors = ["#a78bfa", "#ed9bff", "#ffd700", "#f59e0b", "#34d399", "#60a5fa", "#f472b6", "#ffffff"];
-        var active = false;
-
-        function createConfetti(count) {
-          for (var i = 0; i < count; i++) {
-            confettiParticles.push({
-              x: Math.random() * canvas.width,
-              y: -20 - Math.random() * 200,
-              w: Math.random() * 10 + 5,
-              h: Math.random() * 6 + 3,
-              color: colors[Math.floor(Math.random() * colors.length)],
-              speedY: Math.random() * 4 + 2,
-              speedX: (Math.random() - 0.5) * 4,
-              rotation: Math.random() * 360,
-              rotSpeed: (Math.random() - 0.5) * 10,
-              opacity: 1
-            });
-          }
-        }
-
-        function drawConfetti() {
-          if (!active && confettiParticles.length === 0) {
-            requestAnimationFrame(drawConfetti);
-            return;
-          }
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          for (var i = confettiParticles.length - 1; i >= 0; i--) {
-            var p = confettiParticles[i];
-            p.y += p.speedY;
-            p.x += p.speedX;
-            p.rotation += p.rotSpeed;
-            p.speedY += 0.05;
-            p.opacity -= 0.003;
-
-            if (p.y > canvas.height + 20 || p.opacity <= 0) {
-              confettiParticles.splice(i, 1);
-              continue;
-            }
-
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rotation * Math.PI / 180);
-            ctx.globalAlpha = Math.max(0, p.opacity);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          }
-
-          requestAnimationFrame(drawConfetti);
-        }
-
-        drawConfetti();
-
-        return {
-          start: function () {
-            active = true;
-            canvas.classList.add("active");
-            createConfetti(150);
-            // Burst every few seconds
-            var interval = setInterval(function () {
-              if (!active) { clearInterval(interval); return; }
-              createConfetti(40);
-            }, 2000);
-            setTimeout(function () {
-              active = false;
-              clearInterval(interval);
-              setTimeout(function () { canvas.classList.remove("active"); }, 5000);
-            }, 15000);
-          },
-          burst: function () {
-            createConfetti(80);
-            canvas.classList.add("active");
-            setTimeout(function () {
-              if (confettiParticles.length === 0) canvas.classList.remove("active");
-            }, 5000);
-          }
-        };
-      }
-
-      // === First city to celebrate ===
-      function getFirstCity() {
-        // The first timezone to hit midnight on Jan 1
-        var timezones = [
-          "Pacific/Auckland", "Pacific/Fiji", "Australia/Sydney",
-          "Asia/Tokyo", "Asia/Seoul", "Asia/Shanghai",
-          "Asia/Singapore", "Asia/Bangkok", "Asia/Kolkata",
-          "Asia/Dubai", "Europe/Istanbul", "Europe/Moscow",
-          "Europe/Berlin", "Europe/London", "America/New_York",
-          "America/Los_Angeles"
-        ];
-        var now = new Date();
-        var earliest = null;
-        var earliestName = "";
-
-        for (var i = 0; i < timezones.length; i++) {
-          var tz = timezones[i];
-          var parts = getParts(now, tz);
-          var target = zonedMidnightToUtc(parts.year + (parts.month === 1 && parts.day === 1 ? 0 : 1), tz);
-          var remaining = target - now.getTime();
-          if (earliest === null || remaining < earliest) {
-            earliest = remaining;
-            earliestName = tz.split("/").pop().replace(/_/g, " ");
-          }
-        }
-        return earliestName;
-      }
-
-      // === Main update ===
       function update() {
         var now = new Date();
         var zone = getZone();
@@ -1045,120 +835,116 @@
         var minutes = Math.floor((remaining % 3600) / 60);
         var seconds = remaining % 60;
 
-        // Animate digits
-        var newDays = String(days).padStart(2, "0");
-        var newHours = pad(hours);
-        var newMinutes = pad(minutes);
-        var newSeconds = pad(seconds);
+        updateElement("days", String(days).padStart(2, "0"));
+        updateElement("hours", pad(hours));
+        updateElement("minutes", pad(minutes));
+        updateElement("seconds", pad(seconds));
 
-        animateFlip(els.days, newDays);
-        animateFlip(els.hours, newHours);
-        animateFlip(els.minutes, newMinutes);
-        animateFlip(els.seconds, newSeconds);
+        // Calculate Year Progress
+        const startOfYear = new Date(local.year, 0, 1).getTime();
+        const endOfYear = new Date(local.year + 1, 0, 1).getTime();
+        const progress = ((now.getTime() - startOfYear) / (endOfYear - startOfYear)) * 100;
+        const progressBar = document.getElementById("year-progress");
+        const progressText = document.getElementById("progress-percent");
+        
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `${progress.toFixed(2)}%`;
 
-        // Region info
+        // Facts
+        const totalHours = Math.floor(remaining / 3600);
+        const totalWeeks = Math.ceil(remaining / (86400 * 7));
+        document.getElementById("fact-weeks").textContent = totalWeeks;
+        document.getElementById("fact-hours-total").textContent = totalHours.toLocaleString();
+
+        var dateFormatter = new Intl.DateTimeFormat("ru-RU", {
+          timeZone: zone, day: "numeric", month: "long", year: "numeric"
+        });
         var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
           timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
         });
         var regionName = select.options[select.selectedIndex].textContent;
         if (select.value === "auto") regionName = "Мой регион · " + zone.replace(/_/g, " ");
-        els.regionName.textContent = regionName;
-        els.regionClock.textContent = clockFormatter.format(now);
-        els.regionOffset.textContent = getOffset(now, zone);
-        els.targetDate.textContent = "Цель: 1 января " + targetYear + " года · 00:00";
-
-        // Celebration state
-        if (isNewYearDay && remaining <= 0) {
-          if (!isCelebrating) {
-            isCelebrating = true;
-            els.celebration.textContent = "🎉 С Новым годом! Пусть " + targetYear + " будет волшебным ✦";
-            els.celebration.classList.add("active");
-            els.countdownTitle.textContent = "🎆 НОВЫЙ ГОД НАСТУПИЛ!";
-            els.countdownTitle.classList.add("celebrating");
-            if (confetti) confetti.start();
-          }
-        } else if (isNewYearDay) {
-          els.celebration.textContent = "✨ С Новым годом! Пусть он будет ярким ✦";
-          els.celebration.classList.remove("active");
-          els.countdownTitle.textContent = "НОВЫЙ ГОД УЖЕ НАСТУПИЛ";
-          els.countdownTitle.classList.remove("celebrating");
+        document.getElementById("region-name").textContent = regionName;
+        document.getElementById("region-clock").textContent = clockFormatter.format(now);
+        document.getElementById("region-offset").textContent = getOffset(now, zone);
+        document.getElementById("target-date").textContent = "Цель: 1 января " + targetYear + " года · 00:00";
+        
+        const celebrationEl = document.getElementById("celebration");
+        if (isNewYearDay) {
+          celebrationEl.textContent = "С Новым годом! Пусть он будет ярким ✦";
+          celebrationEl.classList.add("active");
+          document.getElementById("countdown-title").textContent = "НОВЫЙ ГОД УЖЕ НАСТУПИЛ";
         } else {
-          els.celebration.textContent = "";
-          els.celebration.classList.remove("active");
-          els.countdownTitle.textContent = "ДО НОВОГО ГОДА ОСТАЛОСЬ";
-          els.countdownTitle.classList.remove("celebrating");
-          isCelebrating = false;
+          celebrationEl.classList.remove("active");
+          document.getElementById("countdown-title").textContent = "ДО НОВОГО ГОДА ОСТАЛОСЬ";
+          
+          // Auto confetti in last 10 seconds
+          if (remaining <= 10 && remaining > 0) {
+             // We could trigger small bursts here, but full confetti is better at 0
+          }
         }
-
-        // Progress bar (year progress)
-        var startOfYear = zonedMidnightToUtc(local.year, zone);
-        var endOfYear = zonedMidnightToUtc(local.year + 1, zone);
-        var yearProgress = (now.getTime() - startOfYear) / (endOfYear - startOfYear);
-        if (isNewYearDay && remaining <= 0) yearProgress = 1;
-        var percent = Math.min(100, Math.max(0, yearProgress * 100));
-        els.progressPercent.textContent = percent.toFixed(4) + "%";
-        els.progressFill.style.transform = "scaleX(" + (percent / 100) + ")";
-
-        // Fun facts
-        els.factWeeks.textContent = Math.floor(remaining / 604800);
-        els.factHours.textContent = formatNumber(Math.floor(remaining / 3600));
-        els.factSeconds.textContent = formatNumber(remaining);
-        els.factFirst.textContent = getFirstCity();
       }
 
-      // === Confetti instance ===
-      var confetti = initConfetti();
-
-      // === Event listeners ===
       select.addEventListener("change", function () {
-        try { localStorage.setItem("nova-new-year-region", select.value); } catch (e) {}
-        isCelebrating = false;
+        try { localStorage.setItem("nova-new-year-region", select.value); } catch (error) {}
         update();
       });
-
+      
       document.getElementById("use-local").addEventListener("click", function () {
         select.value = "auto";
-        try { localStorage.setItem("nova-new-year-region", "auto"); } catch (e) {}
-        isCelebrating = false;
+        try { localStorage.setItem("nova-new-year-region", "auto"); } catch (error) {}
         update();
-        showToast("📍 Используем ваш часовой пояс");
+        showToast("Регион сброшен на автоматический");
       });
 
-      // Share button
-      els.shareBtn.addEventListener("click", function () {
-        var text = "✦ До Нового года осталось: " + els.days.textContent + " д. " + els.hours.textContent + " ч. " + els.minutes.textContent + " мин. " + els.seconds.textContent + " сек. — Смотри обратный отсчёт на NOVA NEW YEAR!";
+      document.getElementById("share-btn").addEventListener("click", async function() {
+        const shareData = {
+          title: 'NOVA NEW YEAR',
+          text: 'Сколько осталось до Нового года?',
+          url: window.location.href
+        };
+
         if (navigator.share) {
-          navigator.share({ title: "NOVA NEW YEAR", text: text, url: window.location.href }).catch(function () {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(function () {
-            showToast("📋 Скопировано в буфер обмена!");
-          }).catch(function () {
-            showToast("Не удалось скопировать");
-          });
+          try {
+            await navigator.share(shareData);
+            showToast("Успешно отправлено");
+          } catch (err) {
+            console.log(err);
+          }
         } else {
-          showToast("Поделиться недоступно");
+          // Fallback copy to clipboard
+          try {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast("Ссылка скопирована в буфер обмена");
+          } catch (err) {
+            showToast("Не удалось скопировать ссылку");
+          }
         }
       });
 
-      // === Initialize ===
-      initParticles();
+      // Check for New Year moment specifically to trigger big confetti
+      let lastSecond = -1;
+      setInterval(() => {
+        const now = new Date();
+        const zone = getZone();
+        const local = getParts(now, zone);
+        const isNewYearDay = local.month === 1 && local.day === 1;
+        
+        // If it's Jan 1st and time is very close to midnight (or just passed)
+        // Note: The logic above handles the "New Year Day" state. 
+        // To trigger confetti exactly at midnight, we check if seconds reset to 0 on Jan 1.
+        if(isNewYearDay && local.hour === 0 && local.minute === 0 && local.second === 0) {
+           if(lastSecond !== 0) {
+               launchConfetti();
+               lastSecond = 0;
+           }
+        } else {
+           lastSecond = -1;
+        }
+      }, 1000);
+
       update();
       window.setInterval(update, 1000);
-
-      // Periodic confetti burst when close to midnight (last 10 seconds)
-      var lastBurstSecond = -1;
-      setInterval(function () {
-        var zone = getZone();
-        var local = getParts(new Date(), zone);
-        var targetYear = (local.month === 1 && local.day === 1) ? local.year : local.year + 1;
-        var target = zonedMidnightToUtc(targetYear, zone);
-        var remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
-        if (remaining <= 10 && remaining > 0 && remaining !== lastBurstSecond) {
-          lastBurstSecond = remaining;
-          confetti.burst();
-        }
-      }, 500);
-
     }());
   </script>
 </body>
