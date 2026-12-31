@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090611">
-  <meta name="description" content="NOVA NEW YEAR 2027 — обратный отсчёт, мировые часы, анимированные поздравления и лёгкий праздничный салют.">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="NOVA NEW YEAR 2027 — AMOLED обратный отсчёт, мировые часы, письмо в будущее, цели, пожелания и лёгкий салют.">
   <title>NOVA NEW YEAR 2027 — Встречаем вместе</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #090611;
-      --panel: rgba(22, 15, 39, .72);
+      --bg: #000000;
+      --panel: rgba(8, 8, 12, .94);
       --line: rgba(255,255,255,.12);
       --text: #fbf8ff;
       --muted: #a99dbb;
@@ -393,6 +393,79 @@
     .event-mode .countdown-card::before { background: rgba(218,149,255,.28); }
     .event-mode .time-unit { border-color: rgba(255,218,177,.22); background: linear-gradient(180deg, rgba(255,221,180,.11), rgba(255,255,255,.035)); }
     .event-mode h1 .gradient { background-image: linear-gradient(100deg, #fff 0%, #ffe0b6 35%, #ffb5ed 72%, #d9c6ff 100%); }
+    body.amoled-mode { background:#000 !important; }
+    body.amoled-mode::before { opacity:.24; animation:none; }
+    body.amoled-mode::after { display:none; }
+    body.amoled-mode .aurora { display:none; }
+    body.amoled-mode .countdown-card,
+    body.amoled-mode .world-card,
+    body.amoled-mode .feature-card,
+    body.amoled-mode .letter-card,
+    body.amoled-mode .planner-card,
+    body.amoled-mode .wish-card {
+      background:#050507;
+      border-color:rgba(183,148,255,.22);
+      box-shadow:0 12px 42px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.035);
+      backdrop-filter:none; -webkit-backdrop-filter:none;
+    }
+    body.amoled-mode .countdown-card::before { display:none; }
+    body.amoled-mode .countdown-card::after { animation:none; opacity:.12; }
+    body.amoled-mode .time-unit { background:#08080b; box-shadow:none; border-color:#202027; }
+    body.amoled-mode .progress-track { background:#17171d; }
+    body.amoled-mode .world-card:hover { transform:none; background:#0a0a0f; }
+    body:not(.amoled-mode) { background-color:#090611; }
+    .theme-button { border-color:rgba(190,163,255,.23); }
+    .deep-section { margin-top:13px; display:grid; grid-template-columns:1fr 1fr; gap:12px; text-align:left; }
+    .letter-card,.planner-card,.wish-card {
+      min-width:0; padding:21px; border:1px solid rgba(222,204,255,.13);
+      border-radius:19px; background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:inset 0 1px rgba(255,255,255,.05);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    }
+    .section-kicker { color:#c3a9ec; font-size:9px; font-weight:850; letter-spacing:.2em; }
+    .section-title { margin:10px 0 7px; color:#f7f0ff; font-size:clamp(19px,2.5vw,25px); line-height:1.2; font-weight:800; letter-spacing:-.035em; }
+    .section-description { margin:0 0 15px; color:#9d91ad; font-size:11px; line-height:1.65; }
+    .field-label { display:block; margin:12px 0 6px; color:#b9accb; font-size:10px; font-weight:750; letter-spacing:.06em; }
+    .letter-input,.letter-area,.goal-input {
+      width:100%; border:1px solid rgba(204,177,255,.18); border-radius:11px;
+      outline:none; color:#f6efff; background:#08080c; font:inherit; font-size:12px;
+      transition:border-color .2s,box-shadow .2s;
+    }
+    .letter-input,.goal-input { min-height:42px; padding:10px 12px; }
+    .letter-area { min-height:160px; padding:12px; resize:vertical; line-height:1.65; }
+    .letter-input:focus,.letter-area:focus,.goal-input:focus { border-color:rgba(198,163,255,.65); box-shadow:0 0 0 3px rgba(167,139,250,.09); }
+    .field-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .action-button {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      min-height:37px; padding:9px 12px; border:1px solid rgba(198,163,255,.2);
+      border-radius:10px; color:#e8ddf7; background:rgba(255,255,255,.045);
+      font:inherit; font-size:10px; font-weight:750; cursor:pointer;
+      transition:background .2s,border-color .2s,transform .2s;
+    }
+    .action-button.primary { color:#fff; border-color:rgba(194,156,255,.34); background:linear-gradient(110deg,rgba(133,91,215,.28),rgba(191,111,205,.16)); }
+    .action-button:hover { border-color:rgba(204,177,255,.52); background-color:rgba(255,255,255,.09); transform:translateY(-1px); }
+    .goal-row { display:flex; gap:8px; align-items:center; }
+    .goal-input { flex:1; min-width:0; }
+    .goal-list { display:grid; gap:7px; margin:12px 0 0; padding:0; list-style:none; }
+    .goal-item { display:flex; align-items:flex-start; gap:8px; padding:9px 10px; border:1px solid rgba(255,255,255,.07); border-radius:10px; background:rgba(255,255,255,.025); }
+    .goal-item input { margin-top:2px; accent-color:#b28cff; }
+    .goal-text { flex:1; color:#d9cee8; font-size:11px; line-height:1.45; overflow-wrap:anywhere; }
+    .goal-item.done .goal-text { color:#777080; text-decoration:line-through; }
+    .goal-delete { border:0; color:#9c8eae; background:transparent; cursor:pointer; font-size:15px; }
+    .goal-stats { margin-top:10px; color:#9488a2; font-size:9px; }
+    .wish-card { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .wish-message { margin-top:9px; color:#f3eaff; font-size:clamp(15px,2.2vw,21px); line-height:1.4; font-weight:750; }
+    .wish-orb { flex:0 0 52px; display:grid; width:52px; height:52px; place-items:center; border:1px solid rgba(200,168,255,.25); border-radius:17px; color:#e5ceff; background:rgba(151,104,216,.09); font-size:22px; }
+    .saved-status { min-height:16px; margin-top:7px; color:#a5e5ba; font-size:10px; }
+    .letter-footer { margin-top:12px; color:#7f748d; font-size:9px; line-height:1.5; }
+    .theme-mode-label { color:#998da8; }
+    @media (max-width: 650px) {
+      .deep-section { grid-template-columns:1fr; gap:9px; }
+      .wish-card { grid-column:auto; align-items:flex-start; }
+      .letter-card,.planner-card,.wish-card { padding:17px; }
+      .field-actions { display:grid; grid-template-columns:1fr 1fr; }
+      .field-actions .action-button { width:100%; }
+    }
     @keyframes stars { from { opacity: .3; } to { opacity: .72; } }
     @keyframes scan { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
     @keyframes aurora { from { transform: translate3d(-3%, -2%, 0) rotate(-8deg) scale(.94); } to { transform: translate3d(5%, 4%, 0) rotate(8deg) scale(1.13); } }
@@ -487,7 +560,7 @@
     }
   </style>
 </head>
-<body>
+<body class="amoled-mode">
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <div class="aurora a"></div>
   <div class="aurora b"></div>
@@ -504,6 +577,7 @@
       </a>
       <div class="header-right">
         <div class="live"><span class="live-dot"></span> 2027 · праздничный эфир</div>
+        <button class="utility-button theme-button" id="theme-button" type="button" aria-pressed="true" title="Переключить AMOLED">◐ AMOLED</button>
       </div>
     </header>
 
@@ -660,6 +734,53 @@
               <div class="calendar-year">2027</div>
               <div class="calendar-caption">Новый год — 365 новых возможностей.</div>
               <div class="calendar-facts"><span>01</span><span>ЯНВАРЯ</span><span>·</span><span>ПЯТНИЦА</span></div>
+            </article>
+          </div>
+
+          <div class="deep-section">
+            <article class="letter-card">
+              <div class="section-kicker">✉ ПИСЬМО В БУДУЩЕЕ</div>
+              <h2 class="section-title">Письмо себе в 2027</h2>
+              <p class="section-description">Запиши, о чём мечтаешь, что хочешь изменить и за что хочешь поблагодарить себя. Черновик хранится только в этом браузере.</p>
+              <label class="field-label" for="letter-name">Как к тебе обращаться?</label>
+              <input class="letter-input" id="letter-name" maxlength="60" placeholder="Твоё имя или обращение">
+              <label class="field-label" for="letter-text">Твоё письмо</label>
+              <textarea class="letter-area" id="letter-text" maxlength="6000" placeholder="Привет, я из прошлого года...&#10;&#10;В 2027 я хочу...&#10;Я горжусь собой за...&#10;Я обещаю себе..."></textarea>
+              <div class="field-actions">
+                <button class="action-button primary" id="save-letter" type="button">✓ Сохранить письмо</button>
+                <button class="action-button" id="copy-letter" type="button">⧉ Копировать</button>
+                <button class="action-button" id="download-letter" type="button">↓ Скачать .txt</button>
+                <button class="action-button" id="email-letter" type="button">✉ Открыть в почте</button>
+              </div>
+              <div class="saved-status" id="letter-status" role="status"></div>
+              <div class="letter-footer">Письмо не отправляется автоматически. «Открыть в почте» создаёт черновик в почтовом приложении.</div>
+            </article>
+
+            <article class="planner-card">
+              <div class="section-kicker">✧ МОЙ ПЛАН НА ГОД</div>
+              <h2 class="section-title">Цели и маленькие победы</h2>
+              <p class="section-description">Добавляй свои планы и отмечай выполненное. Список сохраняется на устройстве.</p>
+              <div class="goal-row">
+                <input class="goal-input" id="goal-input" maxlength="100" placeholder="Например: выучить новое">
+                <button class="action-button primary" id="add-goal" type="button">Добавить</button>
+              </div>
+              <ul class="goal-list" id="goal-list"></ul>
+              <div class="goal-stats" id="goal-stats">Пока нет целей — начни с одной.</div>
+              <div class="field-actions">
+                <button class="action-button" id="clear-goals" type="button">Очистить список</button>
+              </div>
+            </article>
+
+            <article class="wish-card">
+              <div>
+                <div class="section-kicker">✦ КОРОБКА ЖЕЛАНИЙ</div>
+                <div class="wish-message" id="wish-message">Нажми кнопку — NOVA выберет для тебя доброе пожелание.</div>
+                <div class="field-actions">
+                  <button class="action-button primary" id="new-wish" type="button">✧ Новое пожелание</button>
+                  <button class="action-button" id="copy-wish" type="button">Копировать</button>
+                </div>
+              </div>
+              <div class="wish-orb" aria-hidden="true">✦</div>
             </article>
           </div>
         </section>
@@ -1036,6 +1157,122 @@
       document.addEventListener("visibilitychange", function () {
         if (document.hidden) stopFireworks();
       });
+
+      function readStorage(key, fallback) {
+        try {
+          var value = localStorage.getItem(key);
+          return value === null ? fallback : value;
+        } catch (error) { return fallback; }
+      }
+      function writeStorage(key, value) {
+        try { localStorage.setItem(key,value); return true; }
+        catch (error) { return false; }
+      }
+      function getLetterText() {
+        var name = document.getElementById("letter-name").value.trim();
+        var body = document.getElementById("letter-text").value.trim();
+        return (name ? "Для: " + name + "\n\n" : "") + "Письмо себе в 2027\n\n" + body;
+      }
+      function loadLetter() {
+        document.getElementById("letter-name").value = readStorage("nova-2027-letter-name","");
+        document.getElementById("letter-text").value = readStorage("nova-2027-letter-text","");
+      }
+      function saveLetter() {
+        var name = document.getElementById("letter-name").value;
+        var body = document.getElementById("letter-text").value;
+        var okA = writeStorage("nova-2027-letter-name",name);
+        var okB = writeStorage("nova-2027-letter-text",body);
+        document.getElementById("letter-status").textContent = okA && okB ? "✓ Письмо сохранено в этом браузере." : "Не удалось сохранить. Проверь настройки хранилища браузера.";
+      }
+      function downloadText(filename, content) {
+        var blob = new Blob([content],{type:"text/plain;charset=utf-8"});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+        window.setTimeout(function(){URL.revokeObjectURL(url);},1000);
+      }
+      var goals = [];
+      try { goals = JSON.parse(readStorage("nova-2027-goals","[]")); if (!Array.isArray(goals)) goals=[]; }
+      catch(error){ goals=[]; }
+      function saveGoals() { writeStorage("nova-2027-goals",JSON.stringify(goals)); }
+      function renderGoals() {
+        var list=document.getElementById("goal-list");
+        list.textContent="";
+        goals.forEach(function(goal,index){
+          var li=document.createElement("li"); li.className="goal-item"+(goal.done?" done":"");
+          var checkbox=document.createElement("input"); checkbox.type="checkbox"; checkbox.checked=!!goal.done;
+          checkbox.setAttribute("aria-label","Отметить цель выполненной");
+          checkbox.addEventListener("change",function(){goals[index].done=checkbox.checked;saveGoals();renderGoals();});
+          var label=document.createElement("span"); label.className="goal-text"; label.textContent=goal.text;
+          var remove=document.createElement("button"); remove.type="button"; remove.className="goal-delete"; remove.textContent="×"; remove.setAttribute("aria-label","Удалить цель");
+          remove.addEventListener("click",function(){goals.splice(index,1);saveGoals();renderGoals();});
+          li.appendChild(checkbox);li.appendChild(label);li.appendChild(remove);list.appendChild(li);
+        });
+        var done=goals.filter(function(goal){return goal.done;}).length;
+        document.getElementById("goal-stats").textContent=goals.length ? "Выполнено: "+done+" из "+goals.length : "Пока нет целей — начни с одной.";
+      }
+      var wishes = [
+        "Пусть у тебя хватает смелости пробовать новое.",
+        "Пусть рядом будут люди, с которыми спокойно и интересно.",
+        "Пусть маленькие шаги складываются в большие достижения.",
+        "Желаю больше вдохновения, любопытства и хороших открытий.",
+        "Пусть в новом году будет больше поводов собой гордиться.",
+        "Пусть отдых будет настоящим, а мечты — достижимыми.",
+        "Желаю найти время и для важных дел, и для любимых занятий.",
+        "Пусть каждый месяц принесёт что-то доброе и неожиданное."
+      ];
+      document.getElementById("new-wish").addEventListener("click",function(){
+        var current=document.getElementById("wish-message");
+        var next=wishes[Math.floor(Math.random()*wishes.length)];
+        current.textContent=next;
+      });
+      document.getElementById("copy-wish").addEventListener("click",async function(){
+        try { await navigator.clipboard.writeText(document.getElementById("wish-message").textContent); this.textContent="✓ Скопировано"; }
+        catch(error){ window.prompt("Скопируй пожелание:",document.getElementById("wish-message").textContent); }
+      });
+      document.getElementById("save-letter").addEventListener("click",saveLetter);
+      document.getElementById("copy-letter").addEventListener("click",async function(){
+        var content=getLetterText();
+        try { await navigator.clipboard.writeText(content); document.getElementById("letter-status").textContent="✓ Письмо скопировано."; }
+        catch(error){ window.prompt("Скопируй письмо:",content); }
+      });
+      document.getElementById("download-letter").addEventListener("click",function(){
+        downloadText("NOVA-letter-to-2027.txt",getLetterText());
+        document.getElementById("letter-status").textContent="✓ Файл письма подготовлен.";
+      });
+      document.getElementById("email-letter").addEventListener("click",function(){
+        var subject=encodeURIComponent("Моё письмо в 2027");
+        var body=encodeURIComponent(getLetterText());
+        window.location.href="mailto:?subject="+subject+"&body="+body;
+      });
+      document.getElementById("add-goal").addEventListener("click",function(){
+        var input=document.getElementById("goal-input");
+        var value=input.value.trim();
+        if(!value) return;
+        if(goals.length>=30){document.getElementById("goal-stats").textContent="Можно добавить не больше 30 целей.";return;}
+        goals.push({text:value,done:false});input.value="";saveGoals();renderGoals();
+      });
+      document.getElementById("goal-input").addEventListener("keydown",function(event){
+        if(event.key==="Enter") document.getElementById("add-goal").click();
+      });
+      document.getElementById("clear-goals").addEventListener("click",function(){
+        if(!goals.length)return;
+        if(window.confirm("Удалить весь список целей?")){goals=[];saveGoals();renderGoals();}
+      });
+      document.getElementById("theme-button").addEventListener("click",function(){
+        var enabled=!document.body.classList.contains("amoled-mode");
+        document.body.classList.toggle("amoled-mode",enabled);
+        this.setAttribute("aria-pressed",enabled?"true":"false");
+        this.textContent=enabled?"◐ AMOLED":"◑ Стекло";
+        writeStorage("nova-2027-amoled",enabled?"1":"0");
+      });
+
+      var savedTheme=readStorage("nova-2027-amoled","1")==="1";
+      document.body.classList.toggle("amoled-mode",savedTheme);
+      document.getElementById("theme-button").setAttribute("aria-pressed",savedTheme?"true":"false");
+      document.getElementById("theme-button").textContent=savedTheme?"◐ AMOLED":"◑ Стекло";
+      loadLetter();
+      renderGoals();
 
       window.addEventListener("resize", resizeCanvas, { passive:true });
       resizeCanvas();
