@@ -1,23 +1,23 @@
 # NOVA NEW YEAR 2027
 
-A responsive New Year countdown website with a selectable time zone and an animated fireworks celebration when January 1, 2027 arrives in the chosen region.
+A time-zone-aware countdown with a premium dark glass interface, world clocks, shareable regional links and performance-limited fireworks.
 
 ## Features
 
-- Live countdown to January 1, 2027 at 00:00 in the selected time zone.
-- Automatic local time-zone detection and manual city selection.
-- Region list covering Russia, Europe, Asia, the Americas and Oceania.
-- Local clock and UTC offset for the selected time zone.
-- Animated year-progress bar.
-- Full-screen canvas fireworks with rocket trails, glowing bursts and particles.
-- Automatic fireworks on January 1, 2027 in the selected region, plus a manual replay button.
-- Responsive dark-purple glass design for desktop and mobile.
-- No frameworks, external dependencies, trackers or third-party scripts.
+- 2027 countdown for the selected IANA time zone.
+- Region selection across Russia, Europe, Asia, the Americas and Oceania.
+- Automatic local time-zone detection and saved selection.
+- Selected-region date, time and UTC offset.
+- Four live world clocks (Moscow, Tokyo, London and New York).
+- Progress indicator through 2026 and rotating New Year messages.
+- Share button creates a link that preserves the chosen region.
+- Fireworks with a strict particle cap, capped canvas pixel ratio, reduced frame rate, shorter runtime and automatic stop when the tab is hidden.
+- Extra-low fireworks settings on phones and lower-powered devices.
+- Manual fireworks replay and a switch to disable effects.
+- Responsive premium typography and glass visuals; no external libraries or font downloads.
 
 ## GitHub Pages
 
-Set Pages to **Deploy from a branch**, branch **main**, folder **/(root)**.
+Choose **Deploy from a branch**, branch **main**, folder **/(root)**.
 
 Website: https://novavpnfree.github.io/NOVA-VPN-DPI-Bypass/
-
-The countdown uses the selected region's time zone. The automatic 2027 fireworks trigger on January 1, 2027 in that selected region.

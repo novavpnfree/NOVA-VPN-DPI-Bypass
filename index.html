@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090611">
-  <meta name="description" content="NOVA NEW YEAR — эффектный обратный отсчёт до 2027 года с салютом, анимациями и выбором часового пояса.">
+  <meta name="description" content="NOVA NEW YEAR 2027 — обратный отсчёт, мировые часы, анимированные поздравления и лёгкий праздничный салют.">
   <title>NOVA NEW YEAR 2027 — Встречаем вместе</title>
   <style>
     :root {
@@ -30,7 +30,10 @@
         radial-gradient(ellipse at 0% 92%, rgba(73, 41, 135, .20), transparent 39%),
         radial-gradient(ellipse at 100% 75%, rgba(153, 56, 152, .14), transparent 35%),
         linear-gradient(145deg, #080510 0%, #110a20 50%, #090612 100%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Segoe UI Variable", "SF Pro Display", "Aptos", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-optical-sizing: auto;
+      font-feature-settings: "ss01" on, "cv11" on;
+      text-rendering: optimizeLegibility;
     }
     body::before, body::after {
       position: fixed;
@@ -129,7 +132,7 @@
       transform: rotate(28deg);
       animation: shine 6s ease-in-out infinite;
     }
-    .brand-name { display: block; font-size: 13px; font-weight: 850; letter-spacing: .2em; }
+    .brand-name { display: block; font-size: 14px; font-weight: 900; letter-spacing: .22em; text-transform: uppercase; }
     .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .17em; }
     .header-right { display: flex; align-items: center; gap: 10px; }
     .live {
@@ -173,7 +176,7 @@
     .eyebrow::after { transform: rotate(180deg); }
     h1 {
       margin: 0;
-      font-size: clamp(46px, 8.5vw, 91px);
+      font-size: clamp(52px, 9.2vw, 104px);
       line-height: .94;
       font-weight: 850;
       letter-spacing: -.075em;
@@ -190,11 +193,14 @@
       filter: drop-shadow(0 0 30px rgba(218,157,255,.15));
     }
     .intro {
-      max-width: 550px;
-      margin: 24px auto 34px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
+      max-width: 590px;
+      margin: 26px auto 38px;
+      color: #b8adc9;
+      font-size: clamp(14px, 1.55vw, 17px);
+      line-height: 1.85;
+      font-weight: 450;
+      letter-spacing: .012em;
+      text-wrap: pretty;
     }
     .countdown-card {
       position: relative;
@@ -264,8 +270,9 @@
     .time-value {
       display: block;
       color: #fff;
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(34px, 7vw, 68px);
+      font-family: "Segoe UI Variable", "SF Pro Display", "Aptos Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-size: clamp(38px, 7.5vw, 74px);
       line-height: 1;
       font-weight: 780;
       letter-spacing: -.06em;
@@ -395,6 +402,56 @@
     @keyframes cardShine { 0%,65% { transform: translateX(-120%); } 90%,100% { transform: translateX(120%); } }
     @keyframes celebrationIn { from { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(8px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
     @keyframes cardCelebrate { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .utility-row { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:12px; }
+    .utility-button {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      min-height:40px; padding:10px 14px; border:1px solid rgba(204,177,255,.2);
+      border-radius:12px; color:#e1d5f4; background:rgba(255,255,255,.035);
+      font:inherit; font-size:10px; font-weight:750; letter-spacing:.035em;
+      cursor:pointer; transition:background .2s,border-color .2s,transform .2s;
+    }
+    .utility-button:hover { background:rgba(255,255,255,.085); border-color:rgba(204,177,255,.48); transform:translateY(-1px); }
+    .utility-button[aria-pressed="false"] { color:#a99dbb; border-color:rgba(255,255,255,.09); }
+    .extras { margin-top:38px; text-align:left; }
+    .extras-heading { display:flex; align-items:center; gap:13px; margin:0 2px 15px; color:#c9b4ed; font-size:9px; font-weight:850; letter-spacing:.23em; }
+    .extras-line { height:1px; flex:1; background:linear-gradient(90deg,rgba(192,157,255,.3),transparent); }
+    .extras-note { color:#857995; font-size:9px; font-weight:500; letter-spacing:.03em; }
+    .world-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+    .world-card,.feature-card {
+      min-width:0; border:1px solid rgba(222,204,255,.12); border-radius:18px;
+      background:linear-gradient(140deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+      box-shadow:inset 0 1px rgba(255,255,255,.05);
+      backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    }
+    .world-card { padding:17px 17px 15px; transition:transform .25s,border-color .25s,background .25s; }
+    .world-card:hover { transform:translateY(-3px); border-color:rgba(205,173,255,.3); background:rgba(255,255,255,.065); }
+    .world-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .world-city { color:#a99abb; font-size:8px; font-weight:850; letter-spacing:.18em; }
+    .world-status { padding:4px 7px; border:1px solid rgba(255,255,255,.08); border-radius:999px; color:#c7b5e3; font-size:8px; font-weight:800; }
+    .world-status.new-year { color:#ffdfad; border-color:rgba(255,210,149,.28); background:rgba(255,206,142,.07); }
+    .world-clock { margin-top:13px; color:#f9f4ff; font-size:clamp(21px,3vw,30px); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.055em; }
+    .world-date { margin-top:4px; color:#8f829f; font-size:9px; }
+    .bottom-grid { display:grid; grid-template-columns:1.45fr 1fr; gap:11px; margin-top:11px; }
+    .feature-card { min-height:160px; padding:20px 22px; position:relative; overflow:hidden; }
+    .greeting-card::after { position:absolute; right:-22px; bottom:-65px; content:"✦"; color:rgba(188,150,255,.08); font-size:180px; line-height:1; pointer-events:none; }
+    .feature-kicker { color:#b8a4d7; font-size:8px; font-weight:850; letter-spacing:.2em; }
+    .greeting-text { position:relative; z-index:1; max-width:440px; margin-top:15px; color:#f5edff; font-size:clamp(17px,2.3vw,23px); line-height:1.3; font-weight:780; letter-spacing:-.025em; transition:opacity .3s,transform .3s; }
+    .greeting-text.changing { opacity:0; transform:translateY(6px); }
+    .greeting-caption { position:relative; z-index:1; margin-top:9px; color:#92869f; font-size:9px; line-height:1.6; }
+    .calendar-year { margin-top:10px; color:transparent; background:linear-gradient(110deg,#fff,#d6baff 60%,#ffdda9); -webkit-background-clip:text; background-clip:text; font-size:clamp(45px,6vw,66px); line-height:1; font-weight:900; letter-spacing:-.08em; }
+    .calendar-caption { margin-top:6px; color:#aaa0b9; font-size:10px; }
+    .calendar-facts { display:flex; gap:8px; align-items:center; margin-top:14px; color:#baa8d1; font-size:8px; font-weight:850; letter-spacing:.12em; }
+    .calendar-facts span:first-child { color:#ffe0b4; font-size:17px; letter-spacing:-.04em; }
+    @media (max-width: 650px) {
+      .world-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .world-card { padding:14px 13px 12px; }
+      .bottom-grid { grid-template-columns:1fr; }
+      .feature-card { min-height:140px; }
+      .extras { margin-top:28px; }
+      .extras-note { display:none; }
+      .utility-row { flex-direction:column; }
+      .utility-button { width:100%; }
+    }
     @media (max-width: 650px) {
       .page { width: min(100% - 28px, 540px); }
       header { padding: 18px 0; }
@@ -403,6 +460,8 @@
       main { padding: 32px 0 44px; }
       .eyebrow { margin-bottom: 19px; font-size: 9px; letter-spacing: .2em; }
       .intro { margin: 19px auto 26px; font-size: 13px; }
+      h1 { font-size: clamp(43px, 12vw, 66px); }
+      .time-value { font-size: clamp(30px, 8.2vw, 46px); }
       .countdown-card { border-radius: 24px; }
       .timer { gap: 6px; margin: 23px 0 23px; }
       .time-unit { padding: 19px 3px 15px; border-radius: 14px; }
@@ -471,7 +530,7 @@
           <div class="region-area">
             <div class="region-copy">
               <span class="region-title">Выбери свой регион</span>
-              <span class="region-hint">Отсчёт синхронизируется с его часовым поясом</span>
+              <span class="region-hint" id="region-hint">Отсчёт синхронизируется с его часовым поясом</span>
             </div>
             <div class="select-wrap">
               <select id="region" aria-label="Выберите регион">
@@ -482,6 +541,8 @@
                   <option value="Europe/Samara">Самара</option>
                   <option value="Asia/Yekaterinburg">Екатеринбург</option>
                   <option value="Asia/Omsk">Омск</option>
+                  <option value="Asia/Novokuznetsk">Новокузнецк</option>
+                  <option value="Asia/Sakhalin">Сахалин</option>
                   <option value="Asia/Novosibirsk">Новосибирск</option>
                   <option value="Asia/Krasnoyarsk">Красноярск</option>
                   <option value="Asia/Irkutsk">Иркутск</option>
@@ -494,9 +555,16 @@
                   <option value="Europe/Berlin">Берлин</option>
                   <option value="Europe/Paris">Париж</option>
                   <option value="Europe/Istanbul">Стамбул</option>
+                  <option value="Europe/Madrid">Мадрид</option>
+                  <option value="Europe/Rome">Рим</option>
+                  <option value="Europe/Helsinki">Хельсинки</option>
                 </optgroup>
                 <optgroup label="Азия и Ближний Восток">
                   <option value="Asia/Dubai">Дубай</option>
+                  <option value="Asia/Riyadh">Эр-Рияд</option>
+                  <option value="Asia/Hong_Kong">Гонконг</option>
+                  <option value="Asia/Hanoi">Ханой</option>
+                  <option value="Asia/Jakarta">Джакарта</option>
                   <option value="Asia/Kolkata">Нью-Дели</option>
                   <option value="Asia/Bangkok">Бангкок</option>
                   <option value="Asia/Singapore">Сингапур</option>
@@ -508,12 +576,16 @@
                 <optgroup label="Америка">
                   <option value="America/New_York">Нью-Йорк</option>
                   <option value="America/Toronto">Торонто</option>
+                  <option value="America/Vancouver">Ванкувер</option>
+                  <option value="America/Denver">Денвер</option>
+                  <option value="America/Mexico_City">Мехико</option>
                   <option value="America/Chicago">Чикаго</option>
                   <option value="America/Los_Angeles">Лос-Анджелес</option>
                   <option value="America/Sao_Paulo">Сан-Паулу</option>
                 </optgroup>
                 <optgroup label="Океания">
                   <option value="Australia/Sydney">Сидней</option>
+                  <option value="Australia/Perth">Перт</option>
                   <option value="Pacific/Auckland">Окленд</option>
                 </optgroup>
                 <optgroup label="Другие">
@@ -542,8 +614,55 @@
           <div class="button-row">
             <button class="firework-button" id="firework-button" type="button">✦ Запустить салют</button>
           </div>
-          <div class="microcopy" id="microcopy">Автоматический салют запустится, когда в выбранном регионе наступит 1 января 2027 года.</div>
+          <div class="microcopy" id="microcopy">Автоматический салют запустится, когда в выбранном регионе наступит 1 января 2027 года. Оптимизированный салют: меньше частиц, ограничение FPS и автоостановка в фоне.</div>
+          <div class="utility-row">
+            <button class="utility-button" id="share-button" type="button">↗ Поделиться отсчётом</button>
+            <button class="utility-button" id="effects-button" type="button" aria-pressed="true">✧ Эффекты включены</button>
+          </div>
         </div>
+
+        <section class="extras" aria-label="Новогодняя информация">
+          <div class="extras-heading">
+            <span>НОВОГОДНИЙ МИР</span>
+            <span class="extras-line"></span>
+            <span class="extras-note">Время не ждёт — празднуем вместе</span>
+          </div>
+          <div class="world-grid">
+            <article class="world-card">
+              <div class="world-top"><span class="world-city">МОСКВА</span><span class="world-status" id="world-status-moscow">2026</span></div>
+              <div class="world-clock" id="world-moscow">--:--:--</div>
+              <div class="world-date" id="world-date-moscow">--</div>
+            </article>
+            <article class="world-card">
+              <div class="world-top"><span class="world-city">ТОКИО</span><span class="world-status" id="world-status-tokyo">2026</span></div>
+              <div class="world-clock" id="world-tokyo">--:--:--</div>
+              <div class="world-date" id="world-date-tokyo">--</div>
+            </article>
+            <article class="world-card">
+              <div class="world-top"><span class="world-city">ЛОНДОН</span><span class="world-status" id="world-status-london">2026</span></div>
+              <div class="world-clock" id="world-london">--:--:--</div>
+              <div class="world-date" id="world-date-london">--</div>
+            </article>
+            <article class="world-card">
+              <div class="world-top"><span class="world-city">НЬЮ-ЙОРК</span><span class="world-status" id="world-status-ny">2026</span></div>
+              <div class="world-clock" id="world-newyork">--:--:--</div>
+              <div class="world-date" id="world-date-newyork">--</div>
+            </article>
+          </div>
+          <div class="bottom-grid">
+            <article class="feature-card greeting-card">
+              <div class="feature-kicker">✦ ПОСЛАНИЕ NOVA</div>
+              <div class="greeting-text" id="greeting-text">Пусть новый год откроет двери к самым смелым мечтам.</div>
+              <div class="greeting-caption">Маленькое напоминание: большие перемены начинаются с одного шага.</div>
+            </article>
+            <article class="feature-card date-card">
+              <div class="feature-kicker">✧ ТВОЙ КАЛЕНДАРЬ</div>
+              <div class="calendar-year">2027</div>
+              <div class="calendar-caption">Новый год — 365 новых возможностей.</div>
+              <div class="calendar-facts"><span>01</span><span>ЯНВАРЯ</span><span>·</span><span>ПЯТНИЦА</span></div>
+            </article>
+          </div>
+        </section>
       </section>
     </main>
 
@@ -561,6 +680,14 @@
       var canvas = document.getElementById("fireworks");
       var ctx = canvas.getContext("2d");
       var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var compactDevice = window.matchMedia("(max-width: 700px)").matches ||
+        (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+        (navigator.deviceMemory && navigator.deviceMemory <= 4);
+      var maxParticles = compactDevice ? 105 : 220;
+      var frameInterval = compactDevice ? 42 : 33;
+      var burstMin = compactDevice ? 18 : 30;
+      var burstMax = compactDevice ? 27 : 43;
+      var showDuration = compactDevice ? 6500 : 8500;
       var particles = [];
       var rockets = [];
       var width = 0;
@@ -568,13 +695,23 @@
       var pixelRatio = 1;
       var animationFrame = 0;
       var fireworksActive = false;
+      var fireworksEnabled = !reducedMotion;
       var fireworksStart = 0;
       var nextLaunch = 0;
-      var launchCount = 0;
+      var lastFrame = 0;
       var firedZones = Object.create(null);
+      var worldZones = [
+        { id:"moscow", zone:"Europe/Moscow" },
+        { id:"tokyo", zone:"Asia/Tokyo" },
+        { id:"london", zone:"Europe/London" },
+        { id:"newyork", zone:"America/New_York" }
+      ];
 
       var savedRegion = null;
-      try { savedRegion = localStorage.getItem("nova-new-year-region"); } catch (error) {}
+      try {
+        var params = new URLSearchParams(window.location.search);
+        savedRegion = params.get("zone") || localStorage.getItem("nova-new-year-region");
+      } catch (error) {}
       if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (option) { return option.value === savedRegion; }))) {
         select.value = savedRegion;
       }
@@ -625,6 +762,20 @@
 
       function pad(value) { return String(value).padStart(2, "0"); }
 
+      function updateWorldClocks(now) {
+        var clockFormatter = new Intl.DateTimeFormat("ru-RU", { hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23" });
+        var dateFormatter = new Intl.DateTimeFormat("ru-RU", { day:"numeric", month:"short", year:"numeric" });
+        worldZones.forEach(function (item) {
+          var parts = getParts(now, item.zone);
+          document.getElementById("world-" + item.id).textContent = clockFormatter.format(now, { timeZone:item.zone });
+          document.getElementById("world-date-" + item.id).textContent = dateFormatter.format(now, { timeZone:item.zone });
+          var is2027 = parts.year >= 2027;
+          var badge = document.getElementById("world-status-" + item.id);
+          badge.textContent = is2027 ? "2027 НАСТУПИЛ" : "ОЖИДАНИЕ";
+          badge.classList.toggle("new-year", is2027);
+        });
+      }
+
       function update() {
         var now = new Date();
         var zone = getZone();
@@ -652,6 +803,9 @@
         document.getElementById("region-clock").textContent = clockFormatter.format(now);
         document.getElementById("region-offset").textContent = getOffset(now, zone);
         document.getElementById("target-date").textContent = "Цель: 1 января 2027 года · 00:00";
+        updateWorldClocks(now);
+        var selectedDate = new Intl.DateTimeFormat("ru-RU", { timeZone:zone, weekday:"long", day:"numeric", month:"long", year:"numeric" }).format(now);
+        document.getElementById("region-hint").textContent = "Сейчас: " + selectedDate;
         document.getElementById("countdown-title").textContent = started ? "2027 ГОД УЖЕ НАСТУПИЛ В ЭТОМ РЕГИОНЕ" : "ДО НАСТУПЛЕНИЯ 2027 ГОДА ОСТАЛОСЬ";
         document.getElementById("progress-label").textContent = started ? "2027 уже здесь" : "Путь к 2027 году";
 
@@ -666,7 +820,7 @@
           document.body.classList.add("event-mode");
           celebrate.classList.add("show");
           button.textContent = "✦ Повторить салют";
-          if (local.year === 2027 && local.month === 1 && local.day === 1 && !firedZones[zone]) {
+          if (fireworksEnabled && local.year === 2027 && local.month === 1 && local.day === 1 && !firedZones[zone]) {
             firedZones[zone] = true;
             launchFireworks();
           }
@@ -678,7 +832,7 @@
       }
 
       function resizeCanvas() {
-        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.65);
+        pixelRatio = Math.min(window.devicePixelRatio || 1, compactDevice ? 1 : 1.25);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.round(width * pixelRatio);
@@ -691,142 +845,146 @@
       function random(min, max) { return min + Math.random() * (max - min); }
 
       function createBurst(x, y, hue, power) {
-        var count = Math.round(power || random(86, 126));
+        var count = Math.round(power || random(burstMin, burstMax));
         var offset = random(0, Math.PI * 2);
-        for (var i = 0; i < count; i++) {
-          var angle = offset + (Math.PI * 2 * i / count) + random(-.045, .045);
-          var speed = random(1.15, 5.25) * (Math.random() < .12 ? 1.25 : 1);
+        for (var i = 0; i < count && particles.length < maxParticles; i++) {
+          var angle = offset + (Math.PI * 2 * i / count) + random(-.035, .035);
+          var speed = random(1.05, compactDevice ? 3.1 : 3.8);
           particles.push({
-            x: x, y: y,
-            oldX: x, oldY: y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            gravity: random(.025, .075),
-            drag: random(.982, .993),
-            alpha: 1,
-            decay: random(.009, .018),
-            size: random(1.1, 2.7),
-            hue: (hue + random(-17, 17) + 360) % 360,
-            sparkle: Math.random() < .22,
-            twinkle: random(.4, 1)
+            x:x, y:y, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed,
+            gravity:random(.025,.055), drag:random(.978,.989),
+            alpha:1, decay:random(.018,.03), size:random(1.3,2.35),
+            hue:(hue+random(-14,14)+360)%360
           });
-        }
-        if (Math.random() < .7) {
-          particles.push({ x:x, y:y, oldX:x, oldY:y, vx:0, vy:0, gravity:0, drag:1, alpha:.9, decay:.035, size:random(3,5), hue:hue, sparkle:true, twinkle:1, flash:true });
         }
       }
 
       function createRocket() {
-        var x = random(width * .12, width * .88);
-        var targetY = random(height * .13, height * .52);
+        if (rockets.length >= (compactDevice ? 1 : 2)) return;
+        var x = random(width * .16, width * .84);
         rockets.push({
-          x:x, y:height + 12, oldX:x, oldY:height + 12,
-          vx:random(-.65,.65), vy:random(-8.1,-6.3),
-          targetY:targetY,
-          hue:[270,288,315,42,185,215,330][Math.floor(random(0,7))],
-          age:0
+          x:x, y:height+10, oldX:x, oldY:height+10,
+          vx:random(-.35,.35), vy:random(-7,-5.7),
+          targetY:random(height*.17,height*.48),
+          hue:[275,310,42,190,225][Math.floor(random(0,5))]
         });
       }
 
-      function launchFireworks() {
-        canvas.classList.add("active");
-        if (fireworksActive) {
-          fireworksStart = performance.now();
-          nextLaunch = 0;
-          launchCount = 0;
-          return;
-        }
-        fireworksActive = true;
-        fireworksStart = performance.now();
-        nextLaunch = 0;
-        launchCount = 0;
+      function stopFireworks() {
+        fireworksActive = false;
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
         particles = [];
         rockets = [];
-        for (var i = 0; i < 5; i++) {
-          createBurst(random(width * .16, width * .84), random(height * .14, height * .43), [275, 310, 42, 190, 225][i], random(100,145));
+        ctx.clearRect(0,0,width,height);
+        canvas.classList.remove("active");
+      }
+
+      function launchFireworks() {
+        if (!fireworksEnabled || reducedMotion || document.hidden) return;
+        canvas.classList.add("active");
+        fireworksActive = true;
+        fireworksStart = performance.now();
+        nextLaunch = fireworksStart + 450;
+        lastFrame = 0;
+        particles = [];
+        rockets = [];
+        var firstCount = compactDevice ? 2 : 3;
+        for (var i=0;i<firstCount;i++) {
+          createBurst(random(width*.2,width*.8),random(height*.18,height*.43),[275,42,190][i],compactDevice?24:38);
         }
         if (animationFrame) cancelAnimationFrame(animationFrame);
         animationFrame = requestAnimationFrame(animateFireworks);
       }
 
       function animateFireworks(timestamp) {
-        if (!fireworksActive) return;
-        var elapsed = timestamp - fireworksStart;
-        ctx.clearRect(0, 0, width, height);
+        if (!fireworksActive || document.hidden) {
+          stopFireworks();
+          return;
+        }
+        if (timestamp - lastFrame < frameInterval) {
+          animationFrame = requestAnimationFrame(animateFireworks);
+          return;
+        }
+        lastFrame = timestamp;
+        var elapsed = timestamp-fireworksStart;
+        ctx.clearRect(0,0,width,height);
 
-        if (elapsed < 15000 && timestamp >= nextLaunch) {
+        if (elapsed < showDuration && timestamp >= nextLaunch) {
           createRocket();
-          if (Math.random() > .62) createRocket();
-          nextLaunch = timestamp + random(340, 720);
-          launchCount++;
+          nextLaunch = timestamp + random(compactDevice?1050:780,compactDevice?1450:1100);
         }
 
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
         ctx.lineCap = "round";
+        ctx.lineWidth = 1.6;
 
-        for (var r = rockets.length - 1; r >= 0; r--) {
-          var rocket = rockets[r];
-          rocket.oldX = rocket.x;
-          rocket.oldY = rocket.y;
-          rocket.x += rocket.vx;
-          rocket.y += rocket.vy;
-          rocket.vy += .035;
-          rocket.age++;
-          ctx.beginPath();
-          ctx.moveTo(rocket.oldX, rocket.oldY);
-          ctx.lineTo(rocket.x, rocket.y);
-          ctx.strokeStyle = "hsla(" + rocket.hue + ",100%,82%,.9)";
-          ctx.lineWidth = 2;
-          ctx.shadowBlur = 13;
-          ctx.shadowColor = "hsl(" + rocket.hue + ",100%,70%)";
-          ctx.stroke();
-
-          if (rocket.y <= rocket.targetY || rocket.vy >= -.5 || rocket.age > 100) {
-            createBurst(rocket.x, rocket.y, rocket.hue, random(90, 140));
-            rockets.splice(r, 1);
+        for (var r=rockets.length-1;r>=0;r--) {
+          var rocket=rockets[r];
+          rocket.oldX=rocket.x; rocket.oldY=rocket.y;
+          rocket.x+=rocket.vx; rocket.y+=rocket.vy; rocket.vy+=.035;
+          ctx.beginPath(); ctx.moveTo(rocket.oldX,rocket.oldY); ctx.lineTo(rocket.x,rocket.y);
+          ctx.strokeStyle="hsla("+rocket.hue+",100%,83%,.8)"; ctx.stroke();
+          if (rocket.y<=rocket.targetY || rocket.vy>=-.4) {
+            createBurst(rocket.x,rocket.y,rocket.hue);
+            rockets.splice(r,1);
           }
         }
 
-        ctx.shadowBlur = 0;
-        for (var p = particles.length - 1; p >= 0; p--) {
-          var particle = particles[p];
-          particle.oldX = particle.x;
-          particle.oldY = particle.y;
-          particle.vx *= particle.drag;
-          particle.vy = particle.vy * particle.drag + particle.gravity;
-          particle.x += particle.vx;
-          particle.y += particle.vy;
-          particle.alpha -= particle.decay;
-
-          if (particle.alpha <= 0 || particle.y > height + 50) {
-            particles.splice(p, 1);
+        for (var p=particles.length-1;p>=0;p--) {
+          var particle=particles[p];
+          particle.vx*=particle.drag;
+          particle.vy=particle.vy*particle.drag+particle.gravity;
+          particle.x+=particle.vx; particle.y+=particle.vy;
+          particle.alpha-=particle.decay;
+          if (particle.alpha<=0 || particle.y>height+35) {
+            particles.splice(p,1);
             continue;
           }
-
-          var flicker = particle.sparkle ? (.68 + Math.sin(timestamp * .025 * particle.twinkle + p) * .32) : 1;
-          ctx.globalAlpha = Math.max(0, particle.alpha) * flicker;
-          ctx.strokeStyle = "hsla(" + particle.hue + ",100%,75%," + particle.alpha + ")";
-          ctx.fillStyle = "hsla(" + particle.hue + ",100%," + (particle.flash ? "94%" : "72%") + "," + particle.alpha + ")";
-          ctx.lineWidth = particle.flash ? 1.5 : particle.size * .72;
+          ctx.globalAlpha=particle.alpha;
+          ctx.fillStyle="hsl("+particle.hue+",100%,75%)";
           ctx.beginPath();
-          ctx.moveTo(particle.oldX, particle.oldY);
-          ctx.lineTo(particle.x, particle.y);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(particle.x, particle.y, particle.size * (particle.flash ? 1.5 : 1), 0, Math.PI * 2);
+          ctx.arc(particle.x,particle.y,particle.size,0,Math.PI*2);
           ctx.fill();
         }
         ctx.restore();
 
-        if (elapsed > 18500 && particles.length === 0 && rockets.length === 0) {
-          fireworksActive = false;
-          canvas.classList.remove("active");
-          ctx.clearRect(0, 0, width, height);
-          animationFrame = 0;
+        if (elapsed>showDuration+1800 && particles.length===0 && rockets.length===0) {
+          stopFireworks();
           return;
         }
-        animationFrame = requestAnimationFrame(animateFireworks);
+        animationFrame=requestAnimationFrame(animateFireworks);
+      }
+
+      function setFireworksEnabled(enabled) {
+        fireworksEnabled = enabled && !reducedMotion;
+        var button = document.getElementById("effects-button");
+        button.setAttribute("aria-pressed", fireworksEnabled ? "true" : "false");
+        button.textContent = fireworksEnabled ? "✧ Эффекты включены" : "◌ Эффекты выключены";
+        if (!fireworksEnabled) stopFireworks();
+        update();
+      }
+
+      function showGreeting() {
+        var messages = [
+          "Пусть новый год откроет двери к самым смелым мечтам.",
+          "Пусть каждый день приносит повод гордиться собой.",
+          "Новые идеи, добрые встречи и большие открытия — впереди.",
+          "Пусть в 2027 будет больше света, спокойствия и вдохновения.",
+          "Самые интересные главы ещё впереди. Начинай свою.",
+          "Пусть планы становятся делами, а мечты — историями успеха."
+        ];
+        var index = 0;
+        var element = document.getElementById("greeting-text");
+        window.setInterval(function () {
+          element.classList.add("changing");
+          window.setTimeout(function () {
+            index = (index+1)%messages.length;
+            element.textContent = messages[index];
+            element.classList.remove("changing");
+          },260);
+        },9000);
       }
 
       select.addEventListener("change", function () {
@@ -845,12 +1003,41 @@
           document.getElementById("celebration").classList.add("show");
           return;
         }
+        if (!fireworksEnabled) setFireworksEnabled(true);
         launchFireworks();
+      });
+
+      document.getElementById("effects-button").addEventListener("click", function () {
+        setFireworksEnabled(!fireworksEnabled);
+      });
+
+      document.getElementById("share-button").addEventListener("click", async function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set("zone", select.value);
+        var shareData = { title:"NOVA NEW YEAR 2027", text:"Мой обратный отсчёт до Нового года — присоединяйся!", url:url.toString() };
+        try {
+          if (navigator.share) {
+            await navigator.share(shareData);
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(url.toString());
+            this.textContent = "✓ Ссылка скопирована";
+          } else {
+            window.prompt("Скопируй ссылку:",url.toString());
+          }
+        } catch (error) {
+          if (error && error.name !== "AbortError") window.prompt("Скопируй ссылку:",url.toString());
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) stopFireworks();
       });
 
       window.addEventListener("resize", resizeCanvas, { passive:true });
       resizeCanvas();
       update();
+      showGreeting();
+      document.getElementById("effects-button").textContent = fireworksEnabled ? "✧ Эффекты включены" : "◌ Эффекты выключены";
       window.setInterval(update, 1000);
     }());
   </script>
