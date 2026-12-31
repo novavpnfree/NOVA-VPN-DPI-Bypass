@@ -763,12 +763,16 @@
       function pad(value) { return String(value).padStart(2, "0"); }
 
       function updateWorldClocks(now) {
-        var clockFormatter = new Intl.DateTimeFormat("ru-RU", { hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23" });
-        var dateFormatter = new Intl.DateTimeFormat("ru-RU", { day:"numeric", month:"short", year:"numeric" });
         worldZones.forEach(function (item) {
           var parts = getParts(now, item.zone);
-          document.getElementById("world-" + item.id).textContent = clockFormatter.format(now, { timeZone:item.zone });
-          document.getElementById("world-date-" + item.id).textContent = dateFormatter.format(now, { timeZone:item.zone });
+          var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
+            timeZone:item.zone, hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"
+          });
+          var dateFormatter = new Intl.DateTimeFormat("ru-RU", {
+            timeZone:item.zone, day:"numeric", month:"short", year:"numeric"
+          });
+          document.getElementById("world-" + item.id).textContent = clockFormatter.format(now);
+          document.getElementById("world-date-" + item.id).textContent = dateFormatter.format(now);
           var is2027 = parts.year >= 2027;
           var badge = document.getElementById("world-status-" + item.id);
           badge.textContent = is2027 ? "2027 НАСТУПИЛ" : "ОЖИДАНИЕ";
