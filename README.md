@@ -1,20 +1,23 @@
-# NOVA NEW YEAR
+# NOVA NEW YEAR 2027
 
-A responsive New Year countdown website with a selectable region / time zone.
+A responsive New Year countdown website with a selectable time zone and an animated fireworks celebration when January 1, 2027 arrives in the chosen region.
 
 ## Features
 
-- Live countdown to the next January 1 at 00:00 in the selected time zone.
-- Region selector with cities across Russia, Europe, Asia, the Americas and Oceania.
-- Automatic local time-zone detection.
-- Remembers the selected region in the visitor's browser.
-- Responsive layout for desktop and mobile.
-- No frameworks, external dependencies, analytics or trackers.
+- Live countdown to January 1, 2027 at 00:00 in the selected time zone.
+- Automatic local time-zone detection and manual city selection.
+- Region list covering Russia, Europe, Asia, the Americas and Oceania.
+- Local clock and UTC offset for the selected time zone.
+- Animated year-progress bar.
+- Full-screen canvas fireworks with rocket trails, glowing bursts and particles.
+- Automatic fireworks on January 1, 2027 in the selected region, plus a manual replay button.
+- Responsive dark-purple glass design for desktop and mobile.
+- No frameworks, external dependencies, trackers or third-party scripts.
 
 ## GitHub Pages
 
-In the repository settings, open **Pages** and select **Deploy from a branch** with branch **main** and folder **/(root)**. The website will then be available at:
+Set Pages to **Deploy from a branch**, branch **main**, folder **/(root)**.
 
-https://novavpnfree.github.io/NOVA-VPN-DPI-Bypass/
+Website: https://novavpnfree.github.io/NOVA-VPN-DPI-Bypass/
 
-The previous DPI diagnostic application source is no longer part of the current main-branch files.
+The countdown uses the selected region's time zone. The automatic 2027 fireworks trigger on January 1, 2027 in that selected region.
