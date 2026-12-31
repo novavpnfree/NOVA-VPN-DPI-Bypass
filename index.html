@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0818">
+  <meta name="description" content="NOVA NEW YEAR — красивый обратный отсчёт до Нового года. Выберите регион и следите за временем до полуночи.">
+  <title>NOVA NEW YEAR — Обратный отсчёт</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0715;
+      --panel: rgba(24, 17, 42, .74);
+      --line: rgba(255,255,255,.11);
+      --text: #f8f4ff;
+      --muted: #aaa0bd;
+      --purple: #a78bfa;
+      --pink: #ed9bff;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(113, 62, 174, .28), transparent 42%),
+        radial-gradient(ellipse at 8% 85%, rgba(69, 41, 126, .2), transparent 38%),
+        linear-gradient(145deg, #090611 0%, #100a20 48%, #090713 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .45;
+      background-image:
+        radial-gradient(1px 1px at 8% 16%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 22% 72%, #d9c4ff 50%, transparent 100%),
+        radial-gradient(2px 2px at 79% 22%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 91% 66%, #d9c4ff 50%, transparent 100%),
+        radial-gradient(1px 1px at 62% 84%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%);
+      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px;
+      animation: shimmer 8s ease-in-out infinite alternate;
+    }
+    .glow {
+      position: fixed;
+      z-index: 0;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      opacity: .2;
+    }
+    .glow.one { top: 12%; left: -210px; background: #8b5cf6; }
+    .glow.two { right: -220px; bottom: 2%; background: #d946ef; opacity: .15; }
+    .page {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
+      width: min(1120px, calc(100% - 44px));
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 28px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid rgba(218,196,255,.35);
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(145deg, rgba(180,139,255,.27), rgba(108,67,165,.12));
+      box-shadow: 0 0 30px rgba(165,120,255,.17), inset 0 1px rgba(255,255,255,.16);
+      font-size: 21px;
+    }
+    .brand-name { font-size: 13px; font-weight: 800; letter-spacing: .19em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .13em; }
+    .live {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #d9c9f6;
+      background: rgba(255,255,255,.035);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9f2ce; box-shadow: 0 0 12px #8de8b4; }
+    main { display: grid; flex: 1; place-items: center; padding: 34px 0 66px; }
+    .content { width: 100%; max-width: 900px; text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      color: #c6aafa;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after { width: 27px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #9c78d8); }
+    .eyebrow::after { transform: rotate(180deg); }
+    h1 {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 82px);
+      line-height: .98;
+      font-weight: 800;
+      letter-spacing: -.065em;
+      text-wrap: balance;
+    }
+    h1 span {
+      display: block;
+      margin-top: 9px;
+      color: transparent;
+      background: linear-gradient(100deg, #fff 8%, #d8c0ff 48%, #eeafff 88%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .intro {
+      max-width: 520px;
+      margin: 22px auto 34px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .countdown-card {
+      position: relative;
+      isolation: isolate;
+      padding: clamp(24px, 5vw, 48px);
+      overflow: hidden;
+      border: 1px solid rgba(219,198,255,.19);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.018)),
+        var(--panel);
+      box-shadow: 0 35px 100px rgba(0,0,0,.4), 0 0 75px rgba(135,84,205,.13), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    .countdown-card::before {
+      position: absolute;
+      z-index: -1;
+      top: -170px;
+      left: 50%;
+      width: 440px;
+      height: 280px;
+      border-radius: 50%;
+      content: "";
+      background: rgba(151,101,227,.14);
+      filter: blur(75px);
+      transform: translateX(-50%);
+    }
+    .card-label { color: #bca9d8; font-size: 11px; font-weight: 750; letter-spacing: .22em; }
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(7px, 2vw, 18px);
+      margin: 28px 0 34px;
+    }
+    .time-unit {
+      min-width: 0;
+      padding: 23px 8px 19px;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 19px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.025));
+      box-shadow: inset 0 1px rgba(255,255,255,.055);
+    }
+    .time-value {
+      display: block;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(34px, 7vw, 68px);
+      line-height: 1;
+      font-weight: 760;
+      letter-spacing: -.055em;
+      text-shadow: 0 0 28px rgba(206,172,255,.17);
+    }
+    .time-label { display: block; margin-top: 12px; color: #a99dbb; font-size: 10px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .region-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.09);
+    }
+    .region-copy { display: flex; flex-direction: column; gap: 5px; text-align: left; }
+    .region-title { color: #e7ddf7; font-size: 12px; font-weight: 700; }
+    .region-hint { color: #9589a8; font-size: 11px; }
+    .select-wrap { position: relative; min-width: min(100%, 275px); }
+    select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 13px 42px 13px 15px;
+      border: 1px solid rgba(204,177,255,.24);
+      border-radius: 13px;
+      outline: none;
+      color: #f6efff;
+      background: rgba(12,8,24,.86);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    select:hover, select:focus { border-color: rgba(201,167,255,.65); box-shadow: 0 0 0 3px rgba(167,139,250,.1); }
+    select option, select optgroup { color: #f6efff; background: #171025; }
+    .select-arrow {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      color: #c9b3ed;
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+    .local-button {
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 13px;
+      color: #d5c8e9;
+      background: rgba(255,255,255,.045);
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .local-button:hover { border-color: rgba(204,177,255,.4); background: rgba(255,255,255,.09); }
+    .region-time {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 15px;
+      margin-top: 20px;
+      color: #a99fba;
+      font-size: 12px;
+    }
+    .region-time strong { color: #e9ddfb; font-variant-numeric: tabular-nums; font-weight: 650; }
+    .separator { width: 3px; height: 3px; border-radius: 50%; background: #79668f; }
+    .target { margin-top: 14px; color: #9286a3; font-size: 11px; letter-spacing: .035em; }
+    .celebration {
+      min-height: 20px;
+      margin-top: 17px;
+      color: #e8caff;
+      font-size: 15px;
+      font-weight: 750;
+      letter-spacing: .04em;
+      text-shadow: 0 0 25px rgba(227,174,255,.38);
+    }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0 25px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #756b86;
+      font-size: 10px;
+      letter-spacing: .07em;
+    }
+    footer strong { color: #a99abf; font-weight: 700; }
+    @keyframes shimmer { from { opacity: .25; } to { opacity: .65; } }
+    @media (max-width: 620px) {
+      .page { width: min(100% - 28px, 520px); }
+      header { padding: 19px 0; }
+      .live { padding: 8px 10px; font-size: 9px; }
+      main { padding: 42px 0 48px; }
+      .intro { margin: 18px auto 27px; font-size: 14px; }
+      .countdown-card { border-radius: 23px; }
+      .timer { gap: 7px; margin: 23px 0 26px; }
+      .time-unit { padding: 19px 3px 15px; border-radius: 14px; }
+      .time-label { margin-top: 9px; font-size: 8px; letter-spacing: .09em; }
+      .region-area { flex-direction: column; align-items: stretch; }
+      .region-copy { text-align: center; }
+      .select-wrap { width: 100%; }
+      .local-button { width: 100%; }
+      footer { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 370px) {
+      .brand-sub { display: none; }
+      .timer { gap: 5px; }
+      .time-value { font-size: 32px; }
+      .time-unit { padding-left: 1px; padding-right: 1px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="NOVA NEW YEAR">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>
+          <span class="brand-name">NOVA</span>
+          <span class="brand-sub">NEW YEAR EXPERIENCE</span>
+        </span>
+      </a>
+      <div class="live"><span class="live-dot"></span> Праздничный режим</div>
+    </header>
+
+    <main>
+      <section class="content" aria-labelledby="main-title">
+        <div class="eyebrow">Новый год начинается здесь</div>
+        <h1 id="main-title">Время ждать <span>чудо.</span></h1>
+        <p class="intro">Выбери город или регион — и смотри, сколько времени осталось до полуночи именно там.</p>
+
+        <div class="countdown-card">
+          <div class="card-label" id="countdown-title">ДО НОВОГО ГОДА ОСТАЛОСЬ</div>
+          <div class="timer" aria-live="off" aria-label="Обратный отсчёт">
+            <div class="time-unit"><span class="time-value" id="days">000</span><span class="time-label">Дней</span></div>
+            <div class="time-unit"><span class="time-value" id="hours">00</span><span class="time-label">Часов</span></div>
+            <div class="time-unit"><span class="time-value" id="minutes">00</span><span class="time-label">Минут</span></div>
+            <div class="time-unit"><span class="time-value" id="seconds">00</span><span class="time-label">Секунд</span></div>
+          </div>
+
+          <div class="region-area">
+            <div class="region-copy">
+              <span class="region-title">Твой регион</span>
+              <span class="region-hint">Выбери часовой пояс для отсчёта</span>
+            </div>
+            <div class="select-wrap">
+              <select id="region" aria-label="Выберите регион">
+                <option value="auto">Автоматически · мой регион</option>
+                <optgroup label="Россия">
+                  <option value="Europe/Kaliningrad">Калининград</option>
+                  <option value="Europe/Moscow">Москва · Санкт-Петербург</option>
+                  <option value="Europe/Samara">Самара</option>
+                  <option value="Asia/Yekaterinburg">Екатеринбург</option>
+                  <option value="Asia/Omsk">Омск</option>
+                  <option value="Asia/Novosibirsk">Новосибирск</option>
+                  <option value="Asia/Krasnoyarsk">Красноярск</option>
+                  <option value="Asia/Irkutsk">Иркутск</option>
+                  <option value="Asia/Yakutsk">Якутск</option>
+                  <option value="Asia/Vladivostok">Владивосток</option>
+                  <option value="Asia/Kamchatka">Камчатка</option>
+                </optgroup>
+                <optgroup label="Европа">
+                  <option value="Europe/London">Лондон</option>
+                  <option value="Europe/Berlin">Берлин</option>
+                  <option value="Europe/Paris">Париж</option>
+                  <option value="Europe/Istanbul">Стамбул</option>
+                </optgroup>
+                <optgroup label="Азия и Ближний Восток">
+                  <option value="Asia/Dubai">Дубай</option>
+                  <option value="Asia/Kolkata">Нью-Дели</option>
+                  <option value="Asia/Bangkok">Бангкок</option>
+                  <option value="Asia/Singapore">Сингапур</option>
+                  <option value="Asia/Manila">Манила</option>
+                  <option value="Asia/Tokyo">Токио</option>
+                  <option value="Asia/Seoul">Сеул</option>
+                  <option value="Asia/Shanghai">Пекин · Шанхай</option>
+                </optgroup>
+                <optgroup label="Америка">
+                  <option value="America/New_York">Нью-Йорк</option>
+                  <option value="America/Toronto">Торонто</option>
+                  <option value="America/Chicago">Чикаго</option>
+                  <option value="America/Los_Angeles">Лос-Анджелес</option>
+                  <option value="America/Sao_Paulo">Сан-Паулу</option>
+                </optgroup>
+                <optgroup label="Океания">
+                  <option value="Australia/Sydney">Сидней</option>
+                  <option value="Pacific/Auckland">Окленд</option>
+                </optgroup>
+                <optgroup label="Другие">
+                  <option value="UTC">UTC · всемирное время</option>
+                </optgroup>
+              </select>
+              <span class="select-arrow" aria-hidden="true">⌄</span>
+            </div>
+            <button class="local-button" id="use-local" type="button">Мой регион</button>
+          </div>
+
+          <div class="region-time">
+            <span id="region-name">Местное время</span>
+            <span class="separator"></span>
+            <strong id="region-clock">--:--:--</strong>
+            <span class="separator"></span>
+            <span id="region-offset">UTC±00:00</span>
+          </div>
+          <div class="target" id="target-date">Цель: 1 января · 00:00</div>
+          <div class="celebration" id="celebration" role="status"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span><strong>NOVA NEW YEAR</strong> · Встречай праздник в своём часовом поясе</span>
+      <span>Точное время зависит от часов устройства</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var select = document.getElementById("region");
+      var savedRegion = null;
+      try { savedRegion = localStorage.getItem("nova-new-year-region"); } catch (error) {}
+      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (option) { return option.value === savedRegion; }))) {
+        select.value = savedRegion;
+      }
+
+      function getZone() {
+        if (select.value !== "auto") return select.value;
+        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; }
+        catch (error) { return "UTC"; }
+      }
+
+      function getParts(date, zone) {
+        var formatter = new Intl.DateTimeFormat("en-US", {
+          timeZone: zone,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hourCycle: "h23"
+        });
+        var result = {};
+        formatter.formatToParts(date).forEach(function (part) {
+          if (part.type !== "literal") result[part.type] = Number(part.value);
+        });
+        return result;
+      }
+
+      function zonedMidnightToUtc(year, zone) {
+        var wanted = Date.UTC(year, 0, 1, 0, 0, 0);
+        var guess = wanted;
+        for (var attempt = 0; attempt < 4; attempt++) {
+          var parts = getParts(new Date(guess), zone);
+          var represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
+          guess += wanted - represented;
+        }
+        return guess;
+      }
+
+      function getOffset(date, zone) {
+        var p = getParts(date, zone);
+        var localAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+        var minutes = Math.round((localAsUtc - date.getTime()) / 60000);
+        var sign = minutes >= 0 ? "+" : "-";
+        var absolute = Math.abs(minutes);
+        return "UTC" + sign + String(Math.floor(absolute / 60)).padStart(2, "0") + ":" + String(absolute % 60).padStart(2, "0");
+      }
+
+      function pad(value) { return String(value).padStart(2, "0"); }
+
+      function update() {
+        var now = new Date();
+        var zone = getZone();
+        var local = getParts(now, zone);
+        var isNewYearDay = local.month === 1 && local.day === 1;
+        var targetYear = isNewYearDay ? local.year : local.year + 1;
+        var target = zonedMidnightToUtc(targetYear, zone);
+        var remaining = Math.max(0, Math.floor((target - now.getTime()) / 1000));
+
+        var days = Math.floor(remaining / 86400);
+        var hours = Math.floor((remaining % 86400) / 3600);
+        var minutes = Math.floor((remaining % 3600) / 60);
+        var seconds = remaining % 60;
+
+        document.getElementById("days").textContent = String(days).padStart(2, "0");
+        document.getElementById("hours").textContent = pad(hours);
+        document.getElementById("minutes").textContent = pad(minutes);
+        document.getElementById("seconds").textContent = pad(seconds);
+
+        var dateFormatter = new Intl.DateTimeFormat("ru-RU", {
+          timeZone: zone, day: "numeric", month: "long", year: "numeric"
+        });
+        var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
+          timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+        });
+        var regionName = select.options[select.selectedIndex].textContent;
+        if (select.value === "auto") regionName = "Мой регион · " + zone.replace(/_/g, " ");
+        document.getElementById("region-name").textContent = regionName;
+        document.getElementById("region-clock").textContent = clockFormatter.format(now);
+        document.getElementById("region-offset").textContent = getOffset(now, zone);
+        document.getElementById("target-date").textContent = "Цель: 1 января " + targetYear + " года · 00:00";
+        document.getElementById("celebration").textContent = isNewYearDay ? "С Новым годом! Пусть он будет ярким ✦" : "";
+        document.getElementById("countdown-title").textContent = isNewYearDay ? "НОВЫЙ ГОД УЖЕ НАСТУПИЛ" : "ДО НОВОГО ГОДА ОСТАЛОСЬ";
+      }
+
+      select.addEventListener("change", function () {
+        try { localStorage.setItem("nova-new-year-region", select.value); } catch (error) {}
+        update();
+      });
+      document.getElementById("use-local").addEventListener("click", function () {
+        select.value = "auto";
+        try { localStorage.setItem("nova-new-year-region", "auto"); } catch (error) {}
+        update();
+      });
+
+      update();
+      window.setInterval(update, 1000);
+    }());
+  </script>
+</body>
+</html>
