@@ -238,6 +238,8 @@ h3{margin:0;font:700 22px/1.2 var(--serif)}
 .quick-preset.active{border-color:var(--c);box-shadow:0 0 26px rgba(var(--rgb),.28)}
 .quick-preset strong{font-size:14px}
 .quick-preset small{color:var(--muted);font-size:12.5px}
+.quick-preset[data-quick-preset="wifi"]{--rgb:143,211,255;--c:var(--ice)}
+.quick-preset[data-quick-preset="youtube"]{--rgb:255,93,120;--c:var(--red)}
 .experimental{border-style:dashed}
 .preset-dirty{color:var(--warn);font-size:12.5px}
 .ping{animation:ping .5s ease}
@@ -560,6 +562,8 @@ html[data-festive="off"] .shine::after{display:none}
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="7" rx="2"/><rect x="13.500" y="3.500" width="7" height="7" rx="2"/><rect x="3.500" y="13.500" width="7" height="7" rx="2"/><rect x="13.500" y="13.500" width="7" height="7" rx="2"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.500 7V4.500h5V7M6.500 7l1 13.500h9L17.500 7M10 11v6M14 11v6"/></symbol>
 <symbol id="i-salute" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.600 5.600l2.800 2.800M15.600 15.600l2.800 2.800M18.400 5.600l-2.800 2.800M8.400 15.600l-2.800 2.800"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.500 9a14 14 0 0 1 19 0M5.800 12.600a9.200 9.200 0 0 1 12.400 0M9 16.200a4.500 4.500 0 0 1 6 0M12 19.500h.01"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.500v7l5.500-3.500z"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.500l6 6 6-6"/></symbol>
 </svg>
 <!-- Градиенты для шаров и носков -->
@@ -690,9 +694,9 @@ html[data-festive="off"] .shine::after{display:none}
 <div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg><span class="summary-top">IPv6</span><b class="summary-value" id="summaryIpv6">Выключен</b></div>
 <div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span class="summary-top">Устройство</span><b class="summary-value" id="summaryDevice">Android</b></div>
 <div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span class="summary-top">Профиль</span><b class="summary-value" id="summaryProfile">AWG 3.1</b></div>
-<div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-width"/></svg><span class="summary-top">MTU</span><b class="summary-value" id="summaryMtu">1280</b></div>
+<div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-width"/></svg><span class="summary-top">MTU</span><b class="summary-value" id="summaryMtu">1420</b></div>
 <div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg><span class="summary-top">Keepalive</span><b class="summary-value" id="summaryKeepalive">25 сек</b></div>
-<div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-packets"/></svg><span class="summary-top">Пакеты</span><b class="summary-value" id="summaryJunk">Выкл</b></div>
+<div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-packets"/></svg><span class="summary-top">Пакеты</span><b class="summary-value" id="summaryJunk">120 · 23–911</b></div>
 <div class="summary-item"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span class="summary-top">I1</span><b class="summary-value" id="summaryI1">Нет</b></div>
 </div>
 
@@ -700,8 +704,10 @@ html[data-festive="off"] .shine::after{display:none}
 <div class="quick-presets-head"><div><h3>Быстрые пресеты</h3><p>Набор параметров одним касанием. Ключ и регистрация WARP не меняются.</p></div><span class="preset-dirty" id="presetDirty" hidden>Изменено вручную</span></div>
 <div class="quick-presets-track">
 <button class="quick-preset active" type="button" data-quick-preset="balanced"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg><strong>Баланс / Рекомендуемый</strong><small>AWG 3.1 · MTU по устройству · IPv4</small></button>
-<button class="quick-preset" type="button" data-quick-preset="gaming"><svg class="i" aria-hidden="true"><use href="#i-game"/></svg><strong>Игры / Низкий пинг</strong><small>Keepalive 15 · MTU 1380</small></button>
-<button class="quick-preset" type="button" data-quick-preset="mobile"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><strong>Мобильный / Экономия батареи</strong><small>Keepalive 40 · MTU 1280</small></button>
+<button class="quick-preset" type="button" data-quick-preset="wifi"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg><strong>Wi-Fi</strong><small>MTU 1420 · 120 пакетов · Keepalive 25</small></button>
+<button class="quick-preset" type="button" data-quick-preset="youtube"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><strong>YouTube</strong><small>120 пакетов · I1 QUIC · MTU 1280</small></button>
+<button class="quick-preset" type="button" data-quick-preset="gaming"><svg class="i" aria-hidden="true"><use href="#i-game"/></svg><strong>Игры / Низкий пинг</strong><small>Keepalive 15 · MTU 1420</small></button>
+<button class="quick-preset" type="button" data-quick-preset="mobile"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><strong>Мобильный / Экономия батареи</strong><small>Keepalive 40 · MTU 1420</small></button>
 <button class="quick-preset" type="button" data-quick-preset="home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><strong>Домашняя сеть / Весь трафик</strong><small>LAN bypass · приватные подсети</small></button>
 <button class="quick-preset experimental" type="button" data-quick-preset="awg"><svg class="i" aria-hidden="true"><use href="#i-chip"/></svg><strong>AWG / Совместимость</strong><small>Клиент должен поддерживать AWG 3.1</small></button>
 <button class="quick-preset" type="button" data-quick-preset="ai-geohide"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><strong>ИИ / GeoHide DNS</strong><small>AWG 3.1 · ChatGPT · Claude · Gemini · Grok*</small></button>
@@ -750,13 +756,13 @@ html[data-festive="off"] .shine::after{display:none}
 <p class="tip">В файл добавляется ExcludedApplications в [Interface]. Работает только в Android-клиентах.</p>
 </div>
 <div class="field route-warning" id="ipv6Warning" hidden><p class="tip">IPv6 может конфликтовать с частью провайдеров. Если соединение не устанавливается — отключи IPv6.</p></div>
-<div class="field"><label for="mtu">MTU</label><select id="mtu"><option value="1280" selected>1280 · мобильная сеть</option><option value="1412">1412 · PPPoE</option><option value="1420">1420 · Ethernet / Wi-Fi</option><option value="1320">1320 · запасной</option><option value="1380">1380 · игровой</option></select></div>
+<div class="field"><label for="mtu">MTU</label><select id="mtu"><option value="1280">1280 · мобильная сеть</option><option value="1412">1412 · PPPoE</option><option value="1420" selected>1420 · Ethernet / Wi-Fi</option><option value="1320">1320 · запасной</option><option value="1380">1380 · игровой</option></select></div>
 <div class="field"><label for="keepalive">Keepalive</label><select id="keepalive"><option value="25" selected>25 секунд</option><option value="15">15 секунд</option><option value="30">30 секунд</option><option value="40">40 секунд</option><option value="45">45 секунд</option><option value="0">Выключен</option></select></div>
-<div class="field"><label for="junk">Мусорные пакеты · Jc / Jmin / Jmax</label><select id="junk"><option value="0,0,0" selected>Выключены · чистое рукопожатие</option><option value="10,40,70">10 пакетов · 40–70 байт</option><option value="120,23,911">120 пакетов · 23–911 байт</option></select><p class="tip">Jc — количество пакетов; Jmin/Jmax — диапазон их размера.</p></div>
+<div class="field"><label for="junk">Мусорные пакеты · Jc / Jmin / Jmax</label><select id="junk"><option value="0,0,0">Выключены · чистое рукопожатие</option><option value="10,40,70">10 пакетов · 40–70 байт</option><option value="120,23,911" selected>120 пакетов · 23–911 байт</option></select><p class="tip">Jc — количество пакетов; Jmin/Jmax — диапазон их размера.</p></div>
 <div class="field"><label for="i1Type">Тип I1</label><select id="i1Type"><option value="quic">QUIC</option><option value="dns">DNS</option><option value="">Без I1</option></select></div>
 <div class="field"><label for="i1Custom">Свой I1</label><input id="i1Custom" type="text" spellcheck="false" autocomplete="off" placeholder="&lt;b 0x...&gt;"><p class="tip">Используй только если знаешь формат I1 своего клиента; иначе оставь QUIC/авто.</p></div>
 </div>
-<p class="tip">Для первого теста оставь Jc выключенным и I1 = «Без I1». AWG остаётся доступен: Jc и I1 можно включить вручную. Значения H1–H4 и S1–S4 оставлены в режиме совместимости с обычным WireGuard — Cloudflare не использует AWG-серверные заголовки.</p>
+<p class="tip">По умолчанию стоят 120 пакетов и MTU 1420. Если не подключается, попробуй MTU 1280 или выключи пакеты. Значения H1–H4 и S1–S4 оставлены в режиме совместимости с обычным WireGuard — Cloudflare не использует AWG-серверные заголовки.</p>
 <div class="actions"><button class="btn" type="button" id="useRecommended"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Вернуть настройки устройства</button></div></div>
 </details>
 <p class="preset-info" id="presetInfo"></p>
@@ -802,7 +808,7 @@ html[data-festive="off"] .shine::after{display:none}
 <article class="feature" style="--rgb:242,208,138"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg><h3>Один клик</h3><p>Кнопка создаёт ключи и собирает файл .conf.</p></article>
 <article class="feature" style="--rgb:143,211,255"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><h3>Шесть профилей</h3><p>AWG 1.0–3.1 и обычный WireGuard.</p></article>
 <article class="feature" style="--rgb:114,228,176"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><h3>Ключ у тебя</h3><p>Приватный ключ создаётся и остаётся в браузере.</p></article>
-<article class="feature" style="--rgb:199,155,255"><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><h3>12 вариантов</h3><p>Запасные конфиги с разными портами, MTU и Keepalive.</p></article>
+<article class="feature" style="--rgb:199,155,255"><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><h3>12 вариантов</h3><p>Запасные конфиги с разными портами и Keepalive.</p></article>
 <article class="feature" style="--rgb:255,93,120"><svg class="i" aria-hidden="true"><use href="#i-nouser"/></svg><h3>Без аккаунта</h3><p>Регистрироваться и заполнять формы не нужно.</p></article>
 <article class="feature" style="--rgb:255,180,107"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg><h3>Бесплатно</h3><p>WARP Free: 0 ₽.</p></article>
 </div>
@@ -814,7 +820,7 @@ html[data-festive="off"] .shine::after{display:none}
 <div class="status-row" tabindex="0" role="note" title="Генерация ключей происходит в браузере через WebCrypto. Приватный ключ не отправляется на сервер."><svg class="i" aria-hidden="true"><use href="#i-key"/></svg><span class="status-label">Генерация ключей</span><span class="status-value" id="stKey">Проверяю…</span></div>
 <div class="status-row" tabindex="0" role="note" title="Проверяется HTTPS health endpoint NOVA Worker и соответствие версии API. Проверка не сканирует UDP-порты."><svg class="i" aria-hidden="true"><use href="#i-server"/></svg><span class="status-label">Сервис генератора</span><span class="status-value" id="stApi">Проверяю…</span></div>
 <div class="status-row" tabindex="0" role="note" title="Worker получает публичный ключ, тип устройства, выбранный порт и флаг принятия условий. Приватный ключ остаётся в браузере."><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span class="status-label">Регистрация WARP</span><span class="status-value">При создании</span></div>
-<div class="status-row" tabindex="0" role="note" title="Двенадцать вариантов конфига с разными портами, MTU и Keepalive."><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><span class="status-label">Запасные конфиги</span><span class="status-value">12 шт.</span></div>
+<div class="status-row" tabindex="0" role="note" title="Двенадцать вариантов конфига с разными портами и Keepalive."><svg class="i" aria-hidden="true"><use href="#i-zip"/></svg><span class="status-label">Запасные конфиги</span><span class="status-value">12 шт.</span></div>
 </div>
 <div class="status-bottom"><span id="statusChecked">Проверка при открытии</span><button type="button" id="refreshStatus">Обновить</button></div>
 </aside>
@@ -1216,13 +1222,13 @@ const devices=["Android","iOS","Windows","macOS","Linux"];
 const profile=["1.0","1.5","2.0","3.0","3.1","wg"];
 const device=devices.includes(raw.device)?raw.device:"Android";
 const proto=profile.includes(String(raw.proto))?String(raw.proto):"3.1";
-const mtu=[1280,1320,1380,1400,1412,1420].includes(Number(raw.mtu))?Number(raw.mtu):1280;
+const mtu=[1280,1320,1380,1400,1412,1420].includes(Number(raw.mtu))?Number(raw.mtu):1420;
 const port=PORTS.includes(Number(raw.port))?Number(raw.port):DEFAULT_PORT;
 const routes=typeof raw.routes==="string"&&raw.routes.length<1800?raw.routes:"0.0.0.0/0";
 const routesCustom=typeof raw.routesCustom==="string"?raw.routesCustom.slice(0,1500):"";
 const dns=typeof raw.dns==="string"&&raw.dns.length<250?raw.dns:"1.1.1.1, 1.0.0.1";
 try{normalizeDns(dns);if(routesCustom)normalizeAllowedIPs(routesCustom);if(routes!=="lan-bypass")normalizeAllowedIPs(routes);}catch(_){return null;}
-const junk=["0,0,0","10,40,70","120,23,911"].includes(String(raw.junk))?String(raw.junk):"0,0,0";
+const junk=["0,0,0","10,40,70","120,23,911"].includes(String(raw.junk))?String(raw.junk):"120,23,911";
 return {
 created:typeof raw.created==="string"?raw.created:new Date().toISOString(),
 device,proto,mtu,port,routes,dns,
@@ -1613,11 +1619,11 @@ function rnd(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b
 /* ---------- ZIP с запасными вариантами ---------- */
 function archiveVariants(registration){
 const info=endpointParts(registration.endpoint);
-const mtus=[1280,1320,1360,1380,1400,1420],keepalives=[25,15,30,0],variants=[];
+const mtus=[1420],keepalives=[25,15,30,0],variants=[];
 for(let i=0;i<12;i++){
 const port=info.ports[i%info.ports.length];
 const mtu=mtus[Math.floor(i/info.ports.length)%mtus.length];
-const keepalive=keepalives[Math.floor(i/(info.ports.length*mtus.length))%keepalives.length];
+const keepalive=keepalives[Math.floor(i/info.ports.length)%keepalives.length];
 variants.push({port,mtu,keepalive});
 }
 return variants;
@@ -1695,11 +1701,11 @@ function modeName(){const p=$("proto").value;return p==="wg"?"WireGuard для C
 
 /* ---------- Пресеты устройства и статуса ---------- */
 const PRESETS={
-Android:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Android: AWG 3.1, MTU 1280, Keepalive 25, Jc 0 (чистое рукопожатие)."},
-iOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"iPhone / iPad: AWG 3.1, MTU 1280, Keepalive 25, Jc 0 (чистое рукопожатие)."},
-Windows:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Windows: AWG 3.1, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."},
-macOS:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"macOS: AWG 3.1, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."},
-Linux:{proto:"2.0",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Linux: AWG 2.0, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."}
+Android:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"120,23,911",junkMobile:"120,23,911",i1Type:"",hint:"Android: AWG 3.1, MTU 1420, Keepalive 25, Jc 120."},
+iOS:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"120,23,911",junkMobile:"120,23,911",i1Type:"",hint:"iPhone / iPad: AWG 3.1, MTU 1420, Keepalive 25, Jc 120."},
+Windows:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"120,23,911",junkMobile:"120,23,911",i1Type:"",hint:"Windows: AWG 3.1, MTU 1420, Keepalive 25, Jc 120."},
+macOS:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"120,23,911",junkMobile:"120,23,911",i1Type:"",hint:"macOS: AWG 3.1, MTU 1420, Keepalive 25, Jc 120."},
+Linux:{proto:"2.0",mtu:"1420",keepalive:"25",junkWifi:"120,23,911",junkMobile:"120,23,911",i1Type:"",hint:"Linux: AWG 2.0, MTU 1420, Keepalive 25, Jc 120."}
 };
 async function status(){
 const set=(id,ok,t)=>{const node=$(id);if(!node)return;node.textContent=t;node.style.color=ok?"var(--ok)":"var(--bad)";};
@@ -1739,18 +1745,21 @@ const warning=$("ipv6Warning");
 if(warning)warning.hidden=!(routes.includes("::/0")||$("routesCustom").value.includes("::/"));
 }
 const QUICK_PRESETS={
-balanced:{title:"Баланс / Рекомендуемый",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"Универсальный исходный профиль."},
-gaming:{title:"Игры / Низкий пинг",proto:"3.1",mtu:"1380",keepalive:"15",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"Умеренный MTU и короткий Keepalive."},
-mobile:{title:"Мобильный / Экономия батареи",proto:"3.1",mtu:"1280",keepalive:"40",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"MTU 1280 и редкие keepalive."},
-home:{title:"Домашняя сеть / Весь трафик",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"lan-bypass",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:true,note:"Сохраняет доступ к локальным устройствам."},
-awg:{title:"AWG / Совместимость",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"AWG 1.0–3.1 доступны; Jc и I1 можно включить отдельно после проверки базового рукопожатия."},
-"ai-geohide":{title:"ИИ / GeoHide DNS",proto:"3.1",deviceMtu:true,mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241",junk:"0,0,0",i1Type:"",lan:false,note:"GeoHide DNS меняет резолвер, но не IP-адрес."},
+balanced:{title:"Баланс / Рекомендуемый",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",i1Type:"",lan:false,note:"Универсальный исходный профиль."},
+wifi:{title:"Wi-Fi",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",lan:false,net:"wifi",mtu:"1420",i1Type:"",note:"MTU для Wi-Fi и кабеля."},
+youtube:{title:"YouTube",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",lan:false,mtu:"1280",i1Type:"quic",note:"Маскировка под QUIC. Если не открывается, возьми запасные варианты из .zip: там другие порты (MTU в них 1420)."},
+gaming:{title:"Игры / Низкий пинг",proto:"3.1",mtu:"1420",keepalive:"15",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",i1Type:"",lan:false,note:"Короткий Keepalive."},
+mobile:{title:"Мобильный / Экономия батареи",proto:"3.1",mtu:"1420",keepalive:"40",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",i1Type:"",lan:false,note:"Редкие keepalive."},
+home:{title:"Домашняя сеть / Весь трафик",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"lan-bypass",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",i1Type:"",lan:true,note:"Сохраняет доступ к локальным устройствам."},
+awg:{title:"AWG / Совместимость",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"120,23,911",i1Type:"",lan:false,note:"AWG 1.0–3.1 доступны; Jc и I1 можно включить отдельно после проверки базового рукопожатия."},
+"ai-geohide":{title:"ИИ / GeoHide DNS",proto:"3.1",deviceMtu:true,mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241",junk:"120,23,911",i1Type:"",lan:false,note:"GeoHide DNS меняет резолвер, но не IP-адрес."},
 };
 function applyQuickPreset(id,initial){
 const preset=QUICK_PRESETS[id];if(!preset)return;
 applyingQuickPreset=true;activeQuickPreset=id;
+if(preset.net)$("net").value=preset.net;
 $("proto").value=preset.proto;
-$("mtu").value=id==="balanced"?(PRESETS[$("deviceType").value]||PRESETS.Android).mtu:preset.deviceMtu?($("net").value==="mobile"?"1280":(PRESETS[$("deviceType").value]||PRESETS.Android).mtu):preset.mtu;
+$("mtu").value=id==="balanced"?(PRESETS[$("deviceType").value]||PRESETS.Android).mtu:preset.mtu;
 $("keepalive").value=preset.keepalive;
 $("junk").value=preset.junk;$("dns").value=preset.dns;$("endpointPort").value=preset.port;
 const dnsOption=Array.from($("dnsPreset").options).find(option=>option.value===preset.dns);
@@ -2118,7 +2127,7 @@ const options=Array.from($("endpointPort").options);
 const preferred=options.find(item=>Number(item.value)===wanted&&!item.disabled),first=options.find(item=>!item.disabled);
 if(preferred)$("endpointPort").value=preferred.value;else if(first)$("endpointPort").value=first.value;
 const preset=PRESETS[$("deviceType").value]||PRESETS.Android;
-$("mtu").value=mobile?"1280":preset.mtu;
+$("mtu").value=preset.mtu;
 $("keepalive").value=preset.keepalive;
 $("junk").value=recommendedJunk();
 afterSettingsChanged();
