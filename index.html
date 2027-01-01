@@ -758,7 +758,7 @@ html[data-festive="off"] .shine::after{display:none}
 <div class="field route-warning" id="ipv6Warning" hidden><p class="tip">IPv6 может конфликтовать с частью провайдеров. Если соединение не устанавливается — отключи IPv6.</p></div>
 <div class="field"><label for="mtu">MTU</label><select id="mtu"><option value="1280">1280 · мобильная сеть</option><option value="1412">1412 · PPPoE</option><option value="1420" selected>1420 · Ethernet / Wi-Fi</option><option value="1320">1320 · запасной</option><option value="1380">1380 · игровой</option></select></div>
 <div class="field"><label for="keepalive">Keepalive</label><select id="keepalive"><option value="25" selected>25 секунд</option><option value="15">15 секунд</option><option value="30">30 секунд</option><option value="40">40 секунд</option><option value="45">45 секунд</option><option value="0">Выключен</option></select></div>
-<div class="field"><label for="junk">Мусорные пакеты · Jc / Jmin / Jmax</label><select id="junk"><option value="0,0,0" selected>Выключены · чистое рукопожатие</option><option value="10,40,70">10 пакетов · 40–70 байт (экспериментально)</option></select><p class="tip">Jc — количество пакетов; Jmin/Jmax — диапазон их размера.</p></div>
+<div class="field"><label for="junk">Мусорные пакеты · Jc / Jmin / Jmax</label><select id="junk"><option value="0,0,0">Выключены · чистое рукопожатие</option><option value="10,40,70" selected>10 пакетов · 40–70 байт</option></select><p class="tip">Jc — количество пакетов; Jmin/Jmax — диапазон их размера.</p></div>
 <div class="field"><label for="i1Type">Тип I1</label><select id="i1Type"><option value="quic">QUIC</option><option value="dns">DNS</option><option value="">Без I1</option></select></div>
 <div class="field"><label for="i1Custom">Свой I1</label><input id="i1Custom" type="text" spellcheck="false" autocomplete="off" placeholder="&lt;b 0x...&gt;"><p class="tip">Используй только если знаешь формат I1 своего клиента; иначе оставь QUIC/авто.</p></div>
 </div>
@@ -1228,7 +1228,7 @@ const routes=typeof raw.routes==="string"&&raw.routes.length<1800?raw.routes:"0.
 const routesCustom=typeof raw.routesCustom==="string"?raw.routesCustom.slice(0,1500):"";
 const dns=typeof raw.dns==="string"&&raw.dns.length<250?raw.dns:"1.1.1.1, 1.0.0.1";
 try{normalizeDns(dns);if(routesCustom)normalizeAllowedIPs(routesCustom);if(routes!=="lan-bypass")normalizeAllowedIPs(routes);}catch(_){return null;}
-const junk=["0,0,0","10,40,70"].includes(String(raw.junk))?String(raw.junk):"0,0,0";
+const junk=["0,0,0","10,40,70"].includes(String(raw.junk))?String(raw.junk):"10,40,70";
 return {
 created:typeof raw.created==="string"?raw.created:new Date().toISOString(),
 device,proto,mtu,port,routes,dns,
@@ -1701,11 +1701,11 @@ function modeName(){const p=$("proto").value;return p==="wg"?"WireGuard для C
 
 /* ---------- Пресеты устройства и статуса ---------- */
 const PRESETS={
-Android:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"quic",hint:"Android: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
-iOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"quic",hint:"iPhone / iPad: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
-Windows:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"quic",hint:"Windows: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
-macOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"quic",hint:"macOS: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
-Linux:{proto:"2.0",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"quic",hint:"Linux: AWG 2.0, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."}
+Android:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"10,40,70",junkMobile:"10,40,70",i1Type:"quic",hint:"Android: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
+iOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"10,40,70",junkMobile:"10,40,70",i1Type:"quic",hint:"iPhone / iPad: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
+Windows:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"10,40,70",junkMobile:"10,40,70",i1Type:"quic",hint:"Windows: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
+macOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"10,40,70",junkMobile:"10,40,70",i1Type:"quic",hint:"macOS: AWG 3.1, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."},
+Linux:{proto:"2.0",mtu:"1280",keepalive:"25",junkWifi:"10,40,70",junkMobile:"10,40,70",i1Type:"quic",hint:"Linux: AWG 2.0, MTU 1280, QUIC I1 и стандартное WireGuard-рукопожатие."}
 };
 async function status(){
 const set=(id,ok,t)=>{const node=$(id);if(!node)return;node.textContent=t;node.style.color=ok?"var(--ok)":"var(--bad)";};
@@ -1745,14 +1745,14 @@ const warning=$("ipv6Warning");
 if(warning)warning.hidden=!(routes.includes("::/0")||$("routesCustom").value.includes("::/"));
 }
 const QUICK_PRESETS={
-balanced:{title:"Баланс / Рекомендуемый",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"quic",lan:false,note:"Универсальная совместимая основа: MTU 1280, QUIC I1 и чистое WireGuard-рукопожатие."},
-wifi:{title:"Wi-Fi",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",lan:false,net:"wifi",mtu:"1280",i1Type:"quic",note:"Для Wi-Fi: MTU 1280, QUIC I1, без потока мусорных пакетов."},
-youtube:{title:"YouTube",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",lan:false,net:"wifi",mtu:"1280",i1Type:"quic",note:"Совместимый QUIC I1 перед обычным WireGuard-рукопожатием."},
-gaming:{title:"Игры / Низкий пинг",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"quic",lan:false,note:"Стабильный MTU 1280, Keepalive 25 и без лишней пачки UDP-пакетов."},
-mobile:{title:"Мобильная сеть / Стабильность",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"quic",lan:false,net:"mobile",note:"Мобильная сеть: MTU 1280, Keepalive 25 и стандартные заголовки WireGuard."},
-home:{title:"Домашняя сеть / Весь трафик",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"lan-bypass",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"quic",lan:true,note:"LAN bypass сохраняет доступ к локальным устройствам; MTU 1280 и чистый handshake."},
-awg:{title:"AWG / Совместимость",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"quic",lan:false,note:"AWG 3.1 с клиентским QUIC I1; заголовки и параметры сервера остаются WireGuard-совместимыми."},
-"ai-geohide":{title:"ИИ / GeoHide DNS",proto:"3.1",deviceMtu:true,mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241",junk:"0,0,0",i1Type:"quic",lan:false,note:"GeoHide DNS меняет только DNS-резолвер; транспорт остаётся совместимым с WireGuard."},
+balanced:{title:"Баланс / Рекомендуемый",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",i1Type:"quic",lan:false,note:"Универсальная совместимая основа: MTU 1280, QUIC I1 и чистое WireGuard-рукопожатие."},
+wifi:{title:"Wi-Fi",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",lan:false,net:"wifi",mtu:"1280",i1Type:"quic",note:"Для Wi-Fi: MTU 1280, QUIC I1, без потока мусорных пакетов."},
+youtube:{title:"YouTube",proto:"3.1",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",lan:false,net:"wifi",mtu:"1280",i1Type:"quic",note:"Совместимый QUIC I1 перед обычным WireGuard-рукопожатием."},
+gaming:{title:"Игры / Низкий пинг",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",i1Type:"quic",lan:false,note:"Стабильный MTU 1280, Keepalive 25 и без лишней пачки UDP-пакетов."},
+mobile:{title:"Мобильная сеть / Стабильность",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",i1Type:"quic",lan:false,net:"mobile",note:"Мобильная сеть: MTU 1280, Keepalive 25 и стандартные заголовки WireGuard."},
+home:{title:"Домашняя сеть / Весь трафик",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"lan-bypass",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",i1Type:"quic",lan:true,note:"LAN bypass сохраняет доступ к локальным устройствам; MTU 1280 и чистый handshake."},
+awg:{title:"AWG / Совместимость",proto:"3.1",mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"10,40,70",i1Type:"quic",lan:false,note:"AWG 3.1 с клиентским QUIC I1; заголовки и параметры сервера остаются WireGuard-совместимыми."},
+"ai-geohide":{title:"ИИ / GeoHide DNS",proto:"3.1",deviceMtu:true,mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241",junk:"10,40,70",i1Type:"quic",lan:false,note:"GeoHide DNS меняет только DNS-резолвер; транспорт остаётся совместимым с WireGuard."},
 };
 function applyQuickPreset(id,initial){
 const preset=QUICK_PRESETS[id];if(!preset)return;
@@ -2128,7 +2128,7 @@ if(preferred)$("endpointPort").value=preferred.value;else if(first)$("endpointPo
 const preset=PRESETS[$("deviceType").value]||PRESETS.Android;
 $("mtu").value="1280";
 $("keepalive").value="25";
-$("junk").value="0,0,0";
+$("junk").value="10,40,70";
 $("i1Type").value=preset.i1Type;
 $("i1Custom").value="";
 afterSettingsChanged();
