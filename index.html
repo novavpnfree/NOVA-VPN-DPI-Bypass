@@ -117,7 +117,21 @@ button{cursor:pointer}
 .hero p{margin:0;max-width:52ch;color:var(--muted);font-size:17px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .emblem{display:block;width:100%;max-width:420px;height:auto;margin-inline:auto;filter:drop-shadow(0 20px 40px rgba(20,70,130,.35))}
-.emblem .float{animation:float 5s ease-in-out infinite alternate}
+.globe{display:block;width:100%;max-width:400px;margin-inline:auto;padding:0;border:0;background:none}
+.globe .emblem{max-width:100%}
+.emblem .ring{transform-origin:200px 138px;animation:spin 18s linear infinite}
+.emblem .ring.back{animation-direction:reverse;animation-duration:12s}
+.emblem .nova{transform-origin:200px 138px;animation:nova 2.6s ease-in-out infinite alternate}
+.emblem .win{animation:blink 1.7s ease-in-out infinite alternate;animation-name:glow}
+.emblem .fl{animation:fall 8s linear infinite}
+.emblem .storm{opacity:0;transform-origin:200px 188px}
+.globe.shake .emblem{animation:shake .7s ease}
+.globe.shake .storm{animation:storm 2.8s cubic-bezier(.2,.7,.3,1)}
+@keyframes nova{from{transform:scale(.82)}to{transform:scale(1.08)}}
+@keyframes glow{from{opacity:.72}to{opacity:1}}
+@keyframes fall{from{transform:translate(0,0)}50%{transform:translate(12px,175px)}to{transform:translate(-4px,350px)}}
+@keyframes shake{20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(2deg)}}
+@keyframes storm{0%{opacity:0;transform:rotate(0)}12%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:rotate(200deg) translateY(30px)}}
 .emblem .tw{animation:blink 2.2s ease-in-out infinite alternate}
 .emblem .tw:nth-child(2n){animation-delay:-.9s}
 .emblem .tw:nth-child(3n){animation-delay:-1.6s}
@@ -419,7 +433,7 @@ html[data-festive="off"] .shine::after{display:none}
   .vpn-alert span.txt{font-size:12.5px;line-height:1.45}
   .hero{grid-template-columns:1fr;gap:18px;padding:22px 0 30px;text-align:center}
   .hero-art{order:-1}
-  .emblem{max-width:min(200px,56vw)}
+  .globe{max-width:min(230px,64vw)}
   .hero h1{margin:16px 0 12px}
   .hero p{margin-inline:auto;font-size:15.5px}
   .hero-actions{display:none} /* на телефоне эти кнопки есть в нижней панели */
@@ -587,34 +601,55 @@ html[data-festive="off"] .shine::after{display:none}
 <p>Выбери профиль, нажми «Создать конфиг» и открой файл в AmneziaWG или WireGuard. Приватный ключ создаётся в браузере и не уходит на сервер.</p>
 <div class="hero-actions"><a class="pill gold shine" href="#make"><svg class="i" aria-hidden="true"><use href="#i-bolt"/></svg>Создать конфиг</a><a class="pill ghost" href="#gen">Все профили</a></div>
 </div>
-<div class="hero-art"><svg class="emblem" viewBox="0 0 400 400" role="img" aria-label="Щит NOVA над зимними горами">
+<div class="hero-art"><button class="globe" id="globe" type="button" aria-label="Снежный шар NOVA WARP — встряхнуть">
+<svg class="emblem" viewBox="0 0 400 464" aria-hidden="true">
 <defs>
-<clipPath id="emClip"><circle cx="200" cy="200" r="196"/></clipPath>
-<linearGradient id="emSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a1c"/><stop offset="1" stop-color="#1b4477"/></linearGradient>
-<linearGradient id="emGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cc"/><stop offset=".5" stop-color="#f2d08a"/><stop offset="1" stop-color="#b5802c"/></linearGradient>
-<radialGradient id="emGlow"><stop offset="0" stop-color="#f2d08a" stop-opacity=".4"/><stop offset="1" stop-color="#f2d08a" stop-opacity="0"/></radialGradient>
-<linearGradient id="emAurora" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#72e4b0" stop-opacity=".1"/><stop offset=".5" stop-color="#8fd3ff" stop-opacity=".5"/><stop offset="1" stop-color="#c79bff" stop-opacity=".2"/></linearGradient>
+<clipPath id="glClip"><circle cx="200" cy="188" r="170"/></clipPath>
+<radialGradient id="glSky" cx="50%" cy="34%" r="75%"><stop offset="0" stop-color="#3b2a7a"/><stop offset=".45" stop-color="#14245a"/><stop offset="1" stop-color="#040916"/></radialGradient>
+<radialGradient id="glNova"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#bfeaff" stop-opacity=".9"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="glGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset=".5" stop-color="#f2d08a"/><stop offset="1" stop-color="#a9752a"/></linearGradient>
+<linearGradient id="glBase" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a0a18"/><stop offset=".45" stop-color="#9c2340"/><stop offset="1" stop-color="#2c0712"/></linearGradient>
+<radialGradient id="glGlass" cx="50%" cy="50%" r="50%"><stop offset=".78" stop-color="#bfe4ff" stop-opacity="0"/><stop offset="1" stop-color="#bfe4ff" stop-opacity=".3"/></radialGradient>
 </defs>
-<g clip-path="url(#emClip)">
-<rect width="400" height="400" fill="url(#emSky)"/>
-<path class="aur" d="M-30 150C60 86 140 172 222 112S360 76 440 118v72c-80-40-148 2-218-10S70 176-30 238z" fill="url(#emAurora)"/>
-<path d="M318 48a31 31 0 1 0 38 40 26 26 0 0 1-38-40z" fill="#fff3cc"/>
-<g fill="#fff"><circle class="tw" cx="96" cy="62" r="2.4"/><circle class="tw" cx="150" cy="40" r="1.6"/><circle class="tw" cx="262" cy="44" r="2.8"/><circle class="tw" cx="58" cy="122" r="1.8"/><circle class="tw" cx="330" cy="140" r="1.6"/><circle class="tw" cx="112" cy="112" r="2"/><circle class="tw" cx="282" cy="92" r="1.5"/><circle class="tw" cx="212" cy="28" r="1.6"/><circle class="tw" cx="360" cy="176" r="2"/></g>
-<path d="M-10 300 82 172l68 92 82-114 98 132 42-50 48 68z" fill="#214a7c"/>
-<path d="M82 172 57 207l16-6 10 11 11-10 13 7zM232 150l-26 37 17-7 11 12 12-11 14 8zM372 232l-16 19 10-3 7 7 6-7 8 4z" fill="#eaf5ff"/>
-<path d="M-10 322 62 250l70 72 128-84 150 96v76H-10z" fill="#112d57"/>
-<path d="M-10 334c90-24 150-4 230 8s130 6 190-12v80H-10z" fill="#eaf5ff"/>
-<path d="M-10 368c100-18 210 12 420-8v50H-10z" fill="#cde3fa"/>
-<g fill="#07142a"><path transform="translate(54 262) scale(1)" d="M0 0 22 32H10l24 34H20l26 36H-46l26-36h-14l24-34h-12z"/><path transform="translate(96 306) scale(0.62)" d="M0 0 22 32H10l24 34H20l26 36H-46l26-36h-14l24-34h-12z"/><path transform="translate(348 254) scale(1.08)" d="M0 0 22 32H10l24 34H20l26 36H-46l26-36h-14l24-34h-12z"/><path transform="translate(310 308) scale(0.6)" d="M0 0 22 32H10l24 34H20l26 36H-46l26-36h-14l24-34h-12z"/></g>
-<circle cx="200" cy="196" r="140" fill="url(#emGlow)"/>
-<g class="float">
-<path d="M200 98l76 27v72c0 54-31 90-76 110-45-20-76-56-76-110v-72z" fill="#0a1228" stroke="url(#emGold)" stroke-width="7" stroke-linejoin="round"/>
-<path d="M165 150h21l31 62v-62h18v102h-21l-31-62v62h-18z" fill="url(#emGold)"/>
-<path d="M200 58l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="url(#emGold)"/>
+<g clip-path="url(#glClip)">
+<rect width="400" height="380" fill="url(#glSky)"/>
+<g fill="none" stroke-linecap="round">
+<circle class="ring" cx="200" cy="138" r="104" stroke="#c79bff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="70 38"/>
+<circle class="ring back" cx="200" cy="138" r="78" stroke="#8fd3ff" stroke-opacity=".75" stroke-width="3.5" stroke-dasharray="52 30"/>
+<circle class="ring" cx="200" cy="138" r="52" stroke="#72e4b0" stroke-opacity=".85" stroke-width="4.5" stroke-dasharray="34 21"/>
 </g>
+<circle class="nova" cx="200" cy="138" r="46" fill="url(#glNova)"/>
+<path class="nova" d="M200 104q5 29 34 34-29 5-34 34-5-29-34-34 29-5 34-34z" fill="#fff"/>
+<path d="M-10 292q80-58 165-22t255-26v140H-10z" fill="#8fb4dc"/>
+<path d="M-10 308q95-46 200-8t220-14v100H-10z" fill="#eef7ff"/>
+<g transform="translate(82 274) scale(1)"><path d="M0-64 18-34H9l19 27H15l22 30h-74l22-30h-13l19-27h-9z" fill="#0c3b3a"/><path d="M0-64 11-46l-6-2-5 5-5-5-6 2z" fill="#eef7ff"/></g><g transform="translate(124 290) scale(0.62)"><path d="M0-64 18-34H9l19 27H15l22 30h-74l22-30h-13l19-27h-9z" fill="#0c3b3a"/><path d="M0-64 11-46l-6-2-5 5-5-5-6 2z" fill="#eef7ff"/></g><g transform="translate(334 270) scale(0.86)"><path d="M0-64 18-34H9l19 27H15l22 30h-74l22-30h-13l19-27h-9z" fill="#0c3b3a"/><path d="M0-64 11-46l-6-2-5 5-5-5-6 2z" fill="#eef7ff"/></g>
+<g>
+<path d="M238 258h66v46h-66z" fill="#6b2f22"/>
+<path d="M228 262 271 226l43 36z" fill="#8f1f37"/>
+<path d="M228 262 271 226l43 36-10 1-33-26-33 26z" fill="#fff"/>
+<path d="M287 232v-16h11v26z" fill="#6b2f22"/>
+<path class="win" d="M247 270h17v16h-17zM279 270h16v34h-16z" fill="#ffd978"/>
+<path d="M255.500 270v16M247 278h17" stroke="#6b2f22" stroke-width="2"/>
 </g>
-<circle cx="200" cy="200" r="196" fill="none" stroke="rgba(160,200,240,.34)" stroke-width="3"/>
-</svg></div>
+<g>
+<circle cx="168" cy="314" r="22" fill="#fff"/><circle cx="168" cy="283" r="15" fill="#fff"/>
+<path d="M155 275q7-24 30-13l-4 13z" fill="#e4344f"/><path d="M153 272h30v6h-30z" rx="3" fill="#fff"/><circle cx="187" cy="263" r="4.500" fill="#fff"/>
+<circle cx="163" cy="283" r="2" fill="#14203a"/><circle cx="173" cy="283" r="2" fill="#14203a"/><path d="M168 287l14 3-14 3z" fill="#ff9b42"/>
+<path d="M154 295q14 8 28 0v7q-14 8-28 0z" fill="#3ddc97"/>
+</g>
+<path d="M-10 344q120-26 220-6t200-12v60H-10z" fill="#cfe3f8"/>
+<g fill="#fff"><circle class="fl" cx="290" cy="10" r="2.4" style="animation-duration:10.7s;animation-delay:-2.2s"/><circle class="fl" cx="78" cy="10" r="2.4" style="animation-duration:9.9s;animation-delay:-3.7s"/><circle class="fl" cx="235" cy="10" r="3.1" style="animation-duration:6.1s;animation-delay:-10.0s"/><circle class="fl" cx="296" cy="10" r="1.6" style="animation-duration:9.4s;animation-delay:-7.0s"/><circle class="fl" cx="85" cy="10" r="3.1" style="animation-duration:9.6s;animation-delay:-8.1s"/><circle class="fl" cx="270" cy="10" r="2.4" style="animation-duration:5.1s;animation-delay:-10.7s"/><circle class="fl" cx="289" cy="10" r="2.4" style="animation-duration:5.8s;animation-delay:-10.3s"/><circle class="fl" cx="161" cy="10" r="2" style="animation-duration:5.6s;animation-delay:-4.3s"/><circle class="fl" cx="199" cy="10" r="1.6" style="animation-duration:9.7s;animation-delay:-5.8s"/><circle class="fl" cx="132" cy="10" r="3.1" style="animation-duration:9.2s;animation-delay:-2.9s"/><circle class="fl" cx="71" cy="10" r="2" style="animation-duration:10.9s;animation-delay:-7.2s"/><circle class="fl" cx="276" cy="10" r="2" style="animation-duration:7.1s;animation-delay:-6.3s"/><circle class="fl" cx="257" cy="10" r="1.6" style="animation-duration:6.8s;animation-delay:-4.8s"/><circle class="fl" cx="284" cy="10" r="2.4" style="animation-duration:5.1s;animation-delay:-1.7s"/><circle class="fl" cx="180" cy="10" r="2" style="animation-duration:7.9s;animation-delay:-9.7s"/><circle class="fl" cx="76" cy="10" r="2" style="animation-duration:6.0s;animation-delay:-8.4s"/><circle class="fl" cx="295" cy="10" r="1.6" style="animation-duration:7.0s;animation-delay:-8.4s"/><circle class="fl" cx="246" cy="10" r="2.4" style="animation-duration:8.8s;animation-delay:-3.3s"/><circle class="fl" cx="329" cy="10" r="1.6" style="animation-duration:6.8s;animation-delay:-5.1s"/><circle class="fl" cx="307" cy="10" r="1.6" style="animation-duration:8.5s;animation-delay:-10.0s"/><circle class="fl" cx="155" cy="10" r="3.1" style="animation-duration:8.3s;animation-delay:-9.8s"/><circle class="fl" cx="106" cy="10" r="1.6" style="animation-duration:8.6s;animation-delay:-4.1s"/><circle class="fl" cx="142" cy="10" r="2.4" style="animation-duration:9.2s;animation-delay:-9.4s"/><circle class="fl" cx="61" cy="10" r="3.1" style="animation-duration:7.5s;animation-delay:-5.1s"/><circle class="fl" cx="46" cy="10" r="2" style="animation-duration:10.4s;animation-delay:-9.3s"/><circle class="fl" cx="52" cy="10" r="2" style="animation-duration:6.4s;animation-delay:-2.1s"/><circle class="fl" cx="213" cy="10" r="3.1" style="animation-duration:10.0s;animation-delay:-0.7s"/><circle class="fl" cx="66" cy="10" r="2" style="animation-duration:5.4s;animation-delay:-0.9s"/><circle class="fl" cx="164" cy="10" r="2" style="animation-duration:10.7s;animation-delay:-6.7s"/><circle class="fl" cx="289" cy="10" r="1.6" style="animation-duration:6.4s;animation-delay:-4.1s"/><circle class="fl" cx="188" cy="10" r="1.6" style="animation-duration:9.0s;animation-delay:-1.8s"/><circle class="fl" cx="318" cy="10" r="3.1" style="animation-duration:6.3s;animation-delay:-10.8s"/><circle class="fl" cx="200" cy="10" r="2" style="animation-duration:8.1s;animation-delay:-8.9s"/><circle class="fl" cx="215" cy="10" r="1.6" style="animation-duration:10.4s;animation-delay:-1.4s"/><circle class="fl" cx="85" cy="10" r="2" style="animation-duration:7.6s;animation-delay:-3.4s"/><circle class="fl" cx="109" cy="10" r="1.6" style="animation-duration:7.4s;animation-delay:-1.0s"/><circle class="fl" cx="149" cy="10" r="2" style="animation-duration:9.5s;animation-delay:-8.1s"/><circle class="fl" cx="55" cy="10" r="2" style="animation-duration:10.6s;animation-delay:-10.1s"/></g>
+<g class="storm" fill="#fff"><circle cx="342" cy="316" r="3.1"/><circle cx="148" cy="267" r="1.6"/><circle cx="232" cy="137" r="2.4"/><circle cx="127" cy="204" r="1.6"/><circle cx="239" cy="77" r="3.1"/><circle cx="343" cy="64" r="1.6"/><circle cx="354" cy="108" r="3.1"/><circle cx="202" cy="311" r="3.1"/><circle cx="321" cy="72" r="3.1"/><circle cx="300" cy="194" r="2.4"/><circle cx="294" cy="310" r="2"/><circle cx="329" cy="197" r="2"/><circle cx="196" cy="255" r="2"/><circle cx="179" cy="276" r="1.6"/><circle cx="318" cy="163" r="1.6"/><circle cx="179" cy="192" r="1.6"/><circle cx="327" cy="180" r="3.1"/><circle cx="318" cy="273" r="1.6"/><circle cx="108" cy="316" r="1.6"/><circle cx="217" cy="156" r="2"/><circle cx="57" cy="257" r="2.4"/><circle cx="88" cy="103" r="1.6"/><circle cx="136" cy="289" r="2"/><circle cx="68" cy="117" r="2.4"/><circle cx="213" cy="142" r="3.1"/><circle cx="347" cy="297" r="2.4"/><circle cx="280" cy="262" r="2"/><circle cx="245" cy="122" r="3.1"/><circle cx="80" cy="136" r="1.6"/><circle cx="117" cy="239" r="2.4"/><circle cx="214" cy="76" r="2"/><circle cx="298" cy="47" r="2"/><circle cx="50" cy="50" r="2"/><circle cx="202" cy="320" r="3.1"/><circle cx="253" cy="207" r="3.1"/><circle cx="329" cy="269" r="2"/><circle cx="55" cy="232" r="3.1"/><circle cx="74" cy="255" r="2"/><circle cx="326" cy="105" r="1.6"/><circle cx="111" cy="264" r="3.1"/><circle cx="296" cy="121" r="2"/><circle cx="151" cy="196" r="3.1"/><circle cx="284" cy="145" r="3.1"/><circle cx="93" cy="114" r="2.4"/><circle cx="71" cy="249" r="1.6"/><circle cx="332" cy="114" r="3.1"/><circle cx="203" cy="263" r="1.6"/><circle cx="299" cy="292" r="1.6"/><circle cx="48" cy="133" r="3.1"/><circle cx="131" cy="317" r="2.4"/><circle cx="352" cy="257" r="3.1"/><circle cx="321" cy="49" r="1.6"/><circle cx="259" cy="232" r="2"/><circle cx="318" cy="174" r="2.4"/><circle cx="334" cy="227" r="2.4"/><circle cx="169" cy="220" r="3.1"/><circle cx="152" cy="286" r="2"/><circle cx="71" cy="291" r="2"/><circle cx="75" cy="100" r="1.6"/><circle cx="296" cy="257" r="3.1"/><circle cx="222" cy="41" r="3.1"/><circle cx="309" cy="239" r="3.1"/><circle cx="52" cy="140" r="3.1"/><circle cx="163" cy="93" r="2.4"/><circle cx="215" cy="272" r="1.6"/><circle cx="144" cy="155" r="2"/><circle cx="46" cy="306" r="2"/><circle cx="315" cy="73" r="2"/><circle cx="175" cy="135" r="2"/><circle cx="301" cy="79" r="2"/></g>
+</g>
+<circle cx="200" cy="188" r="170" fill="url(#glGlass)" stroke="#a9d3f5" stroke-opacity=".5" stroke-width="3"/>
+<path d="M62 148A146 146 0 0 1 150 51" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="11" stroke-linecap="round"/>
+<circle cx="56" cy="180" r="6" fill="#fff" opacity=".45"/>
+<path d="M92 335q108 46 216 0l8 25q-116 44-232 0z" fill="url(#glGold)"/>
+<path d="M84 360q116 44 232 0l22 66q-138 40-276 0z" fill="url(#glBase)"/>
+<path d="M62 426q138 40 276 0l3 9q-141 44-282 0z" fill="url(#glGold)"/>
+<rect x="132" y="391" width="136" height="32" rx="8" fill="url(#glGold)"/>
+<text x="200" y="413" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="19" font-weight="700" letter-spacing="1.500" fill="#2a1604">NOVA WARP</text>
+</svg></button></div>
 </section>
 
 <section class="ny" id="countdownChip">
@@ -996,6 +1031,15 @@ else{g.clearRect(0,0,W,H);sky.hidden=true;saluting=false;}
 }
 requestAnimationFrame(frame);
 });
+
+/* ---------- Снежный шар: встряхнуть по нажатию ---------- */
+const globe=doc.getElementById("globe");
+globe.addEventListener("click",()=>{
+if(!motionOK())return;
+globe.classList.remove("shake");void globe.offsetWidth;globe.classList.add("shake");
+try{if(navigator.vibrate&&MOBILE)navigator.vibrate([20,40,20]);}catch(_){}
+});
+globe.addEventListener("animationend",e=>{if(e.animationName==="storm")globe.classList.remove("shake");});
 
 /* ---------- Обратный отсчёт / поздравление ---------- */
 const cd=doc.getElementById("countdown");
