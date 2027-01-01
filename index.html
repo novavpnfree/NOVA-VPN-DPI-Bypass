@@ -1,1124 +1,1916 @@
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c0818">
-  <meta name="description" content="NOVA NEW YEAR — красивый обратный отсчёт до Нового года. Выберите регион и следите за временем до полуночи.">
-  <title>NOVA NEW YEAR — Обратный отсчёт до Нового года ✦</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #0b0715;
-      --panel: rgba(24, 17, 42, .74);
-      --line: rgba(255,255,255,.11);
-      --text: #f8f4ff;
-      --muted: #aaa0bd;
-      --purple: #a78bfa;
-      --pink: #ed9bff;
-      --gold: #ffd700;
-    }
+<!doctype html>
+<html lang="ru" data-festive="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://novavpnfree.github.io; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://nova-warp-generator-api.ivanbabov14.workers.dev https://*.deno.net; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="NOVA WARP CONFIG STUDIO — генератор конфигураций Cloudflare WARP. Приватный ключ создаётся локально в браузере.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOVA WARP GENERATOR">
+<meta property="og:title" content="NOVA WARP CONFIG STUDIO">
+<meta property="og:description" content="Конфигурация Cloudflare WARP за три шага. Ключи создаются локально.">
+<meta property="og:url" content="https://novavpnfree.github.io/NOVA-WARP-GENERATOR/">
+<meta property="og:image" content="https://novavpnfree.github.io/NOVA-WARP-GENERATOR/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-12-26%20211703.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="NOVA WARP CONFIG STUDIO — интерфейс генератора">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NOVA WARP CONFIG STUDIO">
+<meta name="twitter:description" content="Конфигурация Cloudflare WARP за три шага. Приватный ключ не покидает браузер.">
+<meta name="twitter:image" content="https://novavpnfree.github.io/NOVA-WARP-GENERATOR/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA%20%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0%202026-12-26%20211703.png">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000'/%3E%3Crect x='9.4' y='2.6' width='5.2' height='3.4' rx='1.2' fill='%23ffc94d'/%3E%3Ccircle cx='12' cy='13.6' r='7.2' fill='%23ff4d6d'/%3E%3Cellipse cx='9.4' cy='10.8' rx='2' ry='2.8' fill='%23fff' opacity='.45'/%3E%3Cpath d='M12 9.6v8M8.8 11.4l6.4 4.4M15.2 11.4l-6.4 4.4' stroke='%23fff' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>NOVA WARP CONFIG STUDIO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<script>
+/* Ранняя установка режима снега — до первой отрисовки, без мигания. */
+try{if(localStorage.getItem("nova_festive_2027")==="off")document.documentElement.dataset.festive="off";}catch(e){}
+</script>
+<style>
+/* ============ Чистая тёмная тема с новогодними акцентами ============ */
+:root{
+  color-scheme:dark;
+  --bg:#000000;
+  --panel:#0b0e13;--panel-2:#10141b;--field:#07090d;
+  --line:#1f2530;--line-2:#313a49;
+  --text:#e8ecf2;--muted:#9aa3b2;--dim:#5c6675;
+  --red:#ff4d6d;--green:#3ddc97;--gold:#ffc94d;--ice:#7dd8ff;
+  --ok:var(--green);--warn:var(--gold);--bad:#ff6b6b;--info:var(--ice);
+  --ink:#16060b;
+  --r:14px;--r-s:8px;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --spring:cubic-bezier(.2,1.4,.3,1);
+}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#3a4150 #0a0c10}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0c10}
+::-webkit-scrollbar-thumb{background:#2a313c;border-radius:6px;border:2px solid #0a0c10}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;overflow-x:hidden;background:var(--bg);color:var(--text);font:15px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:rgba(255,77,109,.4)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--red);width:16px;height:16px;flex:none}
+.wrap{position:relative;z-index:2;width:min(860px,100% - 32px);margin-inline:auto}
+main{padding-bottom:44px}
+#snow{position:fixed;inset:0;z-index:80;width:100%;height:100%;pointer-events:none}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+/* ============ VPN-предупреждение ============ */
+.vpn-alert{position:relative;z-index:45;background:#120204;border-block:1px solid rgba(255,77,109,.45)}
+.hazard{height:6px;background:repeating-linear-gradient(-45deg,var(--red) 0 13px,#fff 13px 26px)}
+.vpn-alert-inner{display:flex;align-items:center;gap:16px;padding:14px 0}
+.vpn-alert-icon{flex:none;width:42px;height:42px;display:grid;place-items:center;border:2px solid var(--red);border-radius:10px;background:rgba(255,77,109,.1)}
+.vpn-alert-icon svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vpn-alert-copy{flex:1;min-width:0}
+.vpn-alert-copy strong{display:block;color:#ff7d92;font-size:16px;font-weight:700}
+.vpn-alert-copy span{display:block;margin-top:3px;color:#eba7b3;font-size:13px}
+.vpn-alert-badge{flex:none;padding:7px 13px;border:1px solid var(--red);border-radius:6px;color:var(--red);font:700 11px var(--mono);letter-spacing:.16em;background:rgba(255,77,109,.08)}
+@media(max-width:640px){.vpn-alert-badge{display:none}.vpn-alert-icon{width:36px;height:36px}}
 
-    html { min-height: 100%; background: var(--bg); scroll-behavior: smooth; }
+/* ============ Шапка ============ */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--red),var(--gold) 55%,var(--green))}
+.brandmark svg{width:19px;height:19px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.brand-copy strong{display:block;font-size:14px;font-weight:700}
+.brand-copy small{display:block;font:500 10px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:4px;flex:1}
+.nav a,.history-trigger{padding:6px 11px;border:0;border-radius:8px;background:none;color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s,background .2s}
+.nav a:hover,.history-trigger:hover,.nav a.active{color:var(--text);background:rgba(255,77,109,.12)}
+.header-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.festive-toggle{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ice);font-size:13px;transition:border-color .2s}
+.festive-toggle:hover{border-color:var(--ice)}
+.festive-toggle svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+.festive-toggle[aria-pressed="false"]{color:var(--muted)}
+.github-link{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:8px}
+.github-link:hover{border-color:var(--line-2)}
+.github-link svg{width:18px;fill:var(--text)}
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 50% 12%, rgba(113, 62, 174, .32), transparent 42%),
-        radial-gradient(ellipse at 8% 85%, rgba(69, 41, 126, .22), transparent 38%),
-        radial-gradient(ellipse at 92% 45%, rgba(139, 92, 246, .12), transparent 35%),
-        linear-gradient(145deg, #090611 0%, #100a20 48%, #090713 100%);
-      font-family: 'Inter', Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    }
+/* ============ Гирлянда ============ */
+.garland{position:relative;z-index:2;height:150px;pointer-events:none}
+.garland-wire{position:absolute;top:0;left:0;width:100%;height:50px}
+.garland-wire path{fill:none;stroke:#2c3340;stroke-width:2}
+.g-bulb{position:absolute;width:6px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c);animation:blinkSoft var(--bd,1.6s) ease-in-out var(--bdel,0s) infinite alternate}
+@keyframes blinkSoft{from{opacity:.4}to{opacity:1}}
+.g-item{position:absolute;left:var(--x);top:var(--y);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none;pointer-events:auto;transform-origin:50% 0;animation:sway var(--dur,4s) ease-in-out var(--delay,0s) infinite alternate}
+@keyframes sway{from{transform:rotate(calc(var(--amp,3deg)*-1))}to{transform:rotate(var(--amp,3deg))}}
+.g-item.swing{animation:swingBig 1.15s cubic-bezier(.3,1.5,.4,1) 1 both}
+@keyframes swingBig{0%{transform:rotate(0)}18%{transform:rotate(12deg)}42%{transform:rotate(-9deg)}64%{transform:rotate(6deg)}84%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+.g-string{width:2px;height:var(--len,28px);background:linear-gradient(#3a4150,#7b8496)}
+.g-item svg{width:var(--w,32px);height:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.g-item:focus-visible{outline-offset:4px}
 
-    /* Animated star field */
-    body::before {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      content: "";
-      opacity: .5;
-      background-image:
-        radial-gradient(1px 1px at 8% 16%, #fff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 22% 72%, #d9c4ff 50%, transparent 100%),
-        radial-gradient(2px 2px at 79% 22%, #fff 50%, transparent 100%),
-        radial-gradient(1px 1px at 91% 66%, #d9c4ff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 62% 84%, #fff 50%, transparent 100%),
-        radial-gradient(2px 2px at 38% 37%, #e7c8ff 50%, transparent 100%),
-        radial-gradient(1px 1px at 15% 45%, #fff 50%, transparent 100%),
-        radial-gradient(1.5px 1.5px at 55% 12%, #c9b3ff 50%, transparent 100%),
-        radial-gradient(1px 1px at 73% 55%, #fff 50%, transparent 100%),
-        radial-gradient(2px 2px at 45% 90%, #e7c8ff 50%, transparent 100%);
-      background-size: 330px 290px, 420px 370px, 510px 460px, 390px 410px, 460px 390px, 580px 510px, 350px 320px, 480px 440px, 400px 380px, 520px 470px;
-      animation: shimmer 8s ease-in-out infinite alternate;
-    }
+/* ============ Hero ============ */
+.hero{padding:20px 0 6px;text-align:center}
+.hero h1{margin:0 0 12px;font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.hero p{margin:0 auto;max-width:58ch;color:var(--muted);font-size:15px}
+.countdown-chip{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;border:1px solid rgba(255,201,77,.4);border-radius:999px;background:rgba(255,201,77,.05);color:var(--gold);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+.countdown-chip svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-    /* Particles canvas */
-    #particles-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
+/* ============ Статус ============ */
+.status-card{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);text-align:left}
+.status-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.status-head strong{font-size:14px}
+.status-all{font:700 12px var(--mono);color:var(--ok)}
+.status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.status-row{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel-2);font-size:13px}
+.status-row::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ice);flex:none}
+.status-label{color:var(--muted)}
+.status-value{margin-left:auto;font:700 12px var(--mono);color:var(--ok);text-align:right}
+.status-bottom{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:12.5px}
+.status-bottom button{border:0;background:none;padding:0;color:var(--gold);font-size:12.5px}
 
-    /* Confetti canvas */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity .5s;
-    }
-    #confetti-canvas.active { opacity: 1; }
+/* ============ Панели ============ */
+.generator-panel{margin:22px 0;padding:24px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.reveal{opacity:0;transform:translateY(30px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .5s ease,transform .6s var(--spring)}
+.section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.step-title{display:flex;gap:12px;align-items:flex-start}
+.step-number{display:grid;place-items:center;min-width:38px;height:30px;padding:0 6px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line-2);color:var(--gold);font:700 13px var(--mono)}
+h2{margin:0;font-size:18px;font-weight:700}
+h3{margin:0;font-size:16px;font-weight:600}
+.step-title p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.head-actions,.actions,.preset-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn,.help-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel-2);color:var(--text);font-size:13px;text-decoration:none;transition:border-color .2s}
+.btn:hover,.help-link:hover{border-color:var(--gold)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:default}
+.tip,.profile-note,.profile-recommendation,.preset-info,.quick-presets-head p,.preset-toast,.modal-note,.modal-head p{margin:8px 0 0;color:var(--muted);font-size:13px}
 
-    .glow {
-      position: fixed;
-      z-index: 0;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      filter: blur(100px);
-      pointer-events: none;
-      opacity: .22;
-      animation: glowPulse 6s ease-in-out infinite alternate;
-    }
-    .glow.one { top: 12%; left: -210px; background: #8b5cf6; }
-    .glow.two { right: -220px; bottom: 2%; background: #d946ef; opacity: .15; animation-delay: -3s; }
-    .glow.three { top: 50%; left: 50%; transform: translate(-50%, -50%); background: #6366f1; opacity: .08; width: 600px; height: 600px; animation-delay: -1.5s; }
+/* ============ Профили ============ */
+.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.profile-card{position:relative;display:flex;flex-direction:column;gap:6px;padding:15px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);text-align:left;transition:border-color .2s}
+.profile-card:hover{border-color:var(--line-2)}
+.profile-card.on{border-color:var(--gold);background:var(--panel-2)}
+.radio{position:absolute;top:13px;right:13px;width:15px;height:15px;border:1.5px solid var(--line-2);border-radius:50%;transition:border .15s}
+.on .radio{border:5px solid var(--gold)}
+.profile-name{display:flex;align-items:center;gap:11px;font-weight:600;font-size:15px;padding-right:22px}
+.profile-text{display:flex;flex-direction:column;gap:2px}
+.profile-icon{display:grid;place-items:center;width:40px;height:48px;flex:none}
+.profile-icon svg{width:40px;height:48px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.4))}
+.on .profile-icon{animation:iconPop .45s var(--spring)}
+@keyframes iconPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}}
+.profile-tag{font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--c,var(--muted));text-transform:uppercase}
+.on .profile-tag::after{content:" · активен";color:var(--gold)}
+.profile-desc{color:var(--muted);font-size:13px}
+.profile-dynamic-badge{display:inline-block;margin:12px 0 0;padding:4px 12px;border:1px solid var(--line-2);border-radius:999px;color:var(--ice);font-size:12px}
 
-    .page {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      min-height: 100vh;
-      flex-direction: column;
-      width: min(1200px, calc(100% - 44px));
-      margin: 0 auto;
-    }
+/* ============ Сводка и пресеты ============ */
+.settings-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.summary-item{padding-left:10px;border-left:2px solid var(--gold)}
+.summary-item:nth-child(3n+2){border-left-color:var(--red)}
+.summary-item:nth-child(3n){border-left-color:var(--ice)}
+.summary-top{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.summary-value{font-size:14px;font-weight:600}
+.quick-presets{margin:20px 0}
+.quick-presets-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.quick-presets-track{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0}
+.quick-preset{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2);text-align:left;transition:border-color .2s}
+.quick-preset:hover{border-color:var(--line-2)}
+.quick-preset.active{border-color:var(--gold)}
+.quick-preset strong{font-size:13px}
+.quick-preset small{color:var(--muted);font-size:12.5px}
+.experimental{border-style:dashed}
+.preset-dirty{color:var(--warn);font-size:12.5px}
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 28px 0;
-    }
+/* ============ Форма ============ */
+.settings-details{border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.settings-details>summary{padding:12px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.settings-inner{padding:4px 16px 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.field label{display:block;margin-bottom:5px;font-size:13px;color:var(--muted)}
+.field select,.field input:not([type=checkbox]),.archive-tools input,.archive-tools select,#customExcludedApps{width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);transition:border-color .2s}
+.field select:focus,.field input:focus{border-color:var(--green);outline:none}
+.route-custom-field,.route-lan-field,.route-warning,.android-app-bypass{grid-column:1/-1}
+.check-row,.terms-label,.excluded-app-option,.troubleshooter label{display:flex;align-items:center;gap:8px;font-size:14px}
+.field label.check-row{color:var(--text)}
+.excluded-app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin:10px 0}
+.excluded-app-option{padding:7px 10px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);font-size:13px;transition:border-color .15s}
+.excluded-app-option:hover{border-color:var(--line-2)}
+.endpoint-check-btn{margin-top:8px}
+#endpointCheckResult{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
+.inline-privacy{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.inline-privacy summary{cursor:pointer;color:var(--gold)}
+.inline-privacy p{margin:6px 0 0}
 
-    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); transition: transform .3s; }
-    .brand:hover { transform: scale(1.03); }
-    .brand-mark {
-      display: grid;
-      width: 42px;
-      height: 42px;
-      place-items: center;
-      border: 1px solid rgba(218,196,255,.4);
-      border-radius: 14px;
-      color: #fff;
-      background: linear-gradient(145deg, rgba(180,139,255,.3), rgba(108,67,165,.15));
-      box-shadow: 0 0 35px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18);
-      font-size: 22px;
-      animation: markGlow 3s ease-in-out infinite alternate;
-    }
-    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: .2em; }
-    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: .14em; }
+/* ============ Генерация ============ */
+.generate-step{margin-top:26px}
+.gen-warn{margin:10px 0 0;padding:9px 12px;border:1px dashed rgba(255,201,77,.5);border-radius:var(--r-s);background:rgba(255,201,77,.05);color:var(--gold);font-size:13px;font-weight:600}
+.gen-warn::before{content:"[!] ";font-family:var(--mono)}
+.terms-label{margin:12px 0 4px}
+.primary{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:var(--gold);color:var(--ink);font-weight:700;font-size:15px;transition:filter .2s}
+.primary:hover{filter:brightness(1.08)}
+.primary:active{transform:scale(.985)}
+.primary:disabled{opacity:.6;cursor:default}
+.spinner{display:inline-block;width:14px;height:14px;margin-right:8px;border:2px solid rgba(22,6,11,.35);border-top-color:var(--ink);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@keyframes spin{to{transform:rotate(1turn)}}
+.generation-progress{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel-2)}
+.generation-progress-head{display:flex;justify-content:space-between;gap:12px}
+.generation-progress-copy p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.generation-progress-counter{color:var(--gold);font:500 13px var(--mono);font-variant-numeric:tabular-nums}
+.generation-progress-track{height:4px;margin:12px 0;border-radius:2px;background:var(--line);overflow:hidden}
+.generation-progress-track i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.generation-steps{list-style:none;margin:0 0 10px;padding:0}
+.generation-step{display:flex;gap:10px;align-items:baseline;padding:5px 0;color:var(--muted);font-size:14px}
+.generation-step small{display:block;font-size:12px}
+.generation-step-mark{font:500 12px var(--mono);font-variant-numeric:tabular-nums}
+.generation-step-state{margin-left:auto;font-family:var(--mono)}
+.generation-step.is-active{color:var(--text)}
+.generation-step.is-active .generation-step-mark{color:var(--gold)}
+.generation-step.is-done .generation-step-state::after{content:"[OK]";color:var(--ok);font-size:11px}
+.generation-step.is-error{color:var(--bad)}
+.generation-progress.is-error{border-color:rgba(255,107,107,.5)}
+.generation-progress-foot{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12.5px}
 
-    .header-actions { display: flex; align-items: center; gap: 12px; }
+/* ============ Сообщения и результат ============ */
+.msg,.result,.connect-feedback{display:none}
+.msg.show,.result.show,.connect-feedback.show{display:block;animation:slideIn .35s ease}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}}
+.msg{margin-top:12px;padding:10px 14px;border-left:3px solid var(--muted);border-radius:0 var(--r-s) var(--r-s) 0;background:var(--panel-2);font-size:14px}
+.msg.ok{border-color:var(--ok)}
+.msg.error{border-color:var(--bad)}
+.msg.info{border-color:var(--info)}
+.warp-output{margin:14px 0}
+.warp-output summary{cursor:pointer;color:var(--muted);font-size:13px}
+.warp-output-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 6px;font-size:13px;color:var(--muted)}
+.warp-output pre,.conf-highlight{margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);font:12px/1.6 var(--mono);max-height:320px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.conf-section{color:var(--gold);font-weight:700}
+.conf-key{color:var(--muted)}
+.conf-value{color:var(--ice)}
+.conf-private{color:var(--gold)}
+.result{position:relative;margin-top:16px;padding:18px;border:1px solid rgba(61,220,151,.35);border-radius:var(--r);background:var(--panel-2)}
+.result.show{animation:resultIn .5s var(--spring)}
+@keyframes resultIn{from{opacity:0;transform:translateY(20px)}}
+.stamp{position:absolute;top:14px;right:14px;padding:4px 10px;border:2px solid var(--green);border-radius:5px;color:var(--green);font:700 10px var(--mono);letter-spacing:.14em;transform:rotate(-7deg) scale(0);opacity:0;pointer-events:none}
+.result.show .stamp{animation:stampIn .4s cubic-bezier(.2,1.6,.4,1) .2s forwards}
+@keyframes stampIn{to{transform:rotate(-7deg) scale(1);opacity:1}}
+.security-notice{display:flex;gap:10px;margin:12px 0;padding:12px;border:1px solid rgba(61,220,151,.35);border-radius:var(--r-s);background:rgba(61,220,151,.06);font-size:13px}
+.security-notice svg{width:18px;height:18px;flex:none;margin-top:2px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.security-notice p{margin:4px 0 0;color:var(--muted)}
+.import-box{margin:12px 0}
+.import-tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.import-tab{padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);font-size:13px;white-space:nowrap}
+.import-tab.active{color:var(--text);border-color:var(--gold)}
+.import-instruction{margin:10px 0 0;color:var(--muted);font-size:13px}
+.result .actions{margin-top:10px}
+#confHighlight{margin-top:12px}
+.connect-feedback{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--field);color:var(--muted);font-size:13px}
 
-    .live {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 14px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #d9c9f6;
-      background: rgba(255,255,255,.04);
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      transition: background .3s, border-color .3s;
-    }
-    .live:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.18); }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #b9f2ce; box-shadow: 0 0 14px #8de8b4; animation: livePulse 2s ease-in-out infinite; }
+/* ============ История, FAQ, модалки ============ */
+.history-list,.archive-list,.troubleshooter{display:grid;gap:8px}
+.history-item,.archive-entry{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--panel-2);text-align:left;font-size:14px;transition:border-color .2s}
+.history-item{justify-content:flex-start;align-items:center}
+.history-item:hover{border-color:var(--gold)}
+.history-item small,.archive-entry small{display:block;color:var(--muted);font-size:12.5px}
+.history-empty,.archive-empty{color:var(--muted);font-size:14px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:last-child{border-bottom:0}
+.faq-item summary{padding:12px 0;cursor:pointer;font-weight:600;font-size:14.5px}
+.faq-item p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.troubleshooter{padding-bottom:12px}
+.troubleshooter label{font-size:13.5px;color:var(--muted)}
+.nova-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px}
+.nova-modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.85)}
+.nova-modal-card{position:relative;width:min(880px,100%);max-height:88dvh;overflow:auto;padding:20px;border:1px solid var(--line-2);border-radius:16px;background:var(--panel);animation:slideIn .3s ease}
+.modal-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-close{width:32px;height:32px;flex:none;border:1px solid var(--line);border-radius:8px;background:none;color:var(--muted);font-size:16px}
+.modal-close:hover{border-color:var(--red);color:var(--text)}
+.comparison-scroll{overflow:auto}
+.comparison-table{min-width:720px;width:100%;border-collapse:collapse;font-size:13px}
+.comparison-table :is(th,td){padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.comparison-table thead th{color:var(--gold);font-weight:600}
+.archive-tools,.archive-entry-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.archive-tools input{flex:1;min-width:200px}
+.archive-entry-actions{margin:0}
 
-    .share-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 999px;
-      color: #d5c8e9;
-      background: rgba(255,255,255,.04);
-      font: inherit;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: all .3s;
-    }
-    .share-btn:hover { background: rgba(255,255,255,.09); border-color: rgba(201,167,255,.5); transform: translateY(-1px); }
-    .share-btn:active { transform: translateY(0); }
-
-    main { display: grid; flex: 1; place-items: center; padding: 20px 0 50px; }
-
-    .content { width: 100%; max-width: 960px; text-align: center; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 22px;
-      color: #c6aafa;
-      font-size: 11px;
-      font-weight: 750;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      animation: fadeInUp .8s ease-out;
-    }
-    .eyebrow::before, .eyebrow::after { width: 32px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, #9c78d8); }
-    .eyebrow::after { transform: rotate(180deg); }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(40px, 8vw, 86px);
-      line-height: .97;
-      font-weight: 900;
-      letter-spacing: -.06em;
-      text-wrap: balance;
-      animation: fadeInUp .8s ease-out .1s both;
-    }
-    h1 span {
-      display: block;
-      margin-top: 10px;
-      color: transparent;
-      background: linear-gradient(100deg, #fff 8%, #d8c0ff 48%, #eeafff 88%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      background-size: 200% 100%;
-      animation: gradientShift 4s ease-in-out infinite alternate;
-    }
-
-    .intro {
-      max-width: 540px;
-      margin: 24px auto 36px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.75;
-      animation: fadeInUp .8s ease-out .2s both;
-    }
-
-    .countdown-card {
-      position: relative;
-      isolation: isolate;
-      padding: clamp(28px, 5vw, 56px);
-      overflow: hidden;
-      border: 1px solid rgba(219,198,255,.2);
-      border-radius: 32px;
-      background:
-        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
-        var(--panel);
-      box-shadow: 0 40px 120px rgba(0,0,0,.45), 0 0 80px rgba(135,84,205,.15), inset 0 1px rgba(255,255,255,.13);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      animation: fadeInUp .8s ease-out .3s both;
-      transition: box-shadow .4s;
-    }
-    .countdown-card:hover {
-      box-shadow: 0 45px 130px rgba(0,0,0,.5), 0 0 100px rgba(135,84,205,.2), inset 0 1px rgba(255,255,255,.15);
-    }
-    .countdown-card::before {
-      position: absolute;
-      z-index: -1;
-      top: -180px;
-      left: 50%;
-      width: 480px;
-      height: 300px;
-      border-radius: 50%;
-      content: "";
-      background: rgba(151,101,227,.16);
-      filter: blur(80px);
-      transform: translateX(-50%);
-      animation: cardGlow 5s ease-in-out infinite alternate;
-    }
-
-    .card-label {
-      color: #bca9d8;
-      font-size: 12px;
-      font-weight: 750;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-      transition: color .3s;
-    }
-    .card-label.celebrating { color: var(--gold); text-shadow: 0 0 20px rgba(255,215,0,.4); }
-
-    /* === COUNTDOWN TIMER === */
-    .timer {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(10px, 2.5vw, 24px);
-      margin: 32px 0 40px;
-    }
-
-    .time-unit {
-      position: relative;
-      min-width: 0;
-      padding: 32px 12px 28px;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 22px;
-      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
-      box-shadow: inset 0 1px rgba(255,255,255,.06), 0 4px 20px rgba(0,0,0,.2);
-      transition: transform .3s, box-shadow .3s, border-color .3s;
-      overflow: hidden;
-    }
-    .time-unit::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(180deg, rgba(167,139,250,.1), transparent 60%);
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .time-unit:hover {
-      transform: translateY(-4px);
-      box-shadow: inset 0 1px rgba(255,255,255,.08), 0 12px 35px rgba(139,92,246,.2);
-      border-color: rgba(167,139,250,.35);
-    }
-    .time-unit:hover::before { opacity: 1; }
-
-    .time-value {
-      display: block;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-      font-size: clamp(42px, 8vw, 80px);
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: -.05em;
-      text-shadow: 0 0 35px rgba(206,172,255,.25);
-      transition: transform .15s, text-shadow .3s;
-      position: relative;
-    }
-    .time-value.flip {
-      animation: flipDigit .4s ease-out;
-    }
-    .time-value.urgent {
-      animation: urgentPulse 1s ease-in-out infinite;
-      text-shadow: 0 0 40px rgba(255,100,100,.4);
-    }
-
-    .time-label {
-      display: block;
-      margin-top: 14px;
-      color: #a99dbb;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    /* Separator dots between units */
-    .time-unit:not(:last-child)::after {
-      content: ":";
-      position: absolute;
-      right: -14px;
-      top: 50%;
-      transform: translateY(-60%);
-      font-size: 40px;
-      font-weight: 800;
-      color: rgba(167,139,250,.4);
-      text-shadow: 0 0 20px rgba(167,139,250,.3);
-      animation: colonPulse 1s ease-in-out infinite;
-    }
-
-    /* Progress bar */
-    .progress-section {
-      margin-bottom: 30px;
-    }
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 11px;
-      color: #9989b0;
-      font-weight: 600;
-      letter-spacing: .05em;
-    }
-    .progress-label strong { color: #d4c4f0; }
-    .progress-bar {
-      position: relative;
-      height: 6px;
-      border-radius: 10px;
-      background: rgba(255,255,255,.06);
-      overflow: hidden;
-    }
-    .progress-fill {
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #8b5cf6, #d946ef, #f59e0b);
-      background-size: 200% 100%;
-      animation: progressGradient 3s ease-in-out infinite alternate;
-      transform-origin: left;
-      transition: transform .8s cubic-bezier(.4, 0, .2, 1);
-    }
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: -2px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 12px rgba(217,70,239,.6), 0 0 25px rgba(139,92,246,.4);
-    }
-
-    .region-area {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255,255,255,.09);
-    }
-    .region-copy { display: flex; flex-direction: column; gap: 5px; text-align: left; }
-    .region-title { color: #e7ddf7; font-size: 12px; font-weight: 700; }
-    .region-hint { color: #9589a8; font-size: 11px; }
-
-    .select-wrap { position: relative; min-width: min(100%, 280px); }
-    select {
-      width: 100%;
-      appearance: none;
-      -webkit-appearance: none;
-      padding: 14px 44px 14px 16px;
-      border: 1px solid rgba(204,177,255,.25);
-      border-radius: 14px;
-      outline: none;
-      color: #f6efff;
-      background: rgba(12,8,24,.88);
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      transition: border-color .25s, box-shadow .25s, transform .2s;
-    }
-    select:hover { border-color: rgba(201,167,255,.6); box-shadow: 0 0 0 3px rgba(167,139,250,.12); }
-    select:focus { border-color: rgba(201,167,255,.8); box-shadow: 0 0 0 4px rgba(167,139,250,.18); transform: translateY(-1px); }
-    select option, select optgroup { color: #f6efff; background: #171025; }
-    .select-arrow {
-      position: absolute;
-      top: 50%;
-      right: 16px;
-      color: #c9b3ed;
-      pointer-events: none;
-      transform: translateY(-50%);
-      transition: transform .2s;
-    }
-
-    .local-button {
-      padding: 13px 16px;
-      border: 1px solid rgba(255,255,255,.13);
-      border-radius: 14px;
-      color: #d5c8e9;
-      background: rgba(255,255,255,.05);
-      font: inherit;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .25s;
-      position: relative;
-      overflow: hidden;
-    }
-    .local-button::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(167,139,250,.15), rgba(217,70,239,.1));
-      opacity: 0;
-      transition: opacity .3s;
-    }
-    .local-button:hover { border-color: rgba(204,177,255,.45); background: rgba(255,255,255,.1); transform: translateY(-1px); }
-    .local-button:hover::before { opacity: 1; }
-    .local-button:active { transform: translateY(0); }
-
-    .region-time {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      margin-top: 22px;
-      color: #a99fba;
-      font-size: 12px;
-    }
-    .region-time strong { color: #e9ddfb; font-variant-numeric: tabular-nums; font-weight: 650; }
-    .separator { width: 3px; height: 3px; border-radius: 50%; background: #79668f; }
-
-    .target { margin-top: 15px; color: #9286a3; font-size: 11px; letter-spacing: .04em; }
-
-    .celebration {
-      min-height: 28px;
-      margin-top: 20px;
-      color: #e8caff;
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing: .04em;
-      text-shadow: 0 0 30px rgba(227,174,255,.4);
-      transition: opacity .5s;
-    }
-    .celebration.active {
-      animation: celebrationPulse 1.5s ease-in-out infinite;
-    }
-
-    /* Fun facts */
-    .fun-facts {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-top: 36px;
-      animation: fadeInUp .8s ease-out .5s both;
-    }
-    .fact-card {
-      padding: 20px 18px;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 16px;
-      background: rgba(255,255,255,.03);
-      backdrop-filter: blur(10px);
-      transition: transform .3s, border-color .3s, background .3s;
-    }
-    .fact-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(167,139,250,.25);
-      background: rgba(255,255,255,.05);
-    }
-    .fact-icon { font-size: 24px; margin-bottom: 10px; }
-    .fact-value { font-size: 20px; font-weight: 800; color: #e8d8ff; margin-bottom: 5px; font-variant-numeric: tabular-nums; }
-    .fact-label { font-size: 10px; color: #8a7ea0; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 20px 0 28px;
-      border-top: 1px solid rgba(255,255,255,.07);
-      color: #756b86;
-      font-size: 10px;
-      letter-spacing: .07em;
-    }
-    footer strong { color: #a99abf; font-weight: 700; }
-
-    /* Toast notification */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      padding: 14px 28px;
-      border-radius: 14px;
-      background: rgba(24, 17, 42, .95);
-      border: 1px solid rgba(167,139,250,.3);
-      color: #e8d8ff;
-      font-size: 14px;
-      font-weight: 600;
-      box-shadow: 0 10px 40px rgba(0,0,0,.4), 0 0 30px rgba(139,92,246,.15);
-      backdrop-filter: blur(20px);
-      z-index: 200;
-      opacity: 0;
-      transition: transform .4s cubic-bezier(.4, 0, .2, 1), opacity .4s;
-      pointer-events: none;
-    }
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* === ANIMATIONS === */
-    @keyframes shimmer { from { opacity: .25; } to { opacity: .7; } }
-    @keyframes glowPulse { from { opacity: .15; transform: scale(1); } to { opacity: .28; transform: scale(1.1); } }
-    @keyframes markGlow { from { box-shadow: 0 0 30px rgba(165,120,255,.2), inset 0 1px rgba(255,255,255,.18); } to { box-shadow: 0 0 45px rgba(165,120,255,.35), inset 0 1px rgba(255,255,255,.22); } }
-    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .6; transform: scale(.8); } }
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes gradientShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-    @keyframes flipDigit {
-      0% { transform: scaleY(1); opacity: 1; }
-      30% { transform: scaleY(.8); opacity: .7; }
-      60% { transform: scaleY(1.08); opacity: 1; }
-      100% { transform: scaleY(1); opacity: 1; }
-    }
-    @keyframes urgentPulse {
-      0%, 100% { transform: scale(1); text-shadow: 0 0 35px rgba(206,172,255,.25); }
-      50% { transform: scale(1.05); text-shadow: 0 0 50px rgba(255,150,150,.5); }
-    }
-    @keyframes colonPulse {
-      0%, 100% { opacity: .4; }
-      50% { opacity: .8; }
-    }
-    @keyframes cardGlow { from { opacity: .6; } to { opacity: 1; } }
-    @keyframes progressGradient { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-    @keyframes celebrationPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.03); opacity: .85; } }
-
-    /* Responsive */
-    @media (max-width: 620px) {
-      .page { width: min(100% - 24px, 520px); }
-      header { padding: 18px 0; flex-wrap: wrap; }
-      .header-actions { gap: 8px; }
-      .live { padding: 7px 10px; font-size: 9px; }
-      .share-btn { padding: 7px 10px; font-size: 9px; }
-      main { padding: 36px 0 44px; }
-      .intro { margin: 18px auto 28px; font-size: 14px; }
-      .countdown-card { border-radius: 24px; padding: clamp(22px, 5vw, 38px); }
-      .timer { gap: 8px; margin: 26px 0 30px; }
-      .time-unit { padding: 22px 6px 18px; border-radius: 16px; }
-      .time-unit:not(:last-child)::after { font-size: 28px; right: -10px; }
-      .time-label { margin-top: 10px; font-size: 9px; letter-spacing: .1em; }
-      .region-area { flex-direction: column; align-items: stretch; }
-      .region-copy { text-align: center; }
-      .select-wrap { width: 100%; }
-      .local-button { width: 100%; }
-      .fun-facts { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      footer { flex-direction: column; text-align: center; gap: 10px; }
-    }
-
-    @media (max-width: 370px) {
-      .brand-sub { display: none; }
-      .timer { gap: 5px; }
-      .time-value { font-size: 34px; }
-      .time-unit { padding-left: 3px; padding-right: 3px; }
-      .time-unit:not(:last-child)::after { display: none; }
-      .fun-facts { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-      #particles-canvas { display: none; }
-    }
-  </style>
+/* ============ Режим «снег выкл» и адаптив ============ */
+html[data-festive="off"] #snow{display:none}
+html[data-festive="off"] :is(.g-bulb,.g-item){animation:none!important}
+@media(max-width:760px){
+  .profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .generator-panel{padding:18px 14px}
+  .status-grid{grid-template-columns:1fr}
+  .nav{order:3;flex-basis:100%}
+  .garland{height:110px}
+  .g-item:nth-child(even){display:none}
+  .g-item svg{width:calc(var(--w,32px)*.75)}
+  .g-string{height:calc(var(--len,28px)*.75)}
+  .g-bulb:nth-child(even){display:none}
+  .stamp{position:static;display:inline-block;margin-bottom:8px}
+}
+@media(max-width:480px){.profile-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.field select,.field input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  #snow{display:none}
+  .reveal{opacity:1;transform:none}
+  .result.show .stamp{transform:rotate(-7deg) scale(1);opacity:1}
+}
+</style>
 </head>
 <body>
-  <div class="glow one"></div>
-  <div class="glow two"></div>
-  <div class="glow three"></div>
-  <canvas id="particles-canvas" aria-hidden="true"></canvas>
-  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+<noscript><div class="vpn-alert"><div class="wrap vpn-alert-inner"><div class="vpn-alert-copy"><strong>Для работы генератора необходим JavaScript</strong></div></div></div></noscript>
 
-  <div class="page">
-    <header>
-      <a class="brand" href="#" aria-label="NOVA NEW YEAR">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>
-          <span class="brand-name">NOVA</span>
-          <span class="brand-sub">NEW YEAR EXPERIENCE</span>
-        </span>
-      </a>
-      <div class="header-actions">
-        <button class="share-btn" id="share-btn" type="button" aria-label="Поделиться">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-          Поделиться
-        </button>
-        <div class="live"><span class="live-dot"></span> Live</div>
-      </div>
-    </header>
+<!-- Общие градиенты для шаров и носков -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="bRed" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ff9fb1"/><stop offset="45%" stop-color="#ff4d6d"/><stop offset="100%" stop-color="#7e0e2c"/></radialGradient>
+<radialGradient id="bGold" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffeaa8"/><stop offset="45%" stop-color="#ffc94d"/><stop offset="100%" stop-color="#7c5200"/></radialGradient>
+<radialGradient id="bGreen" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#a5f5d3"/><stop offset="45%" stop-color="#3ddc97"/><stop offset="100%" stop-color="#0a5c3d"/></radialGradient>
+<radialGradient id="bIce" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ddf4ff"/><stop offset="45%" stop-color="#7dd8ff"/><stop offset="100%" stop-color="#124e73"/></radialGradient>
+<radialGradient id="bPink" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffd9e6"/><stop offset="45%" stop-color="#ff8fb3"/><stop offset="100%" stop-color="#8a2547"/></radialGradient>
+<radialGradient id="bSilver" cx="35%" cy="30%" r="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#c9d4e2"/><stop offset="100%" stop-color="#4a5568"/></radialGradient>
+<linearGradient id="capGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="100%" stop-color="#d9a12e"/></linearGradient>
+<linearGradient id="sockRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff5d7a"/><stop offset="100%" stop-color="#c9184a"/></linearGradient>
+<linearGradient id="sockGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4be3a4"/><stop offset="100%" stop-color="#137a52"/></linearGradient>
+<linearGradient id="cuff" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#d9e2ec"/></linearGradient>
+</defs>
+</svg>
 
-    <main>
-      <section class="content" aria-labelledby="main-title">
-        <div class="eyebrow">Новый год начинается здесь</div>
-        <h1 id="main-title">Время ждать <span>чудо.</span></h1>
-        <p class="intro">Выбери город или регион — и смотри, сколько времени осталось до полуночи именно там. Магия начинается с отсчёта.</p>
+<div class="vpn-alert" role="alert">
+<div class="hazard" aria-hidden="true"></div>
+<div class="wrap vpn-alert-inner">
+<span class="vpn-alert-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9.5v4.5M12 17.2h.01"/></svg></span>
+<div class="vpn-alert-copy">
+<strong>Внимание: включи VPN перед генерацией</strong>
+<span>Без VPN сеть может блокировать сервис регистрации WARP. Сначала подключи VPN → потом создавай конфиг.</span>
+</div>
+<span class="vpn-alert-badge" aria-hidden="true">VPN REQUIRED</span>
+</div>
+<div class="hazard" aria-hidden="true"></div>
+</div>
 
-        <div class="countdown-card">
-          <div class="card-label" id="countdown-title">⏱ ДО НОВОГО ГОДА ОСТАЛОСЬ</div>
+<header class="topbar">
+<div class="wrap topbar-inner">
+<a class="brand" href="#" aria-label="NOVA WARP — на главную">
+<span class="brandmark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.2c0 4.3-2.9 7.2-7 8.8-4.1-1.6-7-4.5-7-8.8V6l7-3z"/></svg></span>
+<span class="brand-copy"><strong>NOVA WARP</strong><small>CONFIG STUDIO</small></span>
+</a>
+<nav class="nav" aria-label="Основная навигация"><a class="active" href="#gen">Генератор</a><a href="#settings">Настройки</a><a href="#faq">FAQ</a><button type="button" id="historyOpen" class="history-trigger" aria-label="Открыть архив">История <span id="historyCount">0</span></button></nav>
+<div class="header-right">
+<button type="button" id="festiveToggle" class="festive-toggle" aria-pressed="true" title="Снег и праздничные анимации">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M4 6l16 12M20 6L4 18"/></svg>
+<span id="festiveLabel">Снег</span>
+</button>
+<a class="github-link" href="https://github.com/novavpnfree/NOVA-WARP-GENERATOR" target="_blank" rel="noopener" aria-label="GitHub">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.44-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.98 0 4.27-2.61 5.21-5.1 5.49.4.34.75 1.02.75 2.05v3.05c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+</a>
+</div>
+</div>
+</header>
 
-          <div class="progress-section">
-            <div class="progress-label">
-              <span>Прогресс года</span>
-              <strong id="progress-percent">0%</strong>
-            </div>
-            <div class="progress-bar">
-              <div class="progress-fill" id="progress-fill" style="transform: scaleX(0)"></div>
-            </div>
-          </div>
+<div class="garland" id="garland">
+<svg class="garland-wire" viewBox="0 0 1600 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10 Q 800 42 1600 10"/></svg>
+<div id="garlandItems"></div>
+</div>
 
-          <div class="timer" role="timer" aria-live="polite" aria-atomic="true" aria-label="Обратный отсчёт до Нового года">
-            <div class="time-unit">
-              <span class="time-value" id="days">00</span>
-              <span class="time-label">Дней</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="hours">00</span>
-              <span class="time-label">Часов</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="minutes">00</span>
-              <span class="time-label">Минут</span>
-            </div>
-            <div class="time-unit">
-              <span class="time-value" id="seconds">00</span>
-              <span class="time-label">Секунд</span>
-            </div>
-          </div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
-          <div class="region-area">
-            <div class="region-copy">
-              <span class="region-title">Твой регион</span>
-              <span class="region-hint">Выбери часовой пояс для отсчёта</span>
-            </div>
-            <div class="select-wrap">
-              <select id="region" aria-label="Выберите регион">
-                <option value="auto">🌍 Автоматически · мой регион</option>
-                <optgroup label="🇷🇺 Россия">
-                  <option value="Europe/Kaliningrad">Калининград (UTC+2)</option>
-                  <option value="Europe/Moscow">Москва · Санкт-Петербург (UTC+3)</option>
-                  <option value="Europe/Samara">Самара (UTC+4)</option>
-                  <option value="Asia/Yekaterinburg">Екатеринбург (UTC+5)</option>
-                  <option value="Asia/Omsk">Омск (UTC+6)</option>
-                  <option value="Asia/Novosibirsk">Новосибирск (UTC+7)</option>
-                  <option value="Asia/Krasnoyarsk">Красноярск (UTC+7)</option>
-                  <option value="Asia/Irkutsk">Иркутск (UTC+8)</option>
-                  <option value="Asia/Yakutsk">Якутск (UTC+9)</option>
-                  <option value="Asia/Vladivostok">Владивосток (UTC+10)</option>
-                  <option value="Asia/Magadan">Магадан (UTC+11)</option>
-                  <option value="Asia/Kamchatka">Камчатка (UTC+12)</option>
-                </optgroup>
-                <optgroup label="🇪🇺 Европа">
-                  <option value="Europe/London">Лондон</option>
-                  <option value="Europe/Berlin">Берлин · Париж</option>
-                  <option value="Europe/Helsinki">Хельсинки</option>
-                  <option value="Europe/Istanbul">Стамбул</option>
-                </optgroup>
-                <optgroup label="🌏 Азия">
-                  <option value="Asia/Dubai">Дубай</option>
-                  <option value="Asia/Kolkata">Нью-Дели</option>
-                  <option value="Asia/Bangkok">Бангкок</option>
-                  <option value="Asia/Singapore">Сингапур</option>
-                  <option value="Asia/Tokyo">Токио</option>
-                  <option value="Asia/Seoul">Сеул</option>
-                  <option value="Asia/Shanghai">Пекин · Шанхай</option>
-                </optgroup>
-                <optgroup label="🌎 Америка">
-                  <option value="America/New_York">Нью-Йорк</option>
-                  <option value="America/Toronto">Торонто</option>
-                  <option value="America/Chicago">Чикаго</option>
-                  <option value="America/Los_Angeles">Лос-Анджелес</option>
-                  <option value="America/Sao_Paulo">Сан-Паулу</option>
-                </optgroup>
-                <optgroup label="🌊 Океания">
-                  <option value="Australia/Sydney">Сидней</option>
-                  <option value="Pacific/Auckland">Окленд</option>
-                </optgroup>
-                <optgroup label="🌐 Другие">
-                  <option value="UTC">UTC · всемирное время</option>
-                </optgroup>
-              </select>
-              <span class="select-arrow" aria-hidden="true">⌄</span>
-            </div>
-            <button class="local-button" id="use-local" type="button">📍 Мой регион</button>
-          </div>
+<div class="wrap">
+<section class="hero">
+<h1>NOVA WARP</h1>
+<p>Конфигурация Cloudflare WARP за три шага: профиль → параметры → файл .conf. Приватный ключ создаётся в браузере и не отправляется на сервер.</p>
+<div class="countdown-chip" id="countdownChip">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M4 13h16M12 9v11M12 9c-2.5 0-4.5-1.2-4.5-3S9 3.4 12 9c3-5.6 4.5-4.8 4.5-3S14.5 9 12 9z"/></svg>
+<span id="countdown" aria-live="off">Считаем дни…</span>
+</div>
 
-          <div class="region-time">
-            <span id="region-name">Местное время</span>
-            <span class="separator"></span>
-            <strong id="region-clock">--:--:--</strong>
-            <span class="separator"></span>
-            <span id="region-offset">UTC±00:00</span>
-          </div>
-          <div class="target" id="target-date">Цель: 1 января · 00:00</div>
-          <div class="celebration" id="celebration" role="status" aria-live="polite"></div>
-        </div>
+<aside class="status-card" aria-label="Состояние системы">
+<div class="status-head"><strong>Состояние системы</strong><span class="status-all" id="systemOverall">Проверка</span></div>
+<div class="status-grid">
+<div class="status-row" tabindex="0" role="note" title="Генерация ключей происходит в браузере через WebCrypto. Приватный ключ не отправляется на сервер."><span class="status-label">Генерация ключей</span><span class="status-value" id="stKey">Проверяю…</span></div>
+<div class="status-row" tabindex="0" role="note" title="Проверяется HTTPS health endpoint NOVA Worker и соответствие версии API. Проверка не сканирует UDP-порты."><span class="status-label">Сервис генератора</span><span class="status-value" id="stApi">Проверяю…</span></div>
+<div class="status-row" tabindex="0" role="note" title="Worker получает публичный ключ, тип устройства, выбранный порт и флаг принятия условий. Приватный ключ остаётся в браузере."><span class="status-label">Регистрация WARP</span><span class="status-value">При создании</span></div>
+<div class="status-row" tabindex="0" role="note" title="Двенадцать вариантов конфига с разными портами, MTU и Keepalive."><span class="status-label">Запасные конфиги в .zip</span><span class="status-value">12 шт.</span></div>
+</div>
+<div class="status-bottom"><span id="statusChecked">Проверка при открытии</span><button type="button" id="refreshStatus">Обновить</button></div>
+</aside>
+</section>
 
-        <div class="fun-facts" id="fun-facts">
-          <div class="fact-card">
-            <div class="fact-icon">🎄</div>
-            <div class="fact-value" id="fact-weeks">—</div>
-            <div class="fact-label">Недель до НГ</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">⏰</div>
-            <div class="fact-value" id="fact-hours">—</div>
-            <div class="fact-label">Часов осталось</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">💫</div>
-            <div class="fact-value" id="fact-seconds">—</div>
-            <div class="fact-label">Секунд до чуда</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-icon">🌍</div>
-            <div class="fact-value" id="fact-first">—</div>
-            <div class="fact-label">Первый встретит НГ</div>
-          </div>
-        </div>
-      </section>
-    </main>
+<main>
+<section class="generator-panel" id="gen">
+<div class="section-head"><div class="step-title"><span class="step-number">[01]</span><div><h2>Выбери профиль</h2><p>Выбери формат, который поддерживает твой клиент.</p></div></div><div class="head-actions"><a class="help-link" href="#faq">Как выбрать?</a><button class="help-link" type="button" id="compareProfiles">Сравнить профили</button></div></div>
+<div class="profile-grid">
+<button class="profile-card" type="button" data-proto="1.0" style="--c:#c9d4e2" title="AWG 1.0: базовый legacy-профиль.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bSilver)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><path d="M20 20l6 2.5v4c0 3.4-2.4 5.6-6 6.8-3.6-1.2-6-3.4-6-6.8v-4L20 20z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></i><span class="profile-text"><span class="profile-title">AWG 1.0</span><span class="profile-tag">Классика</span></span></span>
+<span class="profile-desc">Для старых сборок AmneziaWG.</span>
+</button>
+<button class="profile-card" type="button" data-proto="1.5" style="--c:#7dd8ff" title="Legacy 1.5: переходный формат.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bIce)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><g fill="#fff"><circle cx="14" cy="28" r="1.6"/><circle cx="20" cy="28" r="1.6"/><circle cx="26" cy="28" r="1.6"/></g></svg></i><span class="profile-text"><span class="profile-title">Legacy 1.5</span><span class="profile-tag">Legacy</span></span></span>
+<span class="profile-desc">Переходный формат, зависит от версии клиента.</span>
+</button>
+<button class="profile-card" type="button" data-proto="2.0" style="--c:#3ddc97" title="AWG 2.0: выбирай только при подтверждённой поддержке.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bGreen)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><path d="M15 28l3.5 3.5 6.5-7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span class="profile-text"><span class="profile-title">AWG 2.0</span><span class="profile-tag">Универсальный</span></span></span>
+<span class="profile-desc">Для клиентов с поддержкой AWG 2.0.</span>
+</button>
+<button class="profile-card" type="button" data-proto="3.0" style="--c:#ff4d6d" title="AWG 3.0: выбирай только при подтверждённой поддержке.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bRed)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><path d="M20 21.5l1.9 3.7 4.1.6-3 2.9.8 4-3.8-2.1-3.8 2.1.8-4-3-2.9 4.1-.6z" fill="#fff"/></svg></i><span class="profile-text"><span class="profile-title">AWG 3.0</span><span class="profile-tag">Новое поколение</span></span></span>
+<span class="profile-desc">Для клиентов с поддержкой AWG 3.0.</span>
+</button>
+<button class="profile-card" type="button" data-proto="3.1" style="--c:#ff8fb3" title="AWG 3.1: нужен клиент с поддержкой AWG 3.1.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bPink)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><rect x="15.5" y="26.5" width="9" height="7" rx="1.6" fill="none" stroke="#fff" stroke-width="1.7"/><path d="M17.8 26.5v-2a2.2 2.2 0 0 1 4.4 0v2" fill="none" stroke="#fff" stroke-width="1.7"/></svg></i><span class="profile-text"><span class="profile-title">AWG 3.1</span><span class="profile-tag">Новейший</span></span></span>
+<span class="profile-desc">Самая новая версия, нужен клиент с AWG 3.1.</span>
+</button>
+<button class="profile-card" type="button" data-proto="wg" style="--c:#ffc94d" title="WireGuard: стандартный профиль для официального клиента.">
+<i class="radio" aria-hidden="true"></i>
+<span class="profile-name"><i class="profile-icon" aria-hidden="true"><svg viewBox="0 0 40 48"><circle cx="20" cy="3" r="2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="5" width="8" height="5.5" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="28" r="17" fill="url(#bGold)"/><ellipse cx="13.5" cy="22" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-22 13.5 22)"/><path d="M12 34v-3.5a8 8 0 0 1 16 0V34M16.5 34v-3a3.5 3.5 0 0 1 7 0v3M10.5 34h19" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></i><span class="profile-text"><span class="profile-title">WireGuard</span><span class="profile-tag">Стандарт</span></span></span>
+<span class="profile-desc">Для официального WireGuard и роутеров, без полей AWG.</span>
+</button>
+</div>
+<select hidden id="proto"><option value="3.1">AWG 3.1</option><option value="3.0">AWG 3.0</option><option value="2.0">AWG 2.0</option><option value="1.5">AWG 1.5</option><option value="1.0">AWG 1.0</option><option value="wg">Обычный WireGuard</option></select>
+<div class="profile-dynamic-badge" id="profileDynamicBadge" aria-live="polite">Рекомендуемый формат для выбранного устройства</div>
+<p class="profile-note">AWG-профили 1.0–3.1 и настройки Jc/I1 остаются доступны. Для совместимости с сервером Cloudflare WARP генератор сохраняет стандартные значения заголовков H1–H4 и отключённые префиксы S1–S4: эти параметры должны совпадать с сервером. Клиентские параметры Jc и I1 можно использовать отдельно.</p>
+<p class="profile-recommendation" id="profileRecommendation">Не уверен в выборе? Для актуальных клиентов выбирай профиль, который поддерживает установленная версия; для стандартного клиента — WireGuard.</p>
 
-    <footer>
-      <span><strong>NOVA NEW YEAR</strong> · Встречай праздник в своём часовом поясе ✦</span>
-      <span>Точное время зависит от часов устройства</span>
-    </footer>
-  </div>
+<div class="section-head" id="settings" style="margin-top:22px"><div class="step-title"><span class="step-number">[02]</span><div><h2>Параметры подключения</h2><p>Сводка текущих параметров и настройки при необходимости.</p></div></div></div>
+<div class="settings-summary" id="settingsSummary">
+<div class="summary-item"><span class="summary-top">Маршруты</span><b class="summary-value" id="summaryRoutes">Полный туннель</b></div>
+<div class="summary-item"><span class="summary-top">DNS</span><b class="summary-value" id="summaryDns">Cloudflare</b></div>
+<div class="summary-item"><span class="summary-top">Endpoint</span><b class="summary-value" id="summaryEndpoint">Авто</b></div>
+<div class="summary-item"><span class="summary-top">WARP порт</span><b class="summary-value" id="summaryPort">2408</b></div>
+<div class="summary-item"><span class="summary-top">IPv6</span><b class="summary-value" id="summaryIpv6">Выключен</b></div>
+<div class="summary-item"><span class="summary-top">Устройство</span><b class="summary-value" id="summaryDevice">Android</b></div>
+<div class="summary-item"><span class="summary-top">Профиль</span><b class="summary-value" id="summaryProfile">AWG 3.1</b></div>
+<div class="summary-item"><span class="summary-top">MTU</span><b class="summary-value" id="summaryMtu">1280</b></div>
+<div class="summary-item"><span class="summary-top">Keepalive</span><b class="summary-value" id="summaryKeepalive">25 сек</b></div>
+<div class="summary-item"><span class="summary-top">Пакеты</span><b class="summary-value" id="summaryJunk">10 · 40–70</b></div>
+<div class="summary-item"><span class="summary-top">I1</span><b class="summary-value" id="summaryI1">QUIC</b></div>
+</div>
 
-  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+<section class="quick-presets" aria-label="Быстрые пресеты">
+<div class="quick-presets-head"><div><h3>Быстрые пресеты</h3><p>Применяют набор параметров одним кликом. Ключ и регистрация WARP не меняются.</p></div><span class="preset-dirty" id="presetDirty" hidden>Изменено вручную</span></div>
+<div class="quick-presets-track">
+<button class="quick-preset active" type="button" data-quick-preset="balanced"><strong>Баланс / Рекомендуемый</strong><small>AWG 3.1 · MTU по устройству · IPv4</small></button>
+<button class="quick-preset" type="button" data-quick-preset="gaming"><strong>Игры / Низкий пинг</strong><small>Keepalive 15 · MTU 1380</small></button>
+<button class="quick-preset" type="button" data-quick-preset="mobile"><strong>Мобильный / Экономия батареи</strong><small>Keepalive 40 · MTU 1280</small></button>
+<button class="quick-preset" type="button" data-quick-preset="home"><strong>Домашняя сеть / Весь трафик</strong><small>LAN bypass · приватные подсети</small></button>
+<button class="quick-preset experimental" type="button" data-quick-preset="awg"><strong>AWG / Совместимость</strong><small>Клиент должен поддерживать AWG 3.1</small></button>
+<button class="quick-preset" type="button" data-quick-preset="ai-geohide"><strong>ИИ / GeoHide DNS</strong><small>AWG 3.1 · ChatGPT · Claude · Gemini · Grok*</small></button>
+</div>
+<div class="preset-actions"><span class="preset-toast" id="presetToast" aria-live="polite">Баланс выбран по умолчанию.</span><button class="btn" type="button" id="resetQuickPreset" hidden>Сбросить к пресету</button></div>
+<p class="tip" id="quickPresetNote" aria-live="polite">* GeoHide меняет DNS-резолвер, но не IP-адрес и не гарантирует доступ к сервисам с региональными ограничениями.</p>
+</section>
 
-  <script>
-    (function () {
-      "use strict";
+<details class="settings-details" id="settingsDetails" open>
+<summary>Изменить параметры</summary><div class="settings-inner"><div class="grid">
+<div class="field"><label for="deviceType">Устройство</label><select id="deviceType"><option value="Android" selected>Android</option><option value="Windows">Windows</option><option value="Linux">Linux</option><option value="macOS">macOS</option><option value="iOS">iPhone / iPad</option></select></div>
+<div class="field"><label for="net">Тип сети</label><select id="net"><option value="wifi">Wi-Fi / кабель</option><option value="mobile">Мобильная сеть</option></select></div>
+<div class="field"><label for="endpointPort">Порт WARP</label><select id="endpointPort"><option value="2408" selected>2408 · стандартный</option><option value="500">500</option><option value="1701">1701</option><option value="4500">4500</option><option value="854">854</option></select></div>
+<div class="field"><label for="endpointHost">Endpoint</label><select id="endpointHost" disabled title="Используется endpoint, назначенный Cloudflare при регистрации"><option value="" selected>Автоматически · Cloudflare</option></select><button class="btn endpoint-check-btn" type="button" id="checkEndpoint">Проверить API и задержку</button><span id="endpointCheckResult" aria-live="polite"></span><p class="tip">Браузер не может открыть произвольный UDP-сокет: здесь измеряется только HTTPS-отклик API.</p></div>
+<div class="field"><label for="dnsPreset">DNS preset</label><select id="dnsPreset">
+<option value="77.88.8.8, 77.88.8.1">Яндекс DNS</option><option value="1.1.1.1, 1.0.0.1" selected>Cloudflare · IPv4</option><option value="1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001">Cloudflare · IPv4 + IPv6</option><option value="8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844">Google Public DNS</option><option value="9.9.9.10, 149.112.112.10, 2620:fe::10, 2620:fe::fe:10">Quad9</option><option value="94.140.14.14, 94.140.15.15, 2a10:50c0::ad1:ff, 2a10:50c0::ad2:ff">AdGuard</option><option value="193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241">GeoHide</option><option value="83.220.169.155, 212.109.195.93">Comss</option>
+</select></div>
+<div class="field"><label for="dns">Свои DNS</label><input id="dns" type="text" value="1.1.1.1, 1.0.0.1" spellcheck="false" autocomplete="off" placeholder="77.88.8.8, 77.88.8.1"></div>
+<div class="field"><label for="routes">Маршруты</label><select id="routes"><option value="0.0.0.0/0" selected>Весь трафик · IPv4</option><option value="0.0.0.0/0, ::/0">Весь трафик · IPv4 + IPv6</option><option value="lan-bypass">Исключить локальную сеть</option><option value="::/0">Только IPv6</option></select></div>
+<div class="field route-custom-field"><label for="routesCustom">Свои подсети (AllowedIPs)</label><input id="routesCustom" type="text" spellcheck="false" autocomplete="off" placeholder="0.0.0.0/0, 10.10.0.0/16"><p class="tip">CIDR, разделяй подсети запятыми.</p></div>
+<div class="field route-lan-field"><label class="check-row" for="lanBypass"><input type="checkbox" id="lanBypass"><span>Не пускать локальный трафик через туннель (LAN bypass)</span></label><p class="tip">Исключает приватные подсети, чтобы роутер, принтер и NAS оставались доступны.</p></div>
+<div class="field android-app-bypass" id="androidAppBypassField">
+<label>Российские приложения без VPN · Android</label>
+<p class="tip">Выбери приложения, установленные на телефоне. Они будут идти через обычное подключение, остальные — через VPN.</p>
+<div class="excluded-app-grid">
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="com.vkontakte.android"><span>VK</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="com.yandex.browser"><span>Яндекс Браузер</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.yandex.searchplugin"><span>Яндекс</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.yandex.yandexmaps"><span>Яндекс Карты</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.yandex.taxi"><span>Яндекс Go</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.sberbankmobile"><span>СберБанк</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.vtb24.mobilebanking.android"><span>ВТБ</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.alfabank.mobile.android"><span>Альфа-Банк</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.ozon.app.android"><span>Ozon</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="com.wildberries.ru"><span>Wildberries</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="com.avito.android"><span>Авито</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.rostel"><span>Госуслуги</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.rutube.app"><span>RUTUBE</span></label>
+<label class="excluded-app-option"><input type="checkbox" data-excluded-app="ru.dublgis.dgismobile"><span>2ГИС</span></label>
+</div>
+<label for="customExcludedApps">Другие приложения · Android package name</label>
+<input id="customExcludedApps" type="text" spellcheck="false" autocomplete="off" placeholder="ru.example.app, com.example.client">
+<div class="actions"><button class="btn" type="button" id="applyExcludedApps">Добавить выбранные приложения в конфиг</button><button class="btn" type="button" id="clearExcludedApps">Очистить список</button></div>
+<p class="tip" id="excludedAppsStatus" aria-live="polite">Исключения не выбраны. Конфигурация пока не изменена.</p>
+<p class="tip">В файл добавляется ExcludedApplications в [Interface]. Работает только в Android-клиентах.</p>
+</div>
+<div class="field route-warning" id="ipv6Warning" hidden><p class="tip">IPv6 может конфликтовать с частью провайдеров. Если соединение не устанавливается — отключи IPv6.</p></div>
+<div class="field"><label for="mtu">MTU</label><select id="mtu"><option value="1280" selected>1280 · мобильная сеть</option><option value="1412">1412 · PPPoE</option><option value="1420">1420 · Ethernet / Wi-Fi</option><option value="1320">1320 · запасной</option><option value="1380">1380 · игровой</option></select></div>
+<div class="field"><label for="keepalive">Keepalive</label><select id="keepalive"><option value="25" selected>25 секунд</option><option value="15">15 секунд</option><option value="30">30 секунд</option><option value="40">40 секунд</option><option value="45">45 секунд</option><option value="0">Выключен</option></select></div>
+<div class="field"><label for="junk">Мусорные пакеты · Jc / Jmin / Jmax</label><select id="junk"><option value="0,0,0" selected>Выключены · чистое рукопожатие</option><option value="10,40,70">10 пакетов · 40–70 байт</option><option value="120,23,911">120 пакетов · 23–911 байт</option></select><p class="tip">Jc — количество пакетов; Jmin/Jmax — диапазон их размера.</p></div>
+<div class="field"><label for="i1Type">Тип I1</label><select id="i1Type"><option value="quic">QUIC</option><option value="dns">DNS</option><option value="">Без I1</option></select></div>
+<div class="field"><label for="i1Custom">Свой I1</label><input id="i1Custom" type="text" spellcheck="false" autocomplete="off" placeholder="&lt;b 0x...&gt;"><p class="tip">Используй только если знаешь формат I1 своего клиента; иначе оставь QUIC/авто.</p></div>
+</div>
+<p class="tip">Для первого теста оставь Jc выключенным и I1 = «Без I1». AWG остаётся доступен: Jc и I1 можно включить вручную. Значения H1–H4 и S1–S4 оставлены в режиме совместимости с обычным WireGuard — Cloudflare не использует AWG-серверные заголовки.</p>
+<div class="actions"><button class="btn" type="button" id="useRecommended">Вернуть настройки устройства</button></div></div>
+</details>
+<p class="preset-info" id="presetInfo"></p>
 
-      // === DOM Elements ===
-      var select = document.getElementById("region");
-      var els = {
-        days: document.getElementById("days"),
-        hours: document.getElementById("hours"),
-        minutes: document.getElementById("minutes"),
-        seconds: document.getElementById("seconds"),
-        regionName: document.getElementById("region-name"),
-        regionClock: document.getElementById("region-clock"),
-        regionOffset: document.getElementById("region-offset"),
-        targetDate: document.getElementById("target-date"),
-        celebration: document.getElementById("celebration"),
-        countdownTitle: document.getElementById("countdown-title"),
-        progressPercent: document.getElementById("progress-percent"),
-        progressFill: document.getElementById("progress-fill"),
-        factWeeks: document.getElementById("fact-weeks"),
-        factHours: document.getElementById("fact-hours"),
-        factSeconds: document.getElementById("fact-seconds"),
-        factFirst: document.getElementById("fact-first"),
-        toast: document.getElementById("toast"),
-        shareBtn: document.getElementById("share-btn"),
-        confettiCanvas: document.getElementById("confetti-canvas"),
-        particlesCanvas: document.getElementById("particles-canvas")
-      };
+<div class="generate-step">
+<div class="step-title"><span class="step-number">[03]</span><div><h2>Создать конфигурацию</h2><p>Ключ создаётся в браузере; Worker получает только публичный ключ.</p></div></div>
+<p class="gen-warn">Проверь: VPN включён? Без него регистрация может не пройти.</p>
+<label class="terms-label"><input type="checkbox" id="terms"> <span>Принимаю <a href="https://www.cloudflare.com/terms/" target="_blank" rel="noopener">условия Cloudflare</a>.</span></label>
+<details class="inline-privacy"><summary>Что отправляется в Cloudflare?</summary><p>Worker получает публичный ключ, тип устройства, выбранный порт и подтверждение условий. Приватный ключ создаётся и остаётся в этом браузере.</p></details>
+<button class="primary" type="button" id="generate"><span id="generateLabel">Создать конфиг</span></button>
+<section class="generation-progress" id="generationProgress" aria-label="Процесс создания конфигурации" aria-live="polite" hidden>
+<div class="generation-progress-head">
+<div class="generation-progress-copy"><h3 id="generationTitle">Готовим систему</h3><p id="generationDetail">Проверяем выбранные параметры и подготавливаем безопасное создание ключей.</p></div>
+<div class="generation-progress-counter" id="generationCounter">01 <span>/ 05</span></div>
+</div>
+<div class="generation-progress-track" role="progressbar" aria-label="Ход генерации" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="generationProgressBar"><i id="generationProgressFill"></i></div>
+<ol class="generation-steps" id="generationSteps">
+<li class="generation-step" data-generation-step="0"><span class="generation-step-mark">01</span><span class="generation-step-copy"><b>Подготовка системы</b><small>Настройки и параметры устройства</small></span><span class="generation-step-state"></span></li>
+<li class="generation-step" data-generation-step="1"><span class="generation-step-mark">02</span><span class="generation-step-copy"><b>Создание ключей</b><small>Локально в этом браузере</small></span><span class="generation-step-state"></span></li>
+<li class="generation-step" data-generation-step="2"><span class="generation-step-mark">03</span><span class="generation-step-copy"><b>Регистрация WARP</b><small>Передаём только публичный ключ</small></span><span class="generation-step-state"></span></li>
+<li class="generation-step" data-generation-step="3"><span class="generation-step-mark">04</span><span class="generation-step-copy"><b>Сборка конфигурации</b><small>Формируем файл .conf на устройстве</small></span><span class="generation-step-state"></span></li>
+<li class="generation-step" data-generation-step="4"><span class="generation-step-mark">05</span><span class="generation-step-copy"><b>Готово</b><small>Проверяем результат и готовим скачивание</small></span><span class="generation-step-state"></span></li>
+</ol>
+<div class="generation-progress-foot"><span id="generationFootnote">Процесс выполняется в этой вкладке. Не закрывай страницу.</span><span id="generationPercent">0%</span></div>
+</section>
+<div class="msg" id="message" role="status" aria-live="polite"></div>
+<details class="warp-output" id="warpOutput" hidden><summary>Технический вывод · WARP API</summary><div class="warp-output-head"><span id="warpOutputStatus">Ожидание</span><button class="btn" type="button" id="copyWarpOutput">Копировать вывод</button></div><pre id="warpOutputText" aria-live="polite">Здесь появится результат регистрации.</pre><p class="tip">Вывод не содержит приватный ключ.</p></details>
+<section class="result" id="result"><span class="stamp" aria-hidden="true">✓ SECURE</span><h3>Конфигурация готова</h3><p class="tip" id="resultMeta"></p>
+<div class="security-notice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><div><strong>Защита приватного ключа</strong><p>Приватный ключ создан локально в твоём браузере и не отправлялся на сервер. Файл содержит секретные данные — передавай его только на свои устройства.</p></div></div>
+<div class="import-box"><div class="import-tabs" role="tablist" aria-label="Инструкции по импорту"><button type="button" class="import-tab active" data-import-tab="awg">AmneziaWG</button><button type="button" class="import-tab" data-import-tab="wg">WireGuard</button><button type="button" class="import-tab" data-import-tab="amnezia">AmneziaVPN</button><button type="button" class="import-tab" data-import-tab="router">OpenWrt / роутер</button></div><p id="importInstruction" class="import-instruction" aria-live="polite">Открой AmneziaWG → Добавить туннель из файла → выбери скачанный .conf.</p></div>
+<button class="primary" type="button" id="download">Скачать .conf</button>
+<div class="actions"><button class="btn" type="button" id="zipBtn">12 запасных вариантов (.zip)</button><button class="btn" type="button" id="copy">Копировать текст конфига</button><button class="btn" type="button" id="saveArchiveNow">Сохранить параметры в архив</button><button class="btn" type="button" id="rebuildSameKey">Собрать заново без смены ключа</button><button class="btn" type="button" id="shareSettings">Поделиться настройками без ключа</button><button class="btn" type="button" id="toggleKeyVisibility">Показать приватный ключ</button></div>
+<pre class="conf-highlight" id="confHighlight" aria-label="Подсвеченный предпросмотр"></pre>
+<p class="tip" id="keyPreviewNote">Приватный ключ скрыт в предпросмотре.</p>
+<div class="actions"><button class="btn" type="button" id="connectedYes">Работает</button><button class="btn" type="button" id="connectedNo">Не работает</button></div>
+<div class="connect-feedback" id="connectFeedback" aria-live="polite"></div></section>
+</div>
+</section>
 
-      // === State ===
-      var prevValues = { days: "", hours: "", minutes: "", seconds: "" };
-      var isCelebrating = false;
-      var confettiParticles = [];
+<section class="generator-panel" id="history"><div class="section-head"><div class="step-title"><div><h2>История</h2><p>Последние созданные настройки на этом устройстве.</p></div></div></div><div class="history-list" id="historyList"></div><div class="actions"><button class="btn" type="button" id="clearHistory">Очистить историю</button></div></section>
 
-      // === Restore saved region ===
-      var savedRegion = null;
-      try { savedRegion = localStorage.getItem("nova-new-year-region"); } catch (e) {}
-      if (savedRegion && (savedRegion === "auto" || Array.prototype.some.call(select.options, function (o) { return o.value === savedRegion; }))) {
-        select.value = savedRegion;
-      }
+<section class="generator-panel" id="faq"><div class="section-head"><div class="step-title"><div><h2>FAQ</h2><p>Ответы на частые вопросы.</p></div></div></div>
+<details class="faq-item"><summary>Почему нужно включать VPN перед генерацией?</summary><p>В некоторых сетях адрес сервиса регистрации (workers.dev) блокируется. С включённым VPN запрос проходит. Если сервис доступен и без VPN — генерация тоже сработает.</p></details>
+<details class="faq-item"><summary>Почему Cloudflare может отклонить регистрацию?</summary><p>HTTP 429 означает временное ограничение частоты запросов. HTTP 400 означает, что Cloudflare не принял параметры запроса. Повторять регистрацию много раз подряд не нужно.</p></details>
+<details class="faq-item"><summary>Почему профиль AWG может не подключиться?</summary><p>Cloudflare WARP выдаёт серверную конфигурацию WireGuard. Дополнительные поля AWG не являются гарантией совместимости с Cloudflare.</p></details>
+<details class="faq-item"><summary>Где хранится приватный ключ?</summary><p>Ключ создаётся локально в браузере. Worker получает только публичный ключ.</p></details>
+<details class="faq-item"><summary>Не подключается? Быстрая диагностика</summary><div class="troubleshooter"><label><input type="checkbox" class="diag-choice" value="Интернет отсутствует: проверить MTU, DNS и маршруты.">Туннель создаётся, но нет интернета</label><label><input type="checkbox" class="diag-choice" value="Соединение зависает: проверить состояние сервиса и сетевой доступ.">Соединение зависает</label><label><input type="checkbox" class="diag-choice" value="Локальная сеть недоступна: проверить LAN bypass и локальные подсети.">Не работают сайты в локальной сети</label><label><input type="checkbox" class="diag-choice" value="Импорт не удался: проверить поддержку профиля в клиенте.">Клиент не импортирует конфиг</label><label><input type="checkbox" class="diag-choice" value="DNS не работает: проверить адреса DNS и разрешение доменов.">DNS не работает</label><div class="actions"><button class="btn" type="button" id="copyDiagnostics">Скопировать диагностику</button></div></div></details>
+</section>
+</main>
 
-      // === Utility functions ===
-      function getZone() {
-        if (select.value !== "auto") return select.value;
-        try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; }
-        catch (e) { return "UTC"; }
-      }
+<div class="nova-modal" id="compareModal" hidden><div class="nova-modal-backdrop" data-close-modal></div><section class="nova-modal-card" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="modal-head"><div><h2 id="compareTitle">Сравнение профилей</h2><p>Совместимость зависит от установленной версии клиента.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Закрыть">×</button></div><div class="comparison-scroll"><table class="comparison-table"><thead><tr><th>Профиль</th><th>Доп. поля</th><th>Совместимые клиенты</th><th>Использование</th></tr></thead><tbody><tr><th>AWG 1.0</th><td>Базовый набор AWG</td><td>Старые сборки AmneziaWG</td><td>Старые установки</td></tr><tr><th>Legacy 1.5</th><td>Наследуемый формат</td><td>Сборки с поддержкой Legacy 1.5</td><td>Старая конфигурация</td></tr><tr><th>AWG 2.0</th><td>S / J / H / I</td><td>AmneziaWG 2.0</td><td>AWG 2.0</td></tr><tr><th>AWG 3.0</th><td>Расширенные поля</td><td>Сборки с поддержкой 3.0</td><td>Новые клиенты</td></tr><tr><th>AWG 3.1</th><td>Расширенные поля и тайминги</td><td>AmneziaWG 3.1</td><td>Клиенты 3.1</td></tr><tr><th>WireGuard</th><td>Без AWG расширений</td><td>Официальные клиенты WireGuard</td><td>Стандартный WG</td></tr></tbody></table></div><p class="modal-note">Cloudflare WARP выдаёт стандартный WireGuard peer. Наличие AWG-полей в файле не означает, что сервер их поддерживает.</p></section></div>
 
-      function getParts(date, zone) {
-        var formatter = new Intl.DateTimeFormat("en-US", {
-          timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit",
-          hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
-        });
-        var result = {};
-        formatter.formatToParts(date).forEach(function (part) {
-          if (part.type !== "literal") result[part.type] = Number(part.value);
-        });
-        return result;
-      }
+<div class="nova-modal" id="archiveModal" hidden><div class="nova-modal-backdrop" data-close-modal></div><section class="nova-modal-card" role="dialog" aria-modal="true" aria-labelledby="archiveTitle"><div class="modal-head"><div><h2 id="archiveTitle">Архив профилей <span id="archiveModalCount">0 / 10</span></h2><p>Архив хранит параметры, а не ключи. Приватные ключи не синхронизируются между устройствами.</p></div><button class="modal-close" type="button" data-close-modal aria-label="Закрыть">×</button></div><div class="archive-tools"><input id="archiveSearch" type="search" placeholder="Поиск по устройству или профилю"><select id="archiveDeviceFilter"><option value="">Все устройства</option><option>Android</option><option>iOS</option><option>Windows</option><option>macOS</option><option>Linux</option></select></div><div class="archive-list" id="archiveList"></div><div class="actions"><button class="btn" type="button" id="exportArchive">Экспортировать JSON</button><button class="btn" type="button" id="importArchive">Импортировать JSON</button><button class="btn" type="button" id="clearArchiveModal">Очистить архив</button></div><p class="modal-note" id="archiveLimitNote">Лимит архива — 10 записей. Файлы конфигураций и приватные ключи не хранятся.</p><input type="file" id="archiveFileInput" accept="application/json,.json" hidden></section></div>
+</div>
 
-      function zonedMidnightToUtc(year, zone) {
-        var wanted = Date.UTC(year, 0, 1, 0, 0, 0);
-        var guess = wanted;
-        for (var i = 0; i < 4; i++) {
-          var parts = getParts(new Date(guess), zone);
-          var represented = Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour, parts.minute, parts.second);
-          guess += wanted - represented;
-        }
-        return guess;
-      }
+<script>
+/* ==================================================================
+   Праздничный слой: гирлянда с шарами и носками, снег, обратный
+   отсчёт, переключатель снега. Никаких хлопушек. На генератор не влияет.
+   ================================================================== */
+(function(){
+"use strict";
+const doc=document,root=doc.documentElement;
+const REDUCED=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOBILE=window.matchMedia("(max-width:760px), (pointer:coarse)").matches;
+const FESTIVE_KEY="nova_festive_2027";
+let festive=root.dataset.festive!=="off";
+const motionOK=()=>festive&&!REDUCED;
 
-      function getOffset(date, zone) {
-        var p = getParts(date, zone);
-        var localAsUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
-        var minutes = Math.round((localAsUtc - date.getTime()) / 60000);
-        var sign = minutes >= 0 ? "+" : "-";
-        var abs = Math.abs(minutes);
-        return "UTC" + sign + String(Math.floor(abs / 60)).padStart(2, "0") + ":" + String(abs % 60).padStart(2, "0");
-      }
+/* ---------- Гирлянда: провод, лампочки, шары и носки ---------- */
+const itemsHost=doc.getElementById("garlandItems");
+const garland=doc.getElementById("garland");
+const wireY=t=>{const u=1-t;return u*u*10+2*u*t*42+t*t*10;};
+const BULB_COLORS=["#ff4d6d","#7dd8ff","#3ddc97","#ffc94d"];
+function baubleSVG(grad,style){
+const deco=style==="band"
+?'<path d="M4.5 24 Q20 31 35.5 24" stroke="rgba(255,255,255,.55)" stroke-width="2.4" fill="none"/>'
+:'<g fill="rgba(255,255,255,.6)"><circle cx="14" cy="28" r="1.4"/><circle cx="20" cy="31" r="1.4"/><circle cx="26" cy="28" r="1.4"/></g>';
+return '<svg viewBox="0 0 40 46" aria-hidden="true"><circle cx="20" cy="3" r="2.2" fill="none" stroke="url(#capGold)" stroke-width="1.4"/><rect x="16" y="4.6" width="8" height="5.8" rx="1.8" fill="url(#capGold)"/><circle cx="20" cy="27" r="15.5" fill="url(#'+grad+')"/>'+deco+'<ellipse cx="13.5" cy="20.5" rx="4" ry="6" fill="#fff" opacity=".38" transform="rotate(-22 13.5 20.5)"/></svg>';
+}
+function stockingSVG(body,patch){
+return '<svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 2q6 1.3 4 7" fill="none" stroke="url(#capGold)" stroke-width="1.8"/><path d="M9 16 L27 16 L27 31 Q27 35 30.5 36.8 L34.5 39 Q38.5 41.4 36.3 45.5 Q33.8 50 27 47.6 L15 42.8 Q9 40.3 9 34 Z" fill="url(#'+body+')"/><ellipse cx="31.5" cy="44" rx="4.8" ry="3.8" fill="'+patch+'" opacity=".9"/><rect x="6.5" y="7.5" width="22" height="9.5" rx="4" fill="url(#cuff)"/><g fill="#fff"><circle cx="10" cy="16.5" r="3"/><circle cx="17.5" cy="17.2" r="3.2"/><circle cx="25" cy="16.5" r="3"/></g></svg>';
+}
+const HANGING=[
+{t:.06,kind:"bauble",grad:"bRed",style:"band",len:20,w:32,amp:3.5,dur:3.8,label:"Красный шар"},
+{t:.16,kind:"bauble",grad:"bGold",style:"dots",len:36,w:28,amp:3,dur:4.4,label:"Золотой шар"},
+{t:.26,kind:"stock",body:"sockRed",patch:"#ffd7de",len:26,w:38,amp:2.5,dur:5,label:"Новогодний носок"},
+{t:.36,kind:"bauble",grad:"bGreen",style:"band",len:46,w:32,amp:4,dur:4,label:"Зелёный шар"},
+{t:.46,kind:"bauble",grad:"bIce",style:"dots",len:22,w:26,amp:3.5,dur:3.5,label:"Ледяной шар"},
+{t:.56,kind:"bauble",grad:"bRed",style:"dots",len:40,w:32,amp:3,dur:4.6,label:"Красный шар"},
+{t:.66,kind:"stock",body:"sockGreen",patch:"#d9f7ea",len:30,w:38,amp:2.8,dur:5.2,label:"Новогодний носок"},
+{t:.76,kind:"bauble",grad:"bIce",style:"band",len:38,w:28,amp:3.5,dur:4.2,label:"Ледяной шар"},
+{t:.86,kind:"bauble",grad:"bGold",style:"band",len:44,w:30,amp:3.2,dur:4.8,label:"Золотой шар"},
+{t:.94,kind:"bauble",grad:"bPink",style:"dots",len:24,w:26,amp:3.8,dur:3.6,label:"Розовый шар"}
+];
+if(itemsHost&&garland){
+const frag=doc.createDocumentFragment();
+const bulbCount=MOBILE?12:22;
+for(let i=0;i<bulbCount;i++){
+const t=(i+.5)/bulbCount,bulb=doc.createElement("i");
+bulb.className="g-bulb";bulb.setAttribute("aria-hidden","true");
+bulb.style.left=(t*100)+"%";bulb.style.top=(wireY(t)+2)+"px";
+bulb.style.setProperty("--c",BULB_COLORS[i%BULB_COLORS.length]);
+bulb.style.setProperty("--bd",(1.3+(i%4)*.3).toFixed(2)+"s");
+bulb.style.setProperty("--bdel",(-(i*.23)%2).toFixed(2)+"s");
+frag.appendChild(bulb);
+}
+HANGING.forEach((it,i)=>{
+const btn=doc.createElement("button");
+btn.type="button";btn.className="g-item";btn.setAttribute("aria-label",it.label+" — качнуть");
+btn.style.setProperty("--x","calc("+(it.t*100)+"% - "+(it.w/2)+"px)");
+btn.style.setProperty("--y",wireY(it.t)+"px");
+btn.style.setProperty("--len",it.len+"px");
+btn.style.setProperty("--w",it.w+"px");
+btn.style.setProperty("--amp",it.amp+"deg");
+btn.style.setProperty("--dur",it.dur+"s");
+btn.style.setProperty("--delay",(-(i*.5)%it.dur).toFixed(2)+"s");
+btn.innerHTML='<span class="g-string" aria-hidden="true"></span>'+(it.kind==="stock"?stockingSVG(it.body,it.patch):baubleSVG(it.grad,it.style));
+btn.addEventListener("click",()=>{
+if(!REDUCED){btn.classList.remove("swing");void btn.offsetWidth;btn.classList.add("swing");}
+});
+btn.addEventListener("animationend",e=>{if(e.animationName==="swingBig")btn.classList.remove("swing");});
+frag.appendChild(btn);
+});
+itemsHost.appendChild(frag);
+}
 
-      function pad(n) { return String(n).padStart(2, "0"); }
+/* ---------- Снег ---------- */
+const snow=doc.getElementById("snow"),sctx=snow.getContext("2d",{alpha:true});
+function makeSprite(tint,arms){
+const c=doc.createElement("canvas");c.width=c.height=64;
+const g=c.getContext("2d");g.translate(32,32);g.strokeStyle=tint;g.fillStyle=tint;g.lineCap="round";g.lineWidth=3;
+for(let k=0;k<6;k++){
+const a=k*Math.PI/3;
+g.save();g.rotate(a);
+g.beginPath();g.moveTo(0,0);g.lineTo(0,-27);g.stroke();
+if(arms){
+g.lineWidth=2.2;
+g.beginPath();g.moveTo(0,-15);g.lineTo(-6.5,-21);g.moveTo(0,-15);g.lineTo(6.5,-21);
+g.moveTo(0,-21.5);g.lineTo(-4.5,-26);g.moveTo(0,-21.5);g.lineTo(4.5,-26);g.stroke();
+g.lineWidth=3;
+}
+g.restore();
+}
+g.beginPath();g.arc(0,0,3.4,0,Math.PI*2);g.fill();
+return c;
+}
+const SPRITES=[makeSprite("#ffffff",true),makeSprite("#eaf6ff",true),makeSprite("#d9f1ff",false),makeSprite("#fff3d6",true),makeSprite("#ffffff",false)];
+let flakes=[],sW=0,sH=0,sFrame=0,sLast=0,wind=0,windTarget=0;
+const FLAKE_COUNT=MOBILE?36:80;
+const rand=(a,b)=>a+Math.random()*(b-a);
+function makeFlake(fromTop){
+const size=rand(MOBILE?5:6,MOBILE?16:22);
+return{x:rand(0,sW),y:fromTop?rand(-sH,sH):rand(-50,-15),size,
+speed:size*2+8,phase:rand(0,6.28),drift:rand(5,18),
+angle:rand(0,6.28),spin:rand(-.6,.6),alpha:.25+(size/22)*.55,
+sprite:SPRITES[(Math.random()*SPRITES.length)|0]};
+}
+function snowSize(){
+const d=Math.min(window.devicePixelRatio||1,2);
+sW=window.innerWidth;sH=window.innerHeight;
+snow.width=Math.round(sW*d);snow.height=Math.round(sH*d);
+sctx.setTransform(d,0,0,d,0,0);
+flakes=Array.from({length:FLAKE_COUNT},()=>makeFlake(true));
+}
+function snowLoop(now){
+if(!motionOK()){sFrame=0;sctx.clearRect(0,0,sW,sH);return;}
+if(doc.hidden){sLast=now;sFrame=requestAnimationFrame(snowLoop);return;}
+const dt=Math.min(.05,Math.max(.001,(now-sLast||16.7)/1000));sLast=now;
+windTarget*=.94;wind+=(windTarget-wind)*.06;
+const breeze=Math.sin(now*.00025)*8+wind;
+sctx.clearRect(0,0,sW,sH);
+for(let i=0;i<flakes.length;i++){
+const f=flakes[i];
+f.y+=f.speed*dt;
+f.phase+=dt*(.5+f.speed/140);
+f.x+=(Math.cos(f.phase)*f.drift*.5+breeze*(f.size/22))*dt;
+f.angle+=f.spin*dt;
+if(f.y>sH+30){flakes[i]=makeFlake(false);continue;}
+if(f.x<-40)f.x=sW+36;else if(f.x>sW+40)f.x=-36;
+sctx.save();sctx.translate(f.x,f.y);sctx.rotate(f.angle);sctx.globalAlpha=f.alpha;
+sctx.drawImage(f.sprite,-f.size/2,-f.size/2,f.size,f.size);
+sctx.restore();
+}
+sFrame=requestAnimationFrame(snowLoop);
+}
+function startSnow(){if(motionOK()&&!sFrame){snow.style.display="";sLast=performance.now();sFrame=requestAnimationFrame(snowLoop);}}
+function stopSnow(){if(sFrame)cancelAnimationFrame(sFrame);sFrame=0;sctx.clearRect(0,0,sW,sH);}
+snowSize();
+window.addEventListener("resize",snowSize,{passive:true});
+window.addEventListener("pointermove",e=>{if(e.movementX)windTarget=Math.max(-60,Math.min(60,windTarget+e.movementX*.5));},{passive:true});
+doc.addEventListener("visibilitychange",()=>{if(doc.hidden)stopSnow();else startSnow();});
+window.addEventListener("pagehide",stopSnow,{once:true});
 
-      function formatNumber(n) {
-        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-      }
+/* ---------- Переключатель «Снег» ---------- */
+const toggle=doc.getElementById("festiveToggle"),toggleLabel=doc.getElementById("festiveLabel");
+function applyFestive(){
+root.dataset.festive=festive?"on":"off";
+toggle.setAttribute("aria-pressed",String(festive));
+toggleLabel.textContent=festive?"Снег":"Снег выкл";
+toggle.title=festive?"Выключить снег":"Включить снег";
+if(motionOK())startSnow();else stopSnow();
+}
+toggle.addEventListener("click",()=>{
+festive=!festive;
+try{localStorage.setItem(FESTIVE_KEY,festive?"on":"off");}catch(_){}
+applyFestive();
+});
+applyFestive();
 
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add("show");
-        setTimeout(function () { els.toast.classList.remove("show"); }, 2500);
-      }
+/* ---------- Обратный отсчёт до Нового года ---------- */
+const cd=doc.getElementById("countdown"),cdChip=doc.getElementById("countdownChip");
+function tick(){
+const n=new Date(),y=n.getFullYear();
+if(n.getMonth()===0&&n.getDate()<15){cd.textContent="С Новым "+y+" годом!";return;}
+const target=new Date(y+1,0,1),ms=target-n;
+const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+const pad=v=>String(v).padStart(2,"0");
+cd.textContent="До "+(y+1)+" года: "+d+" д "+pad(h)+":"+pad(m);
+}
+tick();setInterval(tick,30000);
 
-      // === Flip animation ===
-      function animateFlip(el, newVal) {
-        if (el.textContent !== newVal) {
-          el.classList.remove("flip");
-          void el.offsetWidth;
-          el.classList.add("flip");
-          el.textContent = newVal;
-        }
-      }
+/* ---------- Появление панелей ---------- */
+if(!REDUCED&&"IntersectionObserver" in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.08});
+doc.querySelectorAll(".generator-panel").forEach(p=>{p.classList.add("reveal");io.observe(p);});
+}
+})();
+</script>
 
-      // === Particles (snow/stars) ===
-      function initParticles() {
-        var canvas = els.particlesCanvas;
-        var ctx = canvas.getContext("2d");
-        var particles = [];
-        var maxParticles = 60;
+<script>
+/* ==================================================================
+   Генератор NOVA WARP: ключи X25519 локально, Worker 2.2.0,
+   пресеты, архив, ZIP, диагностика, LAN bypass, исключения Android.
+   ================================================================== */
+(function(){
+"use strict";
+/* Зеркало на Deno Deploy для сетей, где workers.dev недоступен без VPN.
+   Вставь адрес своего приложения, например "https://имя.организация.deno.net". */
+const MIRROR_API="";
+const API_LIST=[
+"https://nova-warp-generator-api.ivanbabov14.workers.dev",
+MIRROR_API,
+].filter(Boolean);
+const DEFAULT_API=API_LIST[0];
+const EXPECTED_API_VERSION="2.2.0";
+const HISTORY_KEY="nova_warp_history_v2";
+const PORTS=[2408,500,1701,4500,854];
+const DEFAULT_PORT=2408;
+const EXTRA=["proto","net","endpointHost","junk","i1Type","i1Custom"];
+const $=id=>document.getElementById(id);
+let configText="",fileName="NOVA-WARP.conf",busy=false,privateKeyVisible=false;
+let lastKey=null,lastRegistration=null,lastCreatedText="",lastCreatedIso="";
+let activeQuickPreset="balanced",applyingQuickPreset=false;
+let activeApi="";
+let quic={};
 
-        function resize() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener("resize", resize);
+/* ---------- Заглушка для совместимости (терминал убран) ---------- */
+function syslog(){/* no-op */}
+function flash(el){if(!el)return;el.classList.remove("ping");void el.offsetWidth;el.classList.add("ping");}
 
-        for (var i = 0; i < maxParticles; i++) {
-          particles.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            size: Math.random() * 2 + 0.5,
-            speedY: Math.random() * 0.4 + 0.1,
-            speedX: (Math.random() - 0.5) * 0.3,
-            opacity: Math.random() * 0.6 + 0.2,
-            pulse: Math.random() * Math.PI * 2
-          });
-        }
+function showMessage(message,type){const el=$("message");el.textContent=message;el.className="msg show "+type;}
+function showWarpOutput(status,details){
+const panel=$("warpOutput"),label=$("warpOutputStatus"),pre=$("warpOutputText");
+if(!panel||!label||!pre)return;
+const rows=["NOVA WARP REGISTRATION DIAGNOSTICS","Время: "+new Date().toLocaleString("ru-RU"),"Статус: "+status];
+Object.entries(details||{}).forEach(([k,v])=>{if(v!==undefined&&v!==null&&v!=="")rows.push(k+": "+(typeof v==="string"?v:JSON.stringify(v)));});
+pre.textContent=rows.join("\n");label.textContent=status;panel.hidden=false;panel.open=true;
+}
+function setGenerationStage(index,detail){
+const panel=$("generationProgress");if(!panel)return;
+const steps=Array.from(panel.querySelectorAll("[data-generation-step]"));
+const titles=["Готовим систему","Создаём ключи","Регистрируем WARP","Собираем конфигурацию","Конфигурация готова"];
+const details=[
+"Проверяем настройки и подготавливаем генератор к работе.",
+"Создаём пару X25519-ключей локально в этом браузере.",
+"Отправляем публичный ключ в сервис регистрации WARP. Приватный ключ остаётся на устройстве.",
+"Получаем параметры подключения и собираем файл .conf локально.",
+"Все этапы завершены. Конфигурация готова к скачиванию."
+];
+const current=Math.max(0,Math.min(4,index));
+panel.hidden=false;panel.classList.remove("is-error");panel.classList.toggle("is-complete",current===4);
+$("generationTitle").textContent=titles[current];$("generationDetail").textContent=detail||details[current];
+$("generationCounter").innerHTML=String(current+1).padStart(2,"0")+' <span>/ 05</span>';
+const percent=current===4?100:current*25;
+$("generationProgressFill").style.width=percent+"%";$("generationProgressBar").setAttribute("aria-valuenow",String(percent));
+$("generationPercent").textContent=percent+"%";
+$("generationFootnote").textContent=current===4?"Готово. Приватный ключ не передавался сервису регистрации.":"Процесс выполняется в этой вкладке. Не закрывай страницу.";
+steps.forEach((step,i)=>{
+step.classList.toggle("is-active",i===current&&current!==4);
+step.classList.toggle("is-done",i<current||current===4);
+step.classList.remove("is-error");
+});
+}
+function failGenerationProgress(message){
+const panel=$("generationProgress");if(!panel)return;
+panel.hidden=false;panel.classList.remove("is-complete");panel.classList.add("is-error");
+$("generationTitle").textContent="Не удалось завершить генерацию";
+$("generationDetail").textContent=message||"Процесс остановлен. Исправь параметры и попробуй ещё раз.";
+$("generationFootnote").textContent="Автоматические повторные запросы не выполняются.";
+const active=panel.querySelector(".generation-step.is-active");
+if(active){active.classList.remove("is-active");active.classList.add("is-error");}
+$("generationPercent").textContent="ОШИБКА";
+}
+function currentPort(){return Number($("endpointPort").value)||DEFAULT_PORT;}
 
-        function drawParticles() {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          for (var i = 0; i < particles.length; i++) {
-            var p = particles[i];
-            p.y += p.speedY;
-            p.x += p.speedX + Math.sin(p.pulse) * 0.15;
-            p.pulse += 0.01;
-            p.opacity = 0.2 + Math.sin(p.pulse) * 0.3;
+/* ---------- История и архив (localStorage, без ключей) ---------- */
+function readHistory(){
+try{const raw=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");return Array.isArray(raw)?raw.slice(0,10):[];}catch(_){return [];}
+}
+function renderHistory(){
+const entries=readHistory(),list=$("historyList");
+$("historyCount").textContent=entries.length;
+list.innerHTML="";
+if(!entries.length){
+const empty=document.createElement("div");empty.className="history-empty";
+empty.textContent="Пока нет созданных профилей.";list.appendChild(empty);return;
+}
+entries.forEach(entry=>{
+const button=document.createElement("button");
+button.type="button";button.className="history-item";
+const details=document.createElement("span");
+const title=document.createElement("b");title.textContent=(entry.device||"Устройство")+" · "+(entry.dnsName||"DNS");
+const sub=document.createElement("small");
+sub.textContent=new Date(entry.created).toLocaleString("ru-RU")+" · MTU "+entry.mtu+" · порт "+(entry.port||DEFAULT_PORT);
+details.append(title,sub);button.append(details);
+button.addEventListener("click",()=>restoreHistoryEntry(entry));
+list.appendChild(button);
+});
+}
+function saveHistory(force){
+const previous=readHistory();
+if(previous.length>=10&&!force){renderHistory();return false;}
+const dnsValue=$("dns").value;
+const match=Array.from($("dnsPreset").options).find(o=>o.value===dnsValue);
+const entry={
+created:lastCreatedIso||new Date().toISOString(),
+device:$("deviceType").value,
+mtu:Number($("mtu").value),
+dns:dnsValue,
+dnsName:match?match.textContent.trim():"Свой DNS",
+keepalive:Number($("keepalive").value),
+routes:$("routes").value,
+routesCustom:$("routesCustom").value,
+lanBypass:$("lanBypass").checked,
+port:currentPort(),
+quickPreset:activeQuickPreset
+};
+EXTRA.forEach(id=>{entry[id]=$(id).value;});
+const entries=[entry,...previous].slice(0,10);
+try{localStorage.setItem(HISTORY_KEY,JSON.stringify(entries));}catch(_){return false;}
+renderHistory();
+if(!$("archiveModal").hidden)renderArchiveModal();
+return true;
+}
+function escapeHtml(value){
+return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function renderImportInstruction(tab){
+const instructions={
+awg:"Открой AmneziaWG → Добавить туннель из файла → выбери скачанный .conf.",
+wg:"Подходит только для профиля WireGuard. Используй импорт из файла.",
+amnezia:"Открой AmneziaVPN → Добавить конфигурацию → Импортировать файл.",
+router:"Для совместимого окружения помести файл в /etc/amneziawg/ и укажи его в секции интерфейса."
+};
+document.querySelectorAll("[data-import-tab]").forEach(button=>button.classList.toggle("active",button.dataset.importTab===tab));
+$("importInstruction").textContent=instructions[tab]||instructions.awg;
+}
+function safeArchiveEntry(raw){
+if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+const devices=["Android","iOS","Windows","macOS","Linux"];
+const profile=["1.0","1.5","2.0","3.0","3.1","wg"];
+const device=devices.includes(raw.device)?raw.device:"Android";
+const proto=profile.includes(String(raw.proto))?String(raw.proto):"3.1";
+const mtu=[1280,1320,1380,1400,1412,1420].includes(Number(raw.mtu))?Number(raw.mtu):1280;
+const port=PORTS.includes(Number(raw.port))?Number(raw.port):DEFAULT_PORT;
+const routes=typeof raw.routes==="string"&&raw.routes.length<1800?raw.routes:"0.0.0.0/0";
+const routesCustom=typeof raw.routesCustom==="string"?raw.routesCustom.slice(0,1500):"";
+const dns=typeof raw.dns==="string"&&raw.dns.length<250?raw.dns:"1.1.1.1, 1.0.0.1";
+try{normalizeDns(dns);if(routesCustom)normalizeAllowedIPs(routesCustom);if(routes!=="lan-bypass")normalizeAllowedIPs(routes);}catch(_){return null;}
+const junk=["10,40,70","120,23,911"].includes(String(raw.junk))?String(raw.junk):"10,40,70";
+return {
+created:typeof raw.created==="string"?raw.created:new Date().toISOString(),
+device,proto,mtu,port,routes,dns,
+dnsName:typeof raw.dnsName==="string"?raw.dnsName:"DNS",
+keepalive:[15,25,30,40,45,0].includes(Number(raw.keepalive))?Number(raw.keepalive):25,
+routesCustom,
+lanBypass:raw.lanBypass===true,
+quickPreset:QUICK_PRESETS[raw.quickPreset]?raw.quickPreset:"balanced",
+net:raw.net==="mobile"?"mobile":"wifi",
+endpointHost:"",
+junk,
+i1Type:["quic","dns",""].includes(raw.i1Type)?raw.i1Type:"quic",
+i1Custom:""
+};
+}
+function restoreHistoryEntry(entry){
+if(!entry)return;
+const safe=safeArchiveEntry(entry);
+if(!safe){showMessage("Запись архива содержит некорректные параметры.","error");return;}
+$("deviceType").value=safe.device;
+$("proto").value=safe.proto;
+$("mtu").value=String(safe.mtu);
+$("dns").value=safe.dns;
+const dnsMatch=Array.from($("dnsPreset").options).find(o=>o.value===safe.dns);
+if(dnsMatch)$("dnsPreset").value=dnsMatch.value;
+$("keepalive").value=String(safe.keepalive);
+$("routes").value=safe.routes;
+$("routesCustom").value=safe.routesCustom;
+$("lanBypass").checked=safe.lanBypass;
+$("endpointPort").value=String(safe.port);
+$("endpointHost").value="";
+$("net").value=safe.net;
+$("junk").value=safe.junk;
+$("i1Type").value=safe.i1Type;
+$("i1Custom").value="";
+activeQuickPreset=safe.quickPreset;
+$("presetDirty").hidden=true;$("resetQuickPreset").hidden=true;
+updateAndroidAppBypassVisibility();
+showPreset();
+if($("archiveModal"))closeNovaModal($("archiveModal"));
+if($("settingsDetails"))$("settingsDetails").open=true;
+showMessage("Параметры восстановлены. Приватный ключ не сохранялся — для нового файла потребуется новая регистрация.","info");
+$("generate").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function renderArchiveModal(){
+const entries=readHistory(),list=$("archiveList");
+if(!list)return;
+$("archiveModalCount").textContent=entries.length+" / 10";
+$("historyCount").textContent=entries.length;
+const query=($("archiveSearch").value||"").trim().toLowerCase();
+const deviceFilter=$("archiveDeviceFilter").value;
+const filtered=entries.filter(entry=>{
+const label=[entry.device,entry.proto,entry.dnsName,entry.created].join(" ").toLowerCase();
+return (!query||label.includes(query))&&(!deviceFilter||entry.device===deviceFilter);
+});
+list.innerHTML="";
+if(!filtered.length){
+const empty=document.createElement("div");empty.className="archive-empty";
+empty.textContent=entries.length?"По фильтру ничего не найдено.":"Архив пока пуст. После генерации здесь появятся параметры профиля.";
+list.appendChild(empty);
+}else filtered.forEach(entry=>{
+const row=document.createElement("div");row.className="archive-entry";
+const detail=document.createElement("div");
+const title=document.createElement("b");
+title.textContent=(entry.proto==="wg"?"WireGuard":"AWG "+(entry.proto||"3.1"))+" · "+(entry.device||"Устройство");
+const sub=document.createElement("small");
+sub.textContent=new Date(entry.created).toLocaleString("ru-RU")+" · порт "+(entry.port||DEFAULT_PORT)+" · MTU "+entry.mtu+" · "+(entry.dnsName||"DNS");
+detail.append(title,sub);
+const actions=document.createElement("div");actions.className="archive-entry-actions";
+const restore=document.createElement("button");restore.type="button";restore.className="btn";restore.textContent="Восстановить";
+restore.addEventListener("click",()=>restoreHistoryEntry(entry));
+const redownload=document.createElement("button");redownload.type="button";redownload.className="btn";redownload.textContent="Скачать снова";
+const canDownload=!!(configText&&lastCreatedIso&&entry.created===lastCreatedIso);
+redownload.disabled=!canDownload;
+redownload.title=canDownload?"Скачать конфигурацию, которая ещё находится в памяти этой вкладки.":"Секретный ключ не сохраняется в архиве. Для новой копии создай новую регистрацию.";
+if(canDownload)redownload.addEventListener("click",downloadConfig);
+const remove=document.createElement("button");remove.type="button";remove.className="btn";remove.textContent="Удалить";
+remove.addEventListener("click",()=>{
+const remaining=readHistory().filter(item=>item.created!==entry.created);
+try{localStorage.setItem(HISTORY_KEY,JSON.stringify(remaining.slice(0,10)));}catch(_){}
+renderHistory();renderArchiveModal();
+});
+actions.append(restore,redownload,remove);row.append(detail,actions);list.appendChild(row);
+});
+$("archiveLimitNote").textContent=entries.length>=10
+?"Лимит архива достигнут (10/10). Удали старую запись, чтобы сохранить новую."
+:"Архив хранится только в этом браузере. Приватные ключи намеренно не сохраняются.";
+}
+function exportArchiveJson(){
+const payload={format:"NOVA-WARP-settings",version:1,entries:readHistory().map(entry=>safeArchiveEntry(entry)).filter(Boolean)};
+const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="nova-warp-settings.json";document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function importArchiveJson(file){
+if(!file)return;
+try{
+const parsed=JSON.parse(await file.text());
+const source=Array.isArray(parsed)?parsed:parsed&&Array.isArray(parsed.entries)?parsed.entries:null;
+if(!source)throw new Error("В JSON не найден список настроек.");
+const incoming=source.map(safeArchiveEntry).filter(Boolean);
+if(!incoming.length)throw new Error("В файле нет корректных записей.");
+const combined=[...incoming,...readHistory()];
+const unique=[],seen=new Set();
+for(const entry of combined){
+const key=[entry.created,entry.device,entry.proto,entry.port,entry.mtu].join("|");
+if(!seen.has(key)){seen.add(key);unique.push(entry);}
+if(unique.length>=10)break;
+}
+localStorage.setItem(HISTORY_KEY,JSON.stringify(unique));
+renderHistory();renderArchiveModal();
+showMessage("Импортировано записей: "+unique.length+".","ok");
+}catch(error){showMessage(error.message||"Не удалось импортировать JSON.","error");}
+}
+function shareSettingsWithoutKey(){
+try{
+const url=new URL(location.href);
+url.search="";
+url.searchParams.set("profile",$("proto").value);
+url.searchParams.set("device",$("deviceType").value);
+url.searchParams.set("port",$("endpointPort").value);
+url.searchParams.set("mtu",$("mtu").value);
+url.searchParams.set("routes",getAllowedIPs());
+url.searchParams.set("keepalive",$("keepalive").value);
+url.searchParams.set("dns",normalizeDns($("dns").value));
+const textValue=url.toString();
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(textValue).then(()=>showMessage("Ссылка на настройки скопирована. Приватного ключа в ней нет.","ok")).catch(()=>showMessage("Не удалось скопировать ссылку.","info"));
+}else showMessage("Ссылка на настройки: "+textValue,"info");
+}catch(error){showMessage(error.message||"Не удалось создать ссылку.","error");}
+}
+function applySharedSettingsFromUrl(){
+const params=new URLSearchParams(location.search);
+const profile=params.get("profile"),device=params.get("device");
+if(profile&&["1.0","1.5","2.0","3.0","3.1","wg"].includes(profile))$("proto").value=profile;
+if(device&&["Android","iOS","Windows","macOS","Linux"].includes(device))$("deviceType").value=device;
+const port=Number(params.get("port"));if(PORTS.includes(port))$("endpointPort").value=String(port);
+const mtu=Number(params.get("mtu"));if([1280,1320,1380,1400,1412,1420].includes(mtu))$("mtu").value=String(mtu);
+const keep=Number(params.get("keepalive"));if([0,15,25,30,40,45].includes(keep))$("keepalive").value=String(keep);
+const dns=params.get("dns");if(dns){try{normalizeDns(dns);$("dns").value=dns;}catch(_){}}
+const routes=params.get("routes");if(routes){try{$("routesCustom").value=normalizeAllowedIPs(routes);}catch(_){}}
+updateAndroidAppBypassVisibility();
+showPreset();
+if(params.has("profile")||params.has("device")||params.has("port"))showMessage("Настройки загружены из ссылки. Ключ не передавался.","info");
+}
 
-            if (p.y > canvas.height + 10) {
-              p.y = -10;
-              p.x = Math.random() * canvas.width;
-            }
-            if (p.x > canvas.width + 10) p.x = -10;
-            if (p.x < -10) p.x = canvas.width + 10;
+/* ---------- API: проверка и регистрация ---------- */
+async function checkApiLatency(){
+const button=$("checkEndpoint"),result=$("endpointCheckResult");
+button.disabled=true;button.textContent="Проверяем…";result.textContent="Проверяем отклик NOVA API.";
+try{
+const api=await findApi();
+if(!api||api.state!=="ok")throw new Error(apiProblem(api||{state:"down"}));
+const started=performance.now();
+const response=await fetch(api.base+"/health",{cache:"no-store",credentials:"omit"});
+const elapsed=Math.round(performance.now()-started);
+const data=await response.json();
+if(!response.ok||data.ok!==true||data.version!==EXPECTED_API_VERSION)throw new Error("Health check не пройден.");
+result.textContent="NOVA API доступен · отклик "+elapsed+" мс.";
+}catch(error){result.textContent="Проверка не пройдена: "+(error.message||"ошибка");}
+finally{button.disabled=false;button.textContent="Проверить API и задержку";}
+}
+function renderConfigPreview(){
+const match=configText.match(/^PrivateKey\s*=\s*(.+)$/m);
+let preview=configText;
+if(match){
+const masked=privateKeyVisible?match[0]:"PrivateKey = ••••••••••••••••••••••••••••••••";
+preview=configText.replace(match[0],masked);
+}
+$("toggleKeyVisibility").textContent=privateKeyVisible?"Скрыть приватный ключ":"Показать приватный ключ";
+$("keyPreviewNote").textContent=privateKeyVisible
+?"Приватный ключ виден на экране. Не показывай конфиг другим."
+:"Приватный ключ скрыт в предпросмотре.";
+const highlighted=preview.split("\n").map(line=>{
+if(/^\s*\[.+\]\s*$/.test(line))return '<span class="conf-section">'+escapeHtml(line)+"</span>";
+const pair=line.match(/^([^=]+)=\s*(.*)$/);
+if(!pair)return escapeHtml(line);
+const key=escapeHtml(pair[1].trim()),value=escapeHtml(pair[2]);
+const valueClass=pair[1].trim()==="PrivateKey"?"conf-private":"conf-value";
+return '<span class="conf-key">'+key+' = </span><span class="'+valueClass+'">'+value+"</span>";
+}).join("\n");
+$("confHighlight").innerHTML=highlighted;
+}
+function normalizeApi(value){
+let url;
+try{url=new URL(String(value||""));}catch(_){throw new Error("Внутренний адрес сервиса настроен некорректно.");}
+if(url.protocol!=="https:"||url.username||url.password||url.search||url.hash||(url.pathname!=="/"&&url.pathname!=="")){
+throw new Error("Внутренний адрес сервиса не прошёл проверку.");
+}
+const allowed=API_LIST.some(item=>new URL(item).origin===url.origin);
+if(!allowed)throw new Error("Неизвестный адрес сервиса.");
+return url.origin;
+}
+function preferredApi(){return normalizeApi(DEFAULT_API);}
+function getApi(){return activeApi||DEFAULT_API;}
+async function probe(base){
+const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+const opts={cache:"no-store",credentials:"omit",signal:c.signal};
+try{
+const response=await fetch(base+"/health",opts);
+const d=await response.json();
+if(!response.ok||d.ok!==true)return {state:"refused",error:d&&d.error?d.error:"Worker health check failed."};
+if(d.version!==EXPECTED_API_VERSION)return {state:"version",version:d.version,error:"Worker устарел: сайт ожидает "+EXPECTED_API_VERSION+", а опубликован "+(d.version||"неизвестно")+"."};
+return {state:"ok",version:d.version};
+}catch(error){
+const fallbackController=new AbortController();
+const fallbackTimer=setTimeout(()=>fallbackController.abort(),4000);
+try{
+const fallback=await fetch(base+"/health",{cache:"no-store",credentials:"omit",mode:"no-cors",signal:fallbackController.signal});
+if(fallback.type==="opaque")return {state:"cors",error:"Хост доступен, но браузер не смог прочитать ответ."};
+}catch(_){}
+finally{clearTimeout(fallbackTimer);}
+return {state:"down",error:error&&error.name==="AbortError"?"Превышен лимит времени.":"Не удалось соединиться."};
+}finally{clearTimeout(t);}
+}
+async function findApi(){
+let failed=null;
+for(const base of new Set([getApi(),preferredApi(),...API_LIST.map(u=>u.replace(/\/+$/,""))])){
+const r={base,...await probe(base)};
+if(r.state==="ok"){activeApi=base;return r;}
+if(!failed||(failed.state==="down"&&r.state==="refused"))failed=r;
+}
+activeApi="";
+return failed;
+}
+function apiProblem(r){
+if(location.protocol==="file:")return "Страница открыта из файла. Опубликуй сайт на GitHub.";
+if(r.state==="version")return r.error;
+if(r.state==="cors")return "Worker доступен, но браузер не смог прочитать ответ.";
+if(r.state==="refused"){
+if(r.error&&r.error!=="Маршрут не найден.")return r.error;
+return "Worker отвечает, но отклоняет страницу.";
+}
+return (r.error?r.error+" ":"")+"Не удалось подключиться к Worker. Включи VPN и попробуй снова.";
+}
 
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = "rgba(220, 200, 255, " + Math.max(0, p.opacity) + ")";
-            ctx.fill();
+/* ---------- Ключи X25519 (WebCrypto, локально) ---------- */
+function bytesToBase64(bytes){
+let binary="";for(let i=0;i<bytes.length;i++)binary+=String.fromCharCode(bytes[i]);return btoa(binary);
+}
+function base64UrlToBytes(value){
+const normalized=value.replace(/-/g,"+").replace(/_/g,"/");
+const padded=normalized+"=".repeat((4-normalized.length%4)%4);
+const binary=atob(padded);
+return Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+}
+async function createKeyPair(){
+if(!window.crypto||!crypto.subtle)throw new Error("Недоступна безопасная генерация ключей. Открой сайт по HTTPS.");
+let pair;
+try{pair=await crypto.subtle.generateKey({name:"X25519"},true,["deriveBits"]);}
+catch(_){throw new Error("Браузер не поддерживает X25519. Обнови браузер.");}
+const publicJwk=await crypto.subtle.exportKey("jwk",pair.publicKey);
+const privateJwk=await crypto.subtle.exportKey("jwk",pair.privateKey);
+if(!publicJwk.x||!privateJwk.d)throw new Error("Не удалось экспортировать ключи.");
+const publicBytes=base64UrlToBytes(publicJwk.x);
+const privateBytes=base64UrlToBytes(privateJwk.d);
+if(publicBytes.length!==32||privateBytes.length!==32)throw new Error("Неверная длина ключа.");
+privateBytes[0]&=248;
+privateBytes[31]&=127;
+privateBytes[31]|=64;
+const rawPublic=new Uint8Array(await crypto.subtle.exportKey("raw",pair.publicKey));
+if(rawPublic.length!==32||rawPublic.some((byte,index)=>byte!==publicBytes[index]))throw new Error("Пара ключей не прошла проверку.");
+return {publicKey:bytesToBase64(publicBytes),privateKey:bytesToBase64(privateBytes)};
+}
+async function registerDevice(publicKey,deviceType,endpointPort){
+const api=await findApi();
+if(api.state!=="ok")throw new Error(apiProblem(api));
+const controller=new AbortController();
+const timeout=setTimeout(()=>controller.abort(),28000);
+let response;
+try{
+response=await fetch(api.base+"/api/register",{
+method:"POST",mode:"cors",credentials:"omit",cache:"no-store",
+headers:{"Content-Type":"text/plain;charset=UTF-8"},
+body:JSON.stringify({publicKey:publicKey,deviceType:deviceType,tosAccepted:$("terms").checked,endpointPort:endpointPort}),
+signal:controller.signal
+});
+}catch(error){
+activeApi="";
+if(error&&error.name==="AbortError")throw new Error("Worker не ответил за 28 секунд. Попробуй ещё раз.");
+throw new Error("Связь с сервером оборвалась. Попробуй ещё раз.");
+}finally{clearTimeout(timeout);}
+let data;
+try{
+const raw=await response.text();
+data=JSON.parse(raw);
+}catch(_){
+throw new Error("Worker ответил не в формате JSON (HTTP "+response.status+").");
+}
+if(response.status===415){
+throw new Error("Worker вернул HTTP 415. Разверни актуальный worker/index.js.");
+}
+if(response.status===429){
+const retryHeader=response.headers.get("Retry-After");
+const retrySeconds=retryHeader&&/^\d+$/.test(retryHeader)?Number(retryHeader):60;
+throw new Error("Ограничение частоты (HTTP 429). Подожди "+retrySeconds+" сек. и повтори один раз.");
+}
+if(!response.ok||!data||data.ok!==true){
+const detail=data&&data.error?String(data.error):"Сервис вернул HTTP "+response.status;
+const diagnostic={httpStatus:response.status,apiCode:data&&data.code,upstreamStatus:data&&data.upstreamStatus,error:detail,apiVersion:api.version||"неизвестно",apiHost:new URL(api.base).host};
+const failure=new Error(detail+" (HTTP "+response.status+").");
+failure.diagnostic=diagnostic;
+throw failure;
+}
+return data;
+}
 
-            if (p.size > 1.2) {
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(167, 139, 250, " + (Math.max(0, p.opacity) * 0.15) + ")";
-              ctx.fill();
-            }
-          }
-          requestAnimationFrame(drawParticles);
-        }
-        drawParticles();
-      }
+/* ---------- Валидация и endpoint ---------- */
+function validBase64Key(value){
+if(typeof value!=="string"||!/^[A-Za-z0-9+/]{43}=$/.test(value))return false;
+try{return atob(value).length===32;}catch(_){return false;}
+}
+function validIPv4(value){
+const parts=value.split(".");
+return parts.length===4&&parts.every(part=>/^\d{1,3}$/.test(part)&&Number(part)>=0&&Number(part)<=255);
+}
+function validIPv6(value){
+if(!value.includes(":")||value.includes(":::")||/[^0-9a-fA-F:]/.test(value))return false;
+if((value.match(/::/g)||[]).length>1)return false;
+const compressed=value.includes("::");
+const groups=value.split(":").filter(Boolean);
+if(groups.some(group=>group.length>4))return false;
+return compressed?groups.length<8:groups.length===8;
+}
+function validHost(host){
+if(typeof host!=="string"||!host)return false;
+if(host.includes(":"))return /^[0-9A-Fa-f:]+$/.test(host);
+return /^[A-Za-z0-9.-]{1,253}$/.test(host);
+}
+function normalizeAddress(value,prefix,label){
+const raw=String(value||"").trim();
+if(!raw)throw new Error("Cloudflare не вернул адрес "+label+".");
+const parts=raw.split("/");
+const ip=parts[0];
+if(parts.length>2)throw new Error("Некорректный адрес "+label+".");
+if(prefix===32){
+if(!validIPv4(ip))throw new Error("Некорректный IPv4-адрес.");
+}else if(!validIPv6(ip))throw new Error("Некорректный IPv6-адрес.");
+if(parts.length===2&&!/^\d{1,3}$/.test(parts[1]))throw new Error("Некорректная маска адреса.");
+return raw.includes("/")?raw:raw+"/"+prefix;
+}
+function endpointParts(endpoint){
+let host="",port=DEFAULT_PORT,ports=[];
+if(typeof endpoint==="string"){
+const raw=endpoint.trim();
+const match=raw.match(/^\[([0-9A-Fa-f:]+)\]:(\d{1,5})$|^([A-Za-z0-9.-]+):(\d{1,5})$/);
+if(match){host=match[1]||match[3];port=Number(match[2]||match[4])||DEFAULT_PORT;}
+else host=raw;
+}else if(endpoint&&typeof endpoint==="object"){
+host=String(endpoint.host||endpoint.v4||endpoint.ip||"");
+port=Number(endpoint.port)||DEFAULT_PORT;
+ports=Array.isArray(endpoint.ports)?endpoint.ports.map(Number).filter(value=>PORTS.includes(value)):[];
+}else{
+throw new Error("Cloudflare не вернул адрес сервера.");
+}
+if(!validHost(host))throw new Error("Некорректный адрес сервера.");
+if(!ports.length)ports=[PORTS.includes(port)?port:DEFAULT_PORT];
+if(!ports.includes(port))port=ports[0];
+return {host,port,ports:[...new Set(ports)]};
+}
+function applyEndpointPorts(registration){
+const info=endpointParts(registration.endpoint),select=$("endpointPort");
+Array.from(select.options).forEach(option=>{option.disabled=!info.ports.includes(Number(option.value));});
+const selected=info.ports.includes(Number(select.value))?Number(select.value):info.port;
+select.value=String(selected);
+return selected;
+}
+function resetEndpointPorts(){
+Array.from($("endpointPort").options).forEach(option=>{option.disabled=false;});
+}
+function formatEndpoint(host,port){
+if(!validHost(host))throw new Error("Некорректный адрес сервера.");
+if(!PORTS.includes(port))throw new Error("Порт сервера не поддерживается.");
+return host.includes(":")?"["+host+"]:"+port:host+":"+port;
+}
+function normalizeDns(value){
+const servers=String(value||"").split(",").map(item=>item.trim()).filter(Boolean);
+if(!servers.length)throw new Error("Укажи хотя бы один DNS-сервер.");
+if(servers.length>6)throw new Error("Не более шести DNS-серверов.");
+for(const server of servers){
+if(!validIPv4(server)&&!validIPv6(server))throw new Error("Некорректный DNS: "+server+".");
+}
+return servers.join(", ");
+}
+function rnd(n){return Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,"0")).join("");}
 
-      // === Confetti ===
-      function initConfetti() {
-        var canvas = els.confettiCanvas;
-        var ctx = canvas.getContext("2d");
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        window.addEventListener("resize", function () {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        });
+/* ---------- ZIP с запасными вариантами ---------- */
+function archiveVariants(registration){
+const info=endpointParts(registration.endpoint);
+const mtus=[1280,1320,1360,1380,1400,1420],keepalives=[25,15,30,0],variants=[];
+for(let i=0;i<12;i++){
+const port=info.ports[i%info.ports.length];
+const mtu=mtus[Math.floor(i/info.ports.length)%mtus.length];
+const keepalive=keepalives[Math.floor(i/(info.ports.length*mtus.length))%keepalives.length];
+variants.push({port,mtu,keepalive});
+}
+return variants;
+}
+function zip(files){
+const le16=v=>[v&255,v>>>8&255],le32=v=>[...le16(v),...le16(v>>>16)];
+const crc=d=>{let c=~0;for(const b of d){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^(0xedb88320&-(c&1));}return ~c>>>0;};
+const parts=[],dir=[];let off=0,size=0;
+for(const [name,text] of files){
+const n=new TextEncoder().encode(name),d=new TextEncoder().encode(text);
+const meta=[20,0,0,0,0,0,0,0,33,0,...le32(crc(d)),...le32(d.length),...le32(d.length),...le16(n.length),0,0];
+parts.push(new Uint8Array([80,75,3,4,...meta]),n,d);
+dir.push(new Uint8Array([80,75,1,2,20,0,...meta,0,0,0,0,0,0,0,0,0,0,...le32(off)]),n);
+off+=30+n.length+d.length;size+=46+n.length;
+}
+const c=le16(files.length);
+return new Blob([...parts,...dir,new Uint8Array([80,75,5,6,0,0,0,0,...c,...c,...le32(size),...le32(off),0,0])],{type:"application/zip"});
+}
+function downloadZip(){
+if(!lastKey||!lastRegistration)return;
+try{
+const variants=archiveVariants(lastRegistration);
+const files=variants.map((variant,index)=>["nova-"+(index+1)+".conf",buildConfig(lastKey,lastRegistration,variant.port,variant)]);
+const url=URL.createObjectURL(zip(files));
+const a=document.createElement("a");a.href=url;a.download="nova-warp.zip";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1200);
+}catch(e){showMessage(e.message,"error");}
+}
 
-        var colors = ["#a78bfa", "#ed9bff", "#ffd700", "#f59e0b", "#34d399", "#60a5fa", "#f472b6", "#ffffff"];
-        var active = false;
+/* ---------- QUIC Initial для поля I1 ---------- */
+const bytesOf=s=>Array.from(new TextEncoder().encode(s));
+const be16=v=>[v>>8&255,v&255],vec=a=>[...be16(a.length),...a];
+function clientHello(sni){
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n))),ext=(t,d)=>[...be16(t),...vec(d)];
+const params=[1,4,128,0,117,48,4,4,128,240,0,0,5,4,128,96,0,0,6,4,128,96,0,0,7,4,128,96,0,0,8,2,64,100,9,2,64,100,15,0];
+const exts=[...ext(0,vec([0,...vec(bytesOf(sni))])),...ext(10,vec(be16(29))),...ext(13,vec([4,3,8,4,4,1])),...ext(16,vec([2,104,51])),...ext(43,[2,3,4]),...ext(45,[1,1]),...ext(51,vec([...be16(29),...vec(rand(32))])),...ext(57,params)];
+const body=[3,3,...rand(32),0,...vec([19,1,19,2,19,3]),1,0,...vec(exts)];
+return [1,0,...be16(body.length),...body];
+}
+async function hmac(key,data){
+const k=await crypto.subtle.importKey("raw",new Uint8Array(key),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+return new Uint8Array(await crypto.subtle.sign("HMAC",k,new Uint8Array(data)));
+}
+async function label(secret,name,len){const l=bytesOf("tls13 "+name);return (await hmac(secret,[0,len,l.length,...l,0,1])).slice(0,len);}
+async function quicI1(sni){
+const dcid=crypto.getRandomValues(new Uint8Array(8));
+const salt="38762cf7f55934b34d179ae6a4c80cadccbb7f0a".match(/../g).map(h=>parseInt(h,16));
+const secret=await label(await hmac(salt,dcid),"client in",32);
+const key=await crypto.subtle.importKey("raw",await label(secret,"quic key",16),"AES-GCM",false,["encrypt"]);
+const hp=await crypto.subtle.importKey("raw",await label(secret,"quic hp",16),"AES-CTR",false,["encrypt"]);
+const iv=await label(secret,"quic iv",12);
+const head=new Uint8Array([195,0,0,0,1,8,...dcid,0,0,68,208,0,0,0,0]);
+const hello=clientHello(sni),plain=new Uint8Array(1212);
+plain.set([6,0,64|hello.length>>8,hello.length&255,...hello]);
+const body=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:head},key,plain));
+const mask=new Uint8Array(await crypto.subtle.encrypt({name:"AES-CTR",counter:body.slice(0,16),length:64},hp,new Uint8Array(16)));
+head[0]^=mask[0]&15;
+for(let i=0;i<4;i++)head[18+i]^=mask[1+i];
+return "<b 0x"+Array.from([...head,...body],b=>b.toString(16).padStart(2,"0")).join("")+">";
+}
+async function prepareQuic(){quic["www.google.com"]=await quicI1("www.google.com");}
+function buildI1(kind,custom){
+if(custom){
+const compact=custom.replace(/\s+/g,"");
+if(/^0x(?:[0-9a-fA-F]{2})+$/.test(compact))return "<b "+compact+">";
+if(!/^(<(b 0x([0-9a-fA-F]{2})+|r \d+|rc \d+|rd \d+|t)>)+$/.test(compact))throw new Error("Свой I1: укажи hex или AWG-токены.");
+return compact;
+}
+if(kind==="quic")return quic["www.google.com"]||"";
+if(kind==="dns")return "<b 0x"+rnd(2)+"01000001000000000000037777770679616e6465780272750000010001>";
+return "";
+}
+function modeName(){const p=$("proto").value;return p==="wg"?"WireGuard для Cloudflare WARP":"AmneziaWG "+p+" · профиль WARP";}
 
-        function createConfetti(count) {
-          for (var i = 0; i < count; i++) {
-            confettiParticles.push({
-              x: Math.random() * canvas.width,
-              y: -20 - Math.random() * 200,
-              w: Math.random() * 10 + 5,
-              h: Math.random() * 6 + 3,
-              color: colors[Math.floor(Math.random() * colors.length)],
-              speedY: Math.random() * 4 + 2,
-              speedX: (Math.random() - 0.5) * 4,
-              rotation: Math.random() * 360,
-              rotSpeed: (Math.random() - 0.5) * 10,
-              opacity: 1
-            });
-          }
-        }
+/* ---------- Пресеты устройства и статуса ---------- */
+const PRESETS={
+Android:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Android: AWG 3.1, MTU 1280, Keepalive 25, Jc 0 (чистое рукопожатие)."},
+iOS:{proto:"3.1",mtu:"1280",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"iPhone / iPad: AWG 3.1, MTU 1280, Keepalive 25, Jc 0 (чистое рукопожатие)."},
+Windows:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Windows: AWG 3.1, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."},
+macOS:{proto:"3.1",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"macOS: AWG 3.1, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."},
+Linux:{proto:"2.0",mtu:"1420",keepalive:"25",junkWifi:"0,0,0",junkMobile:"0,0,0",i1Type:"",hint:"Linux: AWG 2.0, MTU 1420, Keepalive 25, Jc 0 (чистое рукопожатие)."}
+};
+async function status(){
+const set=(id,ok,t)=>{const node=$(id);if(!node)return;node.textContent=t;node.style.color=ok?"var(--ok)":"var(--bad)";};
+let keyOk=false,apiOk=false;
+try{await createKeyPair();keyOk=true;set("stKey",true,"[ OK ]");}
+catch(_){set("stKey",false,"[FAIL]");}
+try{
+const api=await findApi();
+apiOk=!!(api&&api.state==="ok");
+if(apiOk){set("stApi",true,"[ OK ]");$("statusChecked").textContent="Проверено только что";}
+else{set("stApi",false,"[DOWN]");$("statusChecked").textContent="Сервис не ответил";}
+}catch(_){set("stApi",false,"[DOWN]");$("statusChecked").textContent="Не удалось проверить";}
+const overall=$("systemOverall");
+if(overall){overall.textContent=keyOk&&apiOk?"Все системы готовы":"Есть проблема";overall.style.color=keyOk&&apiOk?"var(--ok)":"var(--bad)";}
+}
+function updateSettingsSummary(){
+if(!$("summaryRoutes"))return;
+const route=$("routes"),dns=$("dns"),dnsPreset=$("dnsPreset"),device=$("deviceType");
+const selectedDns=Array.from(dnsPreset.options).find(option=>option.value===dns.value.trim());
+const selectedDevice=device.options[device.selectedIndex];
+const routes=route.value;
+const packetParts=$("junk").value.split(",");
+const packetCount=packetParts[0]||"—",packetMin=packetParts[1]||"—",packetMax=packetParts[2]||"—";
+const i1Labels={quic:"QUIC",dns:"DNS","":"Нет"};
+$("summaryRoutes").textContent=$("routesCustom").value.trim()?"Свои AllowedIPs":$("lanBypass").checked||routes==="lan-bypass"?"Весь трафик без LAN":route.options[route.selectedIndex]?.textContent.split("·")[0].trim()||"Маршруты";
+$("summaryDns").textContent=selectedDns?selectedDns.textContent.split("·")[0].trim():"Пользовательский";
+$("summaryEndpoint").textContent=$("endpointHost").value||"Авто Cloudflare";
+$("summaryPort").textContent=$("endpointPort").value;
+$("summaryIpv6").textContent=(routes.includes("::/0")||$("routesCustom").value.includes("::/"))?"Включён":"Выключен";
+$("summaryDevice").textContent=selectedDevice?selectedDevice.textContent.trim():"Устройство";
+$("summaryProfile").textContent=$("proto").value==="wg"?"WireGuard":"AWG "+$("proto").value;
+$("summaryMtu").textContent=$("mtu").value;
+$("summaryKeepalive").textContent=$("keepalive").value==="0"?"Выкл":$("keepalive").value+" сек";
+$("summaryJunk").textContent=packetCount+" · "+packetMin+"–"+packetMax;
+$("summaryI1").textContent=i1Labels[$("i1Type").value]||"Свой";
+const warning=$("ipv6Warning");
+if(warning)warning.hidden=!(routes.includes("::/0")||$("routesCustom").value.includes("::/"));
+}
+const QUICK_PRESETS={
+balanced:{title:"Баланс / Рекомендуемый",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"Универсальный исходный профиль."},
+gaming:{title:"Игры / Низкий пинг",proto:"3.1",mtu:"1380",keepalive:"15",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"Умеренный MTU и короткий Keepalive."},
+mobile:{title:"Мобильный / Экономия батареи",proto:"3.1",mtu:"1280",keepalive:"40",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"MTU 1280 и редкие keepalive."},
+home:{title:"Домашняя сеть / Весь трафик",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"lan-bypass",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:true,note:"Сохраняет доступ к локальным устройствам."},
+awg:{title:"AWG / Совместимость",proto:"3.1",mtu:"1420",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"1.1.1.1, 1.0.0.1",junk:"0,0,0",i1Type:"",lan:false,note:"AWG 1.0–3.1 доступны; Jc и I1 можно включить отдельно после проверки базового рукопожатия."},
+"ai-geohide":{title:"ИИ / GeoHide DNS",proto:"3.1",deviceMtu:true,mtu:"1280",keepalive:"25",port:"2408",routes:"0.0.0.0/0",dns:"193.233.112.67, 193.233.112.68, 5.175.161.3, 5.175.161.40, 192.255.159.240, 192.255.159.241",junk:"0,0,0",i1Type:"",lan:false,note:"GeoHide DNS меняет резолвер, но не IP-адрес."},
+};
+function applyQuickPreset(id,initial){
+const preset=QUICK_PRESETS[id];if(!preset)return;
+applyingQuickPreset=true;activeQuickPreset=id;
+$("proto").value=preset.proto;
+$("mtu").value=id==="balanced"?(PRESETS[$("deviceType").value]||PRESETS.Android).mtu:preset.deviceMtu?($("net").value==="mobile"?"1280":(PRESETS[$("deviceType").value]||PRESETS.Android).mtu):preset.mtu;
+$("keepalive").value=preset.keepalive;
+$("junk").value=preset.junk;$("dns").value=preset.dns;$("endpointPort").value=preset.port;
+const dnsOption=Array.from($("dnsPreset").options).find(option=>option.value===preset.dns);
+if(dnsOption)$("dnsPreset").value=preset.dns;
+if($("endpointPort").selectedOptions[0]?.disabled){
+const available=Array.from($("endpointPort").options).find(option=>!option.disabled);
+if(available)$("endpointPort").value=available.value;
+}
+$("routes").value=preset.routes;$("routesCustom").value="";$("lanBypass").checked=!!preset.lan;
+$("i1Type").value=preset.i1Type;$("i1Custom").value="";
+document.querySelectorAll("[data-quick-preset]").forEach(button=>button.classList.toggle("active",button.dataset.quickPreset===id));
+$("presetDirty").hidden=true;$("resetQuickPreset").hidden=true;
+applyingQuickPreset=false;
+showPreset();afterSettingsChanged();
+$("presetToast").textContent=initial?"Рекомендуемый пресет загружен.":"Пресет «"+preset.title+"» применён.";
+if($("quickPresetNote"))$("quickPresetNote").textContent=preset.note||"";
+if(!initial){
+showMessage("Пресет «"+preset.title+"» применён.","info");
+flash(document.querySelector('[data-quick-preset="'+id+'"]'));
+}
+}
+function markPresetManual(){
+if(applyingQuickPreset)return;
+$("presetDirty").hidden=false;$("resetQuickPreset").hidden=false;
+$("presetToast").textContent="Параметры изменены вручную после пресета.";
+}
+function updateProfileRecommendation(){
+const node=$("profileRecommendation");if(!node)return;
+const device=$("deviceType").value,profile=$("proto").value;
+const badge=$("profileDynamicBadge");
+if(badge){
+badge.textContent=profile==="wg"?"WireGuard Native":
+(device==="Windows"||device==="macOS"||device==="Linux")?"Рекомендуем для "+device:
+(profile==="1.0"||profile==="1.5")?"Для старых клиентов":"Рекомендуем для актуального клиента";
+}
+if(profile==="wg")node.textContent="WireGuard — стандартный профиль для официального клиента и роутеров.";
+else if(device==="Windows"||device==="macOS"||device==="Linux")node.textContent="Для "+device+" проверь поддержку AWG "+profile+" в установленной версии клиента.";
+else if(profile==="1.0"||profile==="1.5")node.textContent="Legacy-профиль для старых приложений.";
+else node.textContent="Рекомендуем, если клиент явно поддерживает AWG "+profile+".";
+}
+function openNovaModal(id){const modal=$(id);if(!modal)return;modal.hidden=false;document.body.style.overflow="hidden";}
+function closeNovaModal(modal){if(modal)modal.hidden=true;document.body.style.overflow="";}
+function showPreset(){
+document.querySelectorAll("[data-proto]").forEach(x=>x.classList.toggle("on",x.dataset.proto===$("proto").value));
+$("presetInfo").textContent=modeName()+" · MTU "+$("mtu").value+" · Keepalive "+$("keepalive").value+". "+(PRESETS[$("deviceType").value]||PRESETS.Android).hint;
+updateSettingsSummary();
+updateProfileRecommendation();
+}
+function recommendedJunk(){
+const preset=PRESETS[$("deviceType").value]||PRESETS.Android;
+return $("net").value==="mobile"?preset.junkMobile:preset.junkWifi;
+}
+function applyPreset(){
+const preset=PRESETS[$("deviceType").value]||PRESETS.Android;
+$("proto").value=preset.proto;
+$("mtu").value=preset.mtu;
+$("keepalive").value=preset.keepalive;
+$("junk").value=recommendedJunk();
+$("i1Type").value=preset.i1Type;
+$("i1Custom").value="";
+afterSettingsChanged();
+}
 
-        function drawConfetti() {
-          if (!active && confettiParticles.length === 0) {
-            requestAnimationFrame(drawConfetti);
-            return;
-          }
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+/* ---------- Маршруты, LAN bypass, исключения приложений ---------- */
+function normalizeAllowedIPs(value){
+const tokens=String(value||"").split(",").map(part=>part.trim()).filter(Boolean);
+if(!tokens.length)throw new Error("Укажи хотя бы одну подсеть.");
+if(tokens.length>80)throw new Error("Слишком много подсетей (максимум 80).");
+return tokens.map(token=>{
+const parts=token.split("/");
+if(parts.length>2)throw new Error("Некорректный CIDR: "+token);
+const ip=parts[0];
+const v4=validIPv4(ip),v6=!v4&&validIPv6(ip);
+if(!v4&&!v6)throw new Error("Некорректный IP: "+ip);
+const max=v4?32:128;
+if(parts.length===2&&!/^\d+$/.test(parts[1]))throw new Error("Некорректная маска: "+token);
+const prefix=parts.length===1?max:Number(parts[1]);
+if(!Number.isInteger(prefix)||prefix<0||prefix>max)throw new Error("Некорректная маска: "+token);
+return ip+"/"+prefix;
+}).join(", ");
+}
+function ipv4ToBigInt(ip){return ip.split(".").reduce((value,part)=>(value<<8n)|BigInt(Number(part)),0n);}
+function bigIntToIPv4(value){return [24n,16n,8n,0n].map(shift=>Number((value>>shift)&255n)).join(".");}
+function ipv4RangeToCidrs(start,end){
+let cursor=start;const result=[];
+while(cursor<=end){
+let size=cursor===0n?(1n<<32n):(cursor&(-cursor));
+const remaining=end-cursor+1n;
+while(size>remaining)size>>=1n;
+const power=size.toString(2).length-1;
+result.push(bigIntToIPv4(cursor)+"/"+(32-power));
+cursor+=size;
+}
+return result;
+}
+function allowedIPsWithoutPrivateLAN(){
+const max=(1n<<32n)-1n;
+const ranges=[
+[0n,ipv4ToBigInt("9.255.255.255")],
+[ipv4ToBigInt("11.0.0.0"),ipv4ToBigInt("172.15.255.255")],
+[ipv4ToBigInt("172.32.0.0"),ipv4ToBigInt("192.167.255.255")],
+[ipv4ToBigInt("192.169.0.0"),max]
+];
+return ranges.flatMap(([start,end])=>ipv4RangeToCidrs(start,end));
+}
+function getAllowedIPs(){
+const custom=$("routesCustom").value.trim();
+const selected=$("routes").value;
+let tokens=custom?normalizeAllowedIPs(custom).split(",").map(x=>x.trim()):(selected==="lan-bypass"?["0.0.0.0/0"]:selected.split(",").map(x=>x.trim()).filter(Boolean));
+if($("lanBypass").checked||selected==="lan-bypass"){
+const hasFullIPv4=tokens.includes("0.0.0.0/0");
+if(hasFullIPv4){
+tokens=tokens.filter(value=>value!=="0.0.0.0/0").concat(allowedIPsWithoutPrivateLAN());
+}
+}
+if(!tokens.length)throw new Error("Пустой список AllowedIPs.");
+return normalizeAllowedIPs(tokens.join(", "));
+}
+function normalizeExcludedApplications(value){
+const apps=String(value||"").split(",").map(item=>item.trim()).filter(Boolean);
+if(apps.length>40)throw new Error("Не более 40 приложений.");
+const result=[],seen=new Set();
+for(const app of apps){
+if(!/^[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)+$/.test(app))throw new Error("Некорректное имя приложения: "+app+".");
+if(!seen.has(app)){seen.add(app);result.push(app);}
+}
+return result;
+}
+function collectExcludedApplications(){
+const selected=Array.from(document.querySelectorAll("[data-excluded-app]:checked")).map(node=>node.dataset.excludedApp);
+return normalizeExcludedApplications(selected.concat($("customExcludedApps").value.split(",")).join(","));
+}
+function getExcludedApplications(){
+if($("deviceType").value!=="Android")return [];
+return collectExcludedApplications();
+}
+function updateExcludedAppsStatus(pending){
+const status=$("excludedAppsStatus");if(!status)return;
+try{
+const count=getExcludedApplications().length;
+status.textContent=count?(count+" приложений выбрано"+(pending?" · нажми кнопку, чтобы обновить конфиг":" · исключены из VPN.")):"Исключения не выбраны.";
+}catch(error){status.textContent=error.message;}
+}
+function updateAndroidAppBypassVisibility(){
+const field=$("androidAppBypassField");
+if(field)field.hidden=$("deviceType").value!=="Android";
+}
+function applyExcludedApps(){
+try{
+const apps=getExcludedApplications();
+if(!apps.length)throw new Error("Сначала выбери приложения или введи их package name.");
+if(lastKey&&lastRegistration){
+if(!rebuildFromLast())return;
+updateExcludedAppsStatus(false);
+showMessage("Исключения добавлены в текущую конфигурацию: "+apps.length+".","ok");
+}else{
+updateExcludedAppsStatus(true);
+showMessage("Выбор сохранён. Он будет добавлен при следующем создании.","ok");
+}
+}catch(error){showMessage(error.message||"Не удалось применить исключения.","error");}
+}
+function clearExcludedApps(){
+document.querySelectorAll("[data-excluded-app]").forEach(node=>{node.checked=false;});
+$("customExcludedApps").value="";
+updateExcludedAppsStatus(false);
+afterSettingsChanged();
+showMessage("Список исключений очищен.","info");
+}
 
-          for (var i = confettiParticles.length - 1; i >= 0; i--) {
-            var p = confettiParticles[i];
-            p.y += p.speedY;
-            p.x += p.speedX;
-            p.rotation += p.rotSpeed;
-            p.speedY += 0.05;
-            p.opacity -= 0.003;
+/* ---------- Сборка конфигурации ---------- */
+function buildConfig(key,registration,port,variant){
+const addresses=registration.addresses||{},peer=registration.peer||{},info=endpointParts(registration.endpoint);
+if(!validBase64Key(peer.publicKey))throw new Error("Cloudflare вернул некорректный публичный ключ.");
+const selectedPort=Number(variant&&variant.port||port||info.port);
+if(!info.ports.includes(selectedPort))throw new Error("Этот порт не входит в список, выданный Cloudflare.");
+const host=info.host;
+const endpoint=formatEndpoint(host,selectedPort);
+const addressList=[normalizeAddress(addresses.v4,32,"IPv4")];
+if(addresses.v6)addressList.push(normalizeAddress(addresses.v6,128,"IPv6"));
+const mtu=variant&&variant.mtu?variant.mtu:$("mtu").value;
+const keepalive=Number(variant&&variant.keepalive!==undefined?variant.keepalive:$("keepalive").value);
+const lines=[
+"[Interface]",
+"PrivateKey = "+key.privateKey,
+"Address = "+addressList.join(", "),
+"DNS = "+normalizeDns($("dns").value),
+"MTU = "+mtu,
+"",
+"[Peer]",
+"PublicKey = "+peer.publicKey,
+"AllowedIPs = "+getAllowedIPs(),
+"Endpoint = "+endpoint
+];
+const excludedApps=getExcludedApplications();
+if(excludedApps.length)lines.splice(lines.indexOf(""),0,"ExcludedApplications = "+excludedApps.join(", "));
+const level=$("proto").value==="wg"?0:Number($("proto").value);
+if(level){
+const [jc,jmin,jmax]=$("junk").value.split(",");
+const extra=["Jc = "+jc,"Jmin = "+jmin,"Jmax = "+jmax,"S1 = 0","S2 = 0"];
+if(level>=2)extra.push("S3 = 0","S4 = 0");
+extra.push("H1 = 1","H2 = 2","H3 = 3","H4 = 4");
+const i1=level<1.5?"":buildI1($("i1Type").value,$("i1Custom").value.trim());
+if(i1)extra.push("I1 = "+i1);
+if(level>=3)extra.push("ContentPaddingAddition = 0","RekeyAfterTime = 0","RekeyTimeout = 0","KeepaliveTimeout = 0");
+if(level>=3.1)extra.push("RandomTrailers = off","DisableCookies = off");
+lines.splice(lines.indexOf("[Peer]")-1,0,...extra);
+}
+if(keepalive>0)lines.push("PersistentKeepalive = "+keepalive);
+return lines.join("\n")+"\n";
+}
+function rebuildFromLast(){
+if(!lastKey||!lastRegistration)return false;
+try{
+if($("proto").value!=="wg"&&$("i1Type").value==="quic"&&!quic["www.google.com"])throw new Error("I1 ещё загружается. Обнови страницу.");
+const port=currentPort();
+configText=buildConfig(lastKey,lastRegistration,port);
+renderConfigPreview();
+$("resultMeta").textContent=modeName()+" · WARP Free · порт "+port+" · "+lastCreatedText;
+return true;
+}catch(error){
+showMessage(error&&error.message?error.message:"Не удалось пересобрать конфиг.","error");
+return false;
+}
+}
+function afterSettingsChanged(){
+showPreset();
+if(!lastKey||!lastRegistration)return;
+if(rebuildFromLast()){
+showMessage("Файл пересобран с новыми параметрами. Регистрация и ключ прежние.","info");
+}
+}
+function applyRecommended(){
+applyPreset();
+showMessage("Настройки устройства возвращены.","ok");
+}
+async function generate(){
+if(busy)return;
+if(!$("terms").checked){showMessage("Поставь галочку, чтобы подтвердить условия.","error");$("terms").focus();return;}
+try{normalizeApi(getApi());normalizeDns($("dns").value);getExcludedApplications();}catch(error){showMessage(error.message,"error");return;}
+busy=true;
+$("generate").disabled=true;
+$("generateLabel").innerHTML='<span class="spinner"></span>Создаём конфигурацию…';
+$("result").classList.remove("show");
+setGenerationStage(0);
+showMessage("Подготавливаем систему…","info");
+try{
+setGenerationStage(1);
+const key=await createKeyPair();
+setGenerationStage(2);
+const port=currentPort();
+resetEndpointPorts();
+const registration=await registerDevice(key.publicKey,$("deviceType").value,port);
+setGenerationStage(3);
+const actualPort=applyEndpointPorts(registration);
+if($("proto").value!=="wg"&&$("i1Type").value==="quic")await prepareQuic();
+const built=buildConfig(key,registration,actualPort);
+const now=new Date();
+lastKey=key;
+lastRegistration=registration;
+lastCreatedText=now.toLocaleString("ru-RU");
+lastCreatedIso=now.toISOString();
+configText=built;
+fileName="nova-"+now.toTimeString().slice(0,8).replace(/:/g,"")+".conf";
+privateKeyVisible=false;
+renderConfigPreview();
+$("resultMeta").textContent=modeName()+" · WARP Free · порт "+actualPort+" · "+lastCreatedText;
+setGenerationStage(4);
+$("result").classList.add("show");
+showPreset();
+updateExcludedAppsStatus(false);
+const historySaved=saveHistory();
+showMessage(historySaved?"Конфигурация готова. Нажми «Скачать .conf».":"Конфигурация готова, но архив заполнен.","ok");
+$("result").scrollIntoView({behavior:window.matchMedia("(max-width:760px) and (pointer:coarse)").matches?"auto":"smooth",block:"nearest"});
+}catch(error){
+const reason=error&&error.message?error.message:"Неизвестная ошибка.";
+failGenerationProgress(reason);
+showMessage(reason,"error");
+showWarpOutput("ОШИБКА",{
+stage:$("generationTitle")?$("generationTitle").textContent:"неизвестно",
+message:reason,
+...(error&&error.diagnostic?error.diagnostic:{}),
+device:$("deviceType").value,
+network:$("net").value,
+selectedPort:$("endpointPort").value,
+apiHost:activeApi?new URL(activeApi).host:"не определён"
+});
+}finally{
+busy=false;
+$("generate").disabled=false;
+$("generateLabel").textContent="Создать конфиг";
+}
+}
+async function copyConfig(){
+if(!configText)return;
+try{
+await navigator.clipboard.writeText(configText);
+showMessage("Конфигурация скопирована.","ok");
+}catch(_){
+const fallback=document.createElement("textarea");
+fallback.value=configText;
+fallback.setAttribute("readonly","");
+fallback.style.position="fixed";
+fallback.style.left="-9999px";
+fallback.style.opacity="0";
+document.body.appendChild(fallback);
+fallback.select();
+let copied=false;
+try{copied=document.execCommand("copy");}catch(__){}
+fallback.remove();
+showMessage(copied?"Конфигурация скопирована.":"Используй скачивание .conf.","info");
+}
+}
+function downloadConfig(){
+if(!configText)return;
+const blob=new Blob([configText],{type:"application/octet-stream"});
+const url=URL.createObjectURL(blob);
+const link=document.createElement("a");
+link.href=url;link.download=fileName;
+document.body.appendChild(link);link.click();link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1200);
+}
+function saveCurrentArchiveNow(){
+if(!lastCreatedIso||!lastKey||!lastRegistration){
+showMessage("Сначала создай конфигурацию.","info");
+return;
+}
+const entries=readHistory();
+const matchesCurrent=entry=>
+entry.device===$("deviceType").value&&
+String(entry.proto||"")===String($("proto").value)&&
+Number(entry.mtu)===Number($("mtu").value)&&
+Number(entry.port)===currentPort()&&
+String(entry.routes||"")===$("routes").value&&
+String(entry.routesCustom||"")===$("routesCustom").value&&
+String(entry.dns||"")===$("dns").value&&
+Number(entry.keepalive)===Number($("keepalive").value)&&
+String(entry.junk||"")===$("junk").value;
+if(entries.some(entry=>entry.created===lastCreatedIso&&matchesCurrent(entry))){
+openNovaModal("archiveModal");renderArchiveModal();
+showMessage("Эти параметры уже сохранены в архиве.","info");
+return;
+}
+const originalTimestamp=lastCreatedIso;
+if(entries.some(entry=>entry.created===lastCreatedIso))lastCreatedIso=new Date().toISOString();
+if(!saveHistory()){
+lastCreatedIso=originalTimestamp;
+openNovaModal("archiveModal");renderArchiveModal();
+showMessage("Архив заполнен. Удали старую запись.","info");
+return;
+}
+renderArchiveModal();
+showMessage("Параметры сохранены в архиве.","ok");
+}
 
-            if (p.y > canvas.height + 20 || p.opacity <= 0) {
-              confettiParticles.splice(i, 1);
-              continue;
-            }
+/* ---------- Обработчики ---------- */
+$("generate").addEventListener("click",generate);
+$("copyWarpOutput").addEventListener("click",async()=>{
+try{await navigator.clipboard.writeText($("warpOutputText").textContent||"");showMessage("Вывод скопирован.","ok");}
+catch(_){showMessage("Не удалось скопировать.","error");}
+});
+$("zipBtn").addEventListener("click",downloadZip);
+$("net").addEventListener("change",()=>{
+const mobile=$("net").value==="mobile",wanted=mobile?4500:2408;
+const options=Array.from($("endpointPort").options);
+const preferred=options.find(item=>Number(item.value)===wanted&&!item.disabled),first=options.find(item=>!item.disabled);
+if(preferred)$("endpointPort").value=preferred.value;else if(first)$("endpointPort").value=first.value;
+const preset=PRESETS[$("deviceType").value]||PRESETS.Android;
+$("mtu").value=mobile?"1280":preset.mtu;
+$("keepalive").value=preset.keepalive;
+$("junk").value=recommendedJunk();
+afterSettingsChanged();
+});
+["proto","endpointHost","i1Type","i1Custom","junk"].forEach(id=>$(id).addEventListener("change",afterSettingsChanged));
+$("deviceType").addEventListener("change",()=>{updateAndroidAppBypassVisibility();applyPreset();});
+$("applyExcludedApps").addEventListener("click",applyExcludedApps);
+$("clearExcludedApps").addEventListener("click",clearExcludedApps);
+document.querySelectorAll("[data-excluded-app]").forEach(node=>node.addEventListener("change",()=>updateExcludedAppsStatus(true)));
+$("customExcludedApps").addEventListener("input",()=>updateExcludedAppsStatus(true));
+$("customExcludedApps").addEventListener("change",()=>{try{collectExcludedApplications();}catch(error){showMessage(error.message,"error");}});
+$("dnsPreset").addEventListener("change",()=>{$("dns").value=$("dnsPreset").value;afterSettingsChanged();});
+$("dns").addEventListener("input",updateSettingsSummary);
+$("dns").addEventListener("change",afterSettingsChanged);
+$("mtu").addEventListener("change",afterSettingsChanged);
+$("keepalive").addEventListener("change",afterSettingsChanged);
+$("routes").addEventListener("change",()=>{
+$("routesCustom").value="";
+$("lanBypass").checked=$("routes").value==="lan-bypass";
+updateSettingsSummary();
+afterSettingsChanged();
+});
+$("endpointPort").addEventListener("change",afterSettingsChanged);
+$("useRecommended").addEventListener("click",applyRecommended);
+$("toggleKeyVisibility").addEventListener("click",()=>{privateKeyVisible=!privateKeyVisible;renderConfigPreview();});
+$("connectedYes").addEventListener("click",()=>{$("connectFeedback").textContent="Отлично. Храни файл в надёжном месте.";$("connectFeedback").classList.add("show");});
+$("connectedNo").addEventListener("click",()=>{$("connectFeedback").textContent="Скачай запасные варианты и подключай по одному. Проверь дату и время на устройстве.";$("connectFeedback").classList.add("show");});
+$("clearHistory").addEventListener("click",()=>{try{localStorage.removeItem(HISTORY_KEY);}catch(_){}renderHistory();showMessage("История очищена.","info");});
+$("copy").addEventListener("click",copyConfig);
+$("download").addEventListener("click",downloadConfig);
+$("refreshStatus").addEventListener("click",status);
+function wireNovaExtensions(){
+$("compareProfiles").addEventListener("click",()=>openNovaModal("compareModal"));
+$("historyOpen").addEventListener("click",()=>{openNovaModal("archiveModal");renderArchiveModal();});
+document.querySelectorAll("[data-close-modal]").forEach(node=>node.addEventListener("click",()=>{
+closeNovaModal(node.closest(".nova-modal"));
+}));
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape")document.querySelectorAll(".nova-modal:not([hidden])").forEach(modal=>closeNovaModal(modal));
+});
+$("archiveSearch").addEventListener("input",renderArchiveModal);
+$("archiveDeviceFilter").addEventListener("change",renderArchiveModal);
+$("exportArchive").addEventListener("click",exportArchiveJson);
+$("importArchive").addEventListener("click",()=>$("archiveFileInput").click());
+$("archiveFileInput").addEventListener("change",async()=>{
+const file=$("archiveFileInput").files&&$("archiveFileInput").files[0];
+if(file)await importArchiveJson(file);
+$("archiveFileInput").value="";
+});
+$("clearArchiveModal").addEventListener("click",()=>{
+if(!confirm("Очистить все сохранённые параметры?"))return;
+try{localStorage.removeItem(HISTORY_KEY);}catch(_){}
+renderHistory();renderArchiveModal();
+showMessage("Архив очищен.","info");
+});
+$("saveArchiveNow").addEventListener("click",saveCurrentArchiveNow);
+$("rebuildSameKey").addEventListener("click",()=>{
+if(!lastKey||!lastRegistration){showMessage("Сначала создай конфигурацию.","info");return;}
+if(rebuildFromLast())showMessage("Файл пересобран с тем же ключом.","ok");
+});
+$("shareSettings").addEventListener("click",shareSettingsWithoutKey);
+$("checkEndpoint").addEventListener("click",checkApiLatency);
+$("copyDiagnostics").addEventListener("click",async()=>{
+let allowed="не прошли проверку";
+try{allowed=getAllowedIPs();}catch(error){allowed="Ошибка: "+error.message;}
+const selected=Array.from(document.querySelectorAll(".diag-choice:checked")).map(node=>node.value);
+const report=[
+"NOVA WARP diagnostics",
+"Profile: "+$("proto").value,
+"Device: "+$("deviceType").value,
+"Network: "+$("net").value,
+"Port: "+$("endpointPort").value,
+"MTU: "+$("mtu").value,
+"Keepalive: "+$("keepalive").value,
+"AllowedIPs: "+allowed,
+"DNS: "+$("dns").value,
+"API status: "+$("stApi").textContent,
+"Selected issues: "+(selected.join(" | ")||"not selected"),
+"Private key and full config intentionally excluded."
+].join("\n");
+try{await navigator.clipboard.writeText(report);showMessage("Диагностика скопирована.","ok");}
+catch(_){showMessage("Буфер обмена недоступен.","info");}
+});
+document.querySelectorAll("[data-import-tab]").forEach(button=>button.addEventListener("click",()=>renderImportInstruction(button.dataset.importTab)));
+document.querySelectorAll("[data-quick-preset]").forEach(button=>button.addEventListener("click",()=>applyQuickPreset(button.dataset.quickPreset,false)));
+$("resetQuickPreset").addEventListener("click",()=>applyQuickPreset(activeQuickPreset,false));
+const manualFields=["proto","deviceType","net","endpointHost","endpointPort","dnsPreset","dns","routes","routesCustom","lanBypass","mtu","keepalive","junk","i1Type","i1Custom"];
+manualFields.forEach(id=>{
+const node=$(id);if(!node)return;
+node.addEventListener("change",()=>{markPresetManual();updateSettingsSummary();});
+if(node.tagName==="INPUT"&&node.type!=="checkbox")node.addEventListener("input",()=>{markPresetManual();updateSettingsSummary();});
+});
+document.querySelectorAll("[data-proto]").forEach(button=>button.addEventListener("click",()=>{
+$("proto").value=button.dataset.proto;
+markPresetManual();
+afterSettingsChanged();
+flash(button);
+}));
+$("routesCustom").addEventListener("change",()=>{
+try{if($("routesCustom").value.trim())normalizeAllowedIPs($("routesCustom").value);getAllowedIPs();afterSettingsChanged();}
+catch(error){showMessage(error.message,"error");}
+});
+$("lanBypass").addEventListener("change",()=>{
+try{getAllowedIPs();afterSettingsChanged();}
+catch(error){showMessage(error.message,"error");}
+});
+$("routesCustom").addEventListener("input",updateSettingsSummary);
+$("useRecommended").title="Вернёт версию профиля, MTU, Keepalive, пакеты и I1 для выбранного устройства.";
+}
 
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rotation * Math.PI / 180);
-            ctx.globalAlpha = Math.max(0, p.opacity);
-            ctx.fillStyle = p.color;
-            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-            ctx.restore();
-          }
-
-          requestAnimationFrame(drawConfetti);
-        }
-
-        drawConfetti();
-
-        return {
-          start: function () {
-            active = true;
-            canvas.classList.add("active");
-            createConfetti(200);
-            var interval = setInterval(function () {
-              if (!active) { clearInterval(interval); return; }
-              createConfetti(50);
-            }, 2000);
-            setTimeout(function () {
-              active = false;
-              clearInterval(interval);
-              setTimeout(function () { canvas.classList.remove("active"); }, 5000);
-            }, 15000);
-          },
-          burst: function () {
-            createConfetti(100);
-            canvas.classList.add("active");
-            setTimeout(function () {
-              if (confettiParticles.length === 0) canvas.classList.remove("active");
-            }, 5000);
-          }
-        };
-      }
-
-      // === First city to celebrate ===
-      function getFirstCity() {
-        var timezones = [
-          "Pacific/Auckland", "Pacific/Fiji", "Australia/Sydney",
-          "Asia/Tokyo", "Asia/Seoul", "Asia/Shanghai",
-          "Asia/Singapore", "Asia/Bangkok", "Asia/Kolkata",
-          "Asia/Dubai", "Europe/Istanbul", "Europe/Moscow",
-          "Europe/Berlin", "Europe/London", "America/New_York",
-          "America/Los_Angeles"
-        ];
-        var now = new Date();
-        var earliest = null;
-        var earliestName = "";
-
-        for (var i = 0; i < timezones.length; i++) {
-          var tz = timezones[i];
-          var parts = getParts(now, tz);
-          var target = zonedMidnightToUtc(parts.year + (parts.month === 1 && parts.day === 1 ? 0 : 1), tz);
-          var remaining = target - now.getTime();
-          if (earliest === null || remaining < earliest) {
-            earliest = remaining;
-            earliestName = tz.split("/").pop().replace(/_/g, " ");
-          }
-        }
-        return earliestName;
-      }
-
-      // === Main update ===
-      function update() {
-        var now = new Date();
-        var zone = getZone();
-        var local = getParts(now, zone);
-        var isNewYearDay = local.month === 1 && local.day === 1;
-        var targetYear = isNewYearDay ? local.year : local.year + 1;
-        var target = zonedMidnightToUtc(targetYear, zone);
-        var remaining = Math.max(0, Math.floor((target - now.getTime()) / 1000));
-
-        var days = Math.floor(remaining / 86400);
-        var hours = Math.floor((remaining % 86400) / 3600);
-        var minutes = Math.floor((remaining % 3600) / 60);
-        var seconds = remaining % 60;
-
-        // Animate digits
-        var newDays = String(days).padStart(2, "0");
-        var newHours = pad(hours);
-        var newMinutes = pad(minutes);
-        var newSeconds = pad(seconds);
-
-        animateFlip(els.days, newDays);
-        animateFlip(els.hours, newHours);
-        animateFlip(els.minutes, newMinutes);
-        animateFlip(els.seconds, newSeconds);
-
-        // Urgent mode (last 10 seconds)
-        var isUrgent = remaining <= 10 && remaining > 0 && !isNewYearDay;
-        var timeValues = document.querySelectorAll(".time-value");
-        for (var i = 0; i < timeValues.length; i++) {
-          if (isUrgent) {
-            timeValues[i].classList.add("urgent");
-          } else {
-            timeValues[i].classList.remove("urgent");
-          }
-        }
-
-        // Region info
-        var clockFormatter = new Intl.DateTimeFormat("ru-RU", {
-          timeZone: zone, hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
-        });
-        var regionName = select.options[select.selectedIndex].textContent;
-        if (select.value === "auto") regionName = "Мой регион · " + zone.replace(/_/g, " ");
-        els.regionName.textContent = regionName;
-        els.regionClock.textContent = clockFormatter.format(now);
-        els.regionOffset.textContent = getOffset(now, zone);
-        els.targetDate.textContent = "Цель: 1 января " + targetYear + " года · 00:00";
-
-        // Celebration state
-        if (isNewYearDay && remaining <= 0) {
-          if (!isCelebrating) {
-            isCelebrating = true;
-            els.celebration.textContent = "🎉 С Новым " + targetYear + " годом! Пусть он будет волшебным ✦";
-            els.celebration.classList.add("active");
-            els.countdownTitle.textContent = "🎆 НОВЫЙ ГОД НАСТУПИЛ!";
-            els.countdownTitle.classList.add("celebrating");
-            if (confetti) confetti.start();
-          }
-        } else if (isNewYearDay) {
-          els.celebration.textContent = "✨ С Новым годом! Пусть он будет ярким ✦";
-          els.celebration.classList.remove("active");
-          els.countdownTitle.textContent = "НОВЫЙ ГОД УЖЕ НАСТУПИЛ";
-          els.countdownTitle.classList.remove("celebrating");
-        } else {
-          els.celebration.textContent = "";
-          els.celebration.classList.remove("active");
-          els.countdownTitle.textContent = "⏱ ДО НОВОГО ГОДА ОСТАЛОСЬ";
-          els.countdownTitle.classList.remove("celebrating");
-          isCelebrating = false;
-        }
+/* ---------- Инициализация ---------- */
+const ua=navigator.userAgent;
+$("deviceType").value=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac/i.test(ua)?"macOS":"Linux";
+updateAndroidAppBypassVisibility();
+$("net").value="wifi";
+applyPreset();
+applyQuickPreset("balanced",true);
+applySharedSettingsFromUrl();
+wireNovaExtensions();
+renderImportInstruction("awg");
+prepareQuic().catch(()=>{});
+renderHistory();
+status();
+})();
+</script>
+</body>
+</html>

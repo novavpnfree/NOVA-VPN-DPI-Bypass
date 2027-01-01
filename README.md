@@ -1,30 +1,69 @@
-# NOVA NEW YEAR 2027
+# NOVA WARP GENERATOR
 
-An AMOLED-first New Year countdown experience with animated number transitions, world clocks and locally stored personal features.
+Генератор стандартных конфигураций Cloudflare WARP Free в формате WireGuard.
 
-## Features
+## Сайт
 
-- Live countdown to the next New Year in the selected region's time zone.
-- Region selection, automatic local time-zone detection and local clock display.
-- Progress through the current year, with a responsive countdown display.
-- World clocks for Moscow, Tokyo, London and New York.
-- AMOLED black theme with an optional glass appearance.
-- Animated hero typography, card reveals, hover spotlights and small click sparkles.
-- Optional CSS-only snowfall and four accent palettes: Violet, Ice, Gold and Mint.
-- Lightweight background particles with a capped count and frame rate; animation pauses when the page is hidden.
-- Short, capped New Year confetti animation; it no longer runs alongside the background particle loop.
-- Letter to yourself with local browser saving, copy, TXT download and a mail-app draft.
-- Personal goals checklist with local saving.
-- Random wish box.
-- Personalized 2027 SVG greeting-card generator.
-- Share link and responsive desktop/mobile layout.
+https://novavpnfree.github.io/NOVA-WARP-GENERATOR/
 
-## Privacy
+## Как работает
 
-The letter, goals and appearance settings stay in the visitor's browser storage. This static website does not upload them to a server. The email action opens a mail draft; it does not send automatically. The greeting card is generated locally.
+- Определяет устройство по браузеру и применяет стартовые настройки для Windows, Android, iOS, macOS или Linux.
+- При выборе мобильной сети устанавливает MTU 1280 как более совместимое исходное значение.
+- Использует Cloudflare DNS по умолчанию; доступны Quad9, Google, AdGuard, Яндекс и ручной ввод DNS.
+- Создаёт X25519/WireGuard-ключи в браузере.
+- Передаёт Worker только публичный ключ и данные, необходимые для регистрации.
+- Возвращает файл WireGuard `.conf`, который можно скачать или скопировать.
+- История хранит только настройки, без приватных ключей, токенов и содержимого конфигураций.
 
-## GitHub Pages
+## Важно: только WireGuard
 
-Choose **Deploy from a branch**, branch **main**, folder **/(root)**.
+Генератор формирует стандартный WireGuard-профиль. Он не добавляет AmneziaWG-параметры Jc/Jmin/Jmax, I1, H1–H4 или «мусорные» пакеты: Cloudflare WARP выдаёт обычные WireGuard-параметры, а эти расширения не превращают сервер Cloudflare в AmneziaWG-сервер.
 
-Website: https://novavpnfree.github.io/NOVA-VPN-DPI-Bypass/
+## DNS
+
+В поле WireGuard DNS принимаются IP-адреса резолверов, а не DoH/DoT URL. Универсально лучшего DNS нет: выбор зависит от доступности и политики сети. Значение по умолчанию — 1.1.1.1 и 1.0.0.1.
+
+## Безопасность
+
+- Приватный X25519-ключ создаётся в браузере и не передаётся Worker.
+- Worker не возвращает идентификатор регистрации или токен Cloudflare.
+- Файл `.conf` содержит приватный ключ — не публикуй и не отправляй его посторонним.
+- CORS разрешает только GitHub Pages origin проекта; запросы без разрешённого Origin отклоняются.
+- Worker применяет базовое ограничение частоты запросов на каждый IP в рамках экземпляра. Для более строгой защиты дополнительно настрой Cloudflare Rate Limiting/WAF.
+- Адрес Worker не является API-ключом и виден в исходном коде/сетевых запросах любого статического сайта. Не помещай в клиентский код настоящие секреты.
+
+## Worker
+
+Исходник Worker находится в `worker/index.js`.
+
+После обновления GitHub-файла нужно отдельно открыть Cloudflare Dashboard → Workers & Pages → `nova-warp-generator-api` → Edit code, заменить код на содержимое `worker/index.js` и нажать Deploy. GitHub Pages не публикует Cloudflare Worker автоматически.
+
+Текущая версия API: `2.0.0`. Страница проверяет её через `/health` и не создаёт профиль, если Worker ещё не обновлён.
+
+## Ограничения
+
+Регистрация использует внутренний потребительский API Cloudflare WARP, который не является стабильным публичным API и может измениться без предупреждения. Работа профиля зависит от доступности WARP в сети пользователя и совместимости выбранного WireGuard-клиента.
+
+NOVA WARP GENERATOR — независимый проект, не связан с Cloudflare или WireGuard.
+
+## Независимый API на Deno Deploy
+
+В репозитории добавлен отдельный серверный API: `deno/main.ts`. В отличие от простого зеркала-прокси, он самостоятельно обращается к API регистрации Cloudflare с сервера Deno. Запросы посетителей больше не зависят от доступности адреса `workers.dev` в их сети.
+
+### Публикация
+
+1. Открой Deno Deploy и создай новый проект из этого репозитория.
+2. Укажи корневой каталог проекта `deno` и entrypoint `main.ts` (если интерфейс предлагает выбрать entrypoint).
+3. Опубликуй проект и скопируй выданный HTTPS URL.
+4. Проверь URL, открыв в браузере путь `/health`. Ожидаемый ответ содержит `"ok": true` и `"version": "2.2.0"`.
+5. Перед подключением адреса к сайту добавь его в CSP `connect-src` в `index.html`, если домен не оканчивается на уже разрешённый `.deno.net`.
+
+После публикации нужно подключить URL в `index.html` как основной API. Пока адрес Deno Deploy не выдан, сайт продолжает использовать текущий Worker; один только коммит серверного файла не публикует API и не меняет активный адрес генератора.
+
+### API endpoints
+
+- `GET /health` — проверка доступности и версии.
+- `POST /api/register` — принимает публичный WireGuard-ключ, тип устройства, согласие с условиями и порт; регистрирует устройство на стороне сервера и возвращает адреса, публичный ключ peer и endpoint.
+
+Приватный ключ остаётся в браузере и не отправляется в Deno API. Сервер возвращает только данные, необходимые для сборки файла конфигурации.
